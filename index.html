@@ -2,76 +2,127 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>belajar.iluvsabah · Belajar Sambil Main</title>
-<meta name="description" content="Belajar subjek sekolah menengah (KSSM) sambil main game: nota ringkas, padankan, kuiz dan cabaran bos. Percuma.">
+<meta name="description" content="Belajar Matematik dan Sains sekolah rendah (KSSR) dan sekolah menengah (KSSM) sambil main game: kad ilmu, permainan, kuiz dan lawan bos. Percuma.">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#030a24">
+<meta name="theme-color" content="#050a26">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Chakra+Petch:wght@600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a games-console start screen for secondary-school students, friendly and clear
-   IDEA: each form (Tingkatan) is a console "profile"; pick one to enter its game library
-   PICTURE: five tall form cards rising like a stepped staircase, Tingkatan 1 lit up
-   COLOUR and TYPE: deep console blue, electric blue, trophy gold; Chakra Petch + Nunito
-   LAYOUT: brand bar, headline, form cards, primary-school row, footer note */
-:root{color-scheme:dark;--bg:#030a24;--bg2:#0b2a7a;--ink:#f2f6ff;--mute:#a9b8e6;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.18);--blue:#3d8bff;--blue2:#7cc4ff;--gold:#ffc83d}
+/* VOICE: a magical card table for Malaysian school kids, friendly and clear
+   IDEA: each school level is an enchanted trading card; tap it to flip in and open its years
+   PICTURE: two glowing gold-framed cards floating over a starry night, shimmering as they move
+   COLOUR and TYPE: midnight navy, enchanted gold, ruby (rendah) and sapphire (menengah); Cinzel + Chakra Petch + Nunito
+   LAYOUT: brand bar, question headline, two big cards; then a deck of year/form cards */
+:root{color-scheme:dark;--bg:#050a26;--bg2:#13205e;--ink:#f6f1e3;--mute:#b9c0e0;--gold:#f5c95c;--gold2:#fff1b8;--gold3:#a8741f;--edge:rgba(255,255,255,.16)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;color:var(--ink);font:600 16px/1.55 Nunito,system-ui,sans-serif;background:radial-gradient(120% 80% at 70% 0%,var(--bg2) 0,var(--bg) 62%) fixed;overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font:600 16px/1.55 Nunito,system-ui,sans-serif;background:radial-gradient(110% 70% at 50% -10%,#2a2f86 0,var(--bg2) 30%,var(--bg) 70%) fixed;overflow-x:clip}
+/* bintang */
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 72%,#fff,transparent),radial-gradient(1.5px 1.5px at 46% 34%,#ffe9a8,transparent),radial-gradient(1px 1px at 64% 12%,#fff,transparent),radial-gradient(2px 2px at 78% 58%,#fff,transparent),radial-gradient(1px 1px at 88% 26%,#ffe9a8,transparent),radial-gradient(1.5px 1.5px at 8% 88%,#fff,transparent),radial-gradient(1px 1px at 54% 92%,#fff,transparent),radial-gradient(1.5px 1.5px at 94% 84%,#fff,transparent),radial-gradient(1px 1px at 36% 8%,#fff,transparent);animation:twinkle 5s ease-in-out infinite alternate}
+body::after{transform:translate(3vw,6vh) scale(1.2);opacity:.6;animation-delay:-2.5s}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
 h1,h2,.t{font-family:"Chakra Petch",sans-serif;font-weight:700;margin:0;line-height:1.08}
-a:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:18px max(4vw,14px) 48px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold2);outline-offset:4px}
+.wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:18px max(4vw,14px) 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Chakra Petch";font-size:20px;color:var(--ink);text-decoration:none}
+.logo img{width:40px;height:40px;border-radius:10px}
+.logo span{color:var(--gold)}
+.top small{color:var(--mute);font-size:14px}
+.hero{text-align:center}
+.hero .k{font-family:Cinzel,serif;font-weight:700;letter-spacing:.24em;color:var(--gold);font-size:14px}
+.hero h1{font-family:Cinzel,serif;font-weight:900;font-size:clamp(30px,6.4vw,52px);margin-top:8px;text-wrap:balance;text-shadow:0 2px 24px rgba(245,201,92,.35)}
+.hero p{color:var(--mute);max-width:46ch;margin:10px auto 0;font-size:17px}
+
+/* ===== kad ajaib ===== */
+.deck{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:clamp(14px,4vw,48px);margin:34px 0 10px;perspective:1100px}
+.mcard{position:relative;display:block;aspect-ratio:5/7.2;text-decoration:none;color:var(--ink);transform-style:preserve-3d;--rx:0deg;--ry:0deg;animation:float 4.5s ease-in-out infinite}
+.mcard:nth-child(2){animation-delay:-2.2s}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.mcard .tilt{position:absolute;inset:0;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out;transform-style:preserve-3d;border-radius:20px}
+.mcard .frame{position:absolute;inset:0;border-radius:20px;padding:7px;background:linear-gradient(145deg,var(--gold2),var(--gold) 22%,var(--gold3) 48%,var(--gold) 70%,var(--gold2));box-shadow:0 0 0 1px rgba(0,0,0,.5),0 24px 50px rgba(0,0,0,.55),0 0 46px var(--glow)}
+.mcard .face{position:relative;height:100%;border-radius:14px;overflow:hidden;background:radial-gradient(120% 70% at 50% 30%,var(--c1),var(--c2) 70%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(10px,3vw,18px) 10px}
+.mcard .face::before{content:"";position:absolute;inset:8px;border:1.5px solid rgba(245,201,92,.6);border-radius:10px;pointer-events:none}
+.mcard .face::after{content:"";position:absolute;inset:13px;border:1px dashed rgba(245,201,92,.35);border-radius:7px;pointer-events:none}
+.corner{position:absolute;width:30px;height:30px;fill:var(--gold)}
+.corner.a{left:5px;top:5px}.corner.b{right:5px;top:5px;transform:scaleX(-1)}.corner.c{left:5px;bottom:5px;transform:scaleY(-1)}.corner.d{right:5px;bottom:5px;transform:scale(-1)}
+.mcard .lbl{position:relative;margin-top:clamp(12px,3vw,20px);font-family:Cinzel,serif;font-weight:700;letter-spacing:.2em;font-size:clamp(10px,2.6vw,13px);color:var(--gold2)}
+.orb{position:relative;width:62%;aspect-ratio:1;margin:clamp(6px,2vw,14px) auto 0;display:grid;place-items:center}
+.orb .ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(255,241,184,.9),transparent 30%,transparent 50%,rgba(255,241,184,.7),transparent 80%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:spin 6s linear infinite}
+.orb .glow{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);animation:pulse 2.6s ease-in-out infinite}
+.orb svg{position:relative;width:74%;height:74%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+@keyframes spin{to{rotate:360deg}}
+@keyframes pulse{0%,100%{opacity:.55;scale:.92}50%{opacity:1;scale:1.05}}
+.mcard .nm{position:relative;margin-top:auto;font-family:Cinzel,serif;font-weight:900;font-size:clamp(22px,6.2vw,40px);line-height:1;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 18px var(--glow)}
+.mcard .sub{position:relative;font-weight:800;font-size:clamp(12px,3.2vw,16px);color:var(--gold2);margin-top:6px}
+.mcard .rib{position:relative;margin:clamp(8px,2.4vw,14px) 0 clamp(6px,2vw,12px);padding:4px 14px;border-radius:999px;background:linear-gradient(var(--gold2),var(--gold));color:#3a2600;font-weight:900;font-size:clamp(10px,2.8vw,13px);box-shadow:0 3px 0 var(--gold3)}
+.sheen{position:absolute;inset:0;border-radius:14px;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.08) 40%,rgba(255,241,184,.38) 47%,rgba(160,220,255,.22) 52%,rgba(255,255,255,.06) 58%,transparent 68%);background-size:250% 100%;mix-blend-mode:screen;animation:sheen 4.2s ease-in-out infinite}
+.mcard:nth-child(2) .sheen{animation-delay:-2s}
+@keyframes sheen{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
+.spark{position:absolute;width:10px;height:10px;pointer-events:none;background:radial-gradient(circle,#fff 0,#fff1b8 30%,transparent 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:spark 2.4s ease-in-out infinite}
+@keyframes spark{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1.2}}
+.mcard:hover .frame,.mcard:focus-visible .frame{box-shadow:0 0 0 1px rgba(0,0,0,.5),0 28px 60px rgba(0,0,0,.6),0 0 80px var(--glow)}
+.mcard.pick{animation:none;z-index:5}
+.mcard.pick .tilt{transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform:scale(1.12) rotateY(360deg)}
+.deck.going .mcard:not(.pick){opacity:0;scale:.85;transition:.35s}
+.tap{text-align:center;color:var(--mute);font-weight:800;margin-top:14px}
+.tap b{color:var(--gold)}
+
+/* ===== dek tahun atau tingkatan ===== */
+#lv[hidden],#pilih[hidden]{display:none}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--gold);background:rgba(245,201,92,.12);color:var(--gold2);font:800 15px Nunito,sans-serif;cursor:pointer}
+.back:hover{background:rgba(245,201,92,.25)}
+.lvhead{display:flex;align-items:center;gap:16px;margin:22px 0 4px;flex-wrap:wrap}
+.lvhead h2{font-family:Cinzel,serif;font-weight:900;font-size:clamp(28px,6vw,44px);text-shadow:0 0 24px var(--glow)}
+.lvsub{color:var(--mute);margin:4px 0 0}
+.years{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;perspective:900px}
+.years li{animation:deal .5s cubic-bezier(.2,1.3,.5,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes deal{from{opacity:0;transform:translateY(40px) rotateX(40deg) scale(.8)}}
+.yc{position:relative;display:flex;flex-direction:column;aspect-ratio:5/6.4;border-radius:16px;padding:5px;text-decoration:none;color:var(--ink);background:linear-gradient(145deg,var(--gold2),var(--gold) 25%,var(--gold3) 50%,var(--gold) 75%,var(--gold2));box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .2s,box-shadow .2s}
+.yc .in{position:relative;flex:1;border-radius:11px;overflow:hidden;background:radial-gradient(110% 80% at 50% 20%,var(--c1),var(--c2) 75%);display:flex;flex-direction:column;padding:12px 12px 14px}
+.yc .in::before{content:"";position:absolute;inset:6px;border:1px solid rgba(245,201,92,.5);border-radius:8px;pointer-events:none}
+.yc .num{position:absolute;right:10px;bottom:-14px;font-family:Cinzel,serif;font-weight:900;font-size:96px;line-height:1;color:rgba(255,255,255,.14)}
+.yc .st{align-self:flex-start;position:relative;font-size:11px;font-weight:900;letter-spacing:.06em;padding:3px 10px;border-radius:999px;background:linear-gradient(var(--gold2),var(--gold));color:#3a2600}
+.yc b{position:relative;margin-top:auto;font-family:Cinzel,serif;font-weight:900;font-size:22px;line-height:1.1}
+.yc .s{position:relative;font-size:14px;color:rgba(255,255,255,.88);margin-top:4px}
+a.yc:hover,a.yc:focus-visible{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 22px 40px rgba(0,0,0,.55),0 0 40px var(--glow)}
+a.yc .sheen{border-radius:11px;inset:5px}
+.yc.off{filter:grayscale(.75) brightness(.7);background:linear-gradient(145deg,#8a8a8a,#555)}
+.yc.off .st{background:rgba(255,255,255,.22);color:#fff}
+
+.foot{margin-top:44px;padding-top:18px;border-top:1px solid var(--edge);color:var(--mute);font-size:14px;display:grid;gap:8px;max-width:75ch}
+.foot p{margin:0}
+@media(max-width:520px){.years{grid-template-columns:1fr 1fr;gap:12px}.yc b{font-size:20px}.corner{width:22px;height:22px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-
-<style>
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
-.logo{display:flex;align-items:center;gap:10px;font-family:"Chakra Petch";font-size:20px}
-.logo img{width:40px;height:40px;border-radius:10px}
-.logo span{color:var(--blue2)}
-.top small{color:var(--mute);font-size:14px}
-.hero h1{font-size:clamp(34px,6.4vw,54px);max-width:16ch;text-wrap:balance}
-.hero p{color:var(--mute);max-width:52ch;margin:12px 0 0;font-size:17px}
-</style>
 <header class="top">
-  <div class="logo"><img src="/icon-192.png" alt="">belajar<span>.iluvsabah</span></div>
+  <a class="logo" href="/"><img src="/icon-192.png" alt="">belajar<span>.iluvsabah</span></a>
   <small>Belajar sambil main · percuma</small>
 </header>
-<section class="hero">
-  <h1>Pilih tahun atau tingkatan kamu, kemudian mula main.</h1>
-  <p>Setiap subjek ialah satu game: Kad Ilmu untuk belajar, kemudian Padankan, Kuiz dan Cabaran Bos untuk menguji diri. Kumpul XP dan trofi emas.</p>
+
+<section id="pilih">
+  <div class="hero">
+    <div class="k">PILIH KAD KAMU</div>
+    <h1>Kamu sekolah mana?</h1>
+    <p>Setiap subjek ialah satu game: Kad Ilmu, permainan, kuiz dan bos untuk ditumpaskan. Kumpul syiling, XP dan trofi emas.</p>
+  </div>
+  <div class="deck" id="deck"></div>
+  <p class="tap">Tekan satu <b>kad</b> untuk mula</p>
 </section>
 
-<style>
-.forms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end;margin:30px 0 0;padding:0;list-style:none}
-.form{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;border-radius:18px;border:2px solid var(--edge);background:linear-gradient(170deg,var(--c1),var(--c2));text-decoration:none;color:var(--ink);overflow:hidden;transition:transform .18s,box-shadow .18s}
-.forms li:nth-child(1) .form{min-height:230px}.forms li:nth-child(2) .form{min-height:250px}.forms li:nth-child(3) .form{min-height:270px}.forms li:nth-child(4) .form{min-height:290px}.forms li:nth-child(5) .form{min-height:310px}
-.form .num{position:absolute;right:10px;top:-6px;font-family:"Chakra Petch";font-size:110px;line-height:1;opacity:.22}
-.form b{font-family:"Chakra Petch";font-size:22px;position:relative}
-.form .s{position:relative;font-size:14px;color:rgba(255,255,255,.85);margin-top:4px}
-.form .badge{position:absolute;left:14px;top:14px;font-size:12px;font-weight:900;padding:2px 10px;border-radius:999px;background:var(--gold);color:#2a1a00}
-a.form:hover,a.form:focus-visible{transform:translateY(-6px) scale(1.03);border-color:#fff;box-shadow:0 0 0 3px var(--blue),0 18px 40px rgba(0,0,0,.5)}
-.form.off{filter:saturate(.3);opacity:.72}
-.form.off .badge{background:rgba(255,255,255,.2);color:#fff}
-.rendah{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px;border-radius:16px;border:1px dashed var(--edge);background:var(--glass)}
-.rendah b{font-family:"Chakra Petch";font-size:18px}
-.rendah span{color:var(--mute);font-size:14px}
-.lvh{font-size:24px;margin:34px 0 0}
-.forms.sr{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:14px}.forms.sr li .form{min-height:180px!important}.forms.sr .num{font-size:90px}
-@media(max-width:760px){.forms.sr{grid-template-columns:1fr 1fr 1fr}.forms.sr li:first-child{grid-column:auto}}
-.foot{margin-top:36px;padding-top:18px;border-top:1px solid var(--edge);color:var(--mute);font-size:14px;display:grid;gap:8px;max-width:75ch}
-.foot p{margin:0}
-@media(max-width:760px){.forms{grid-template-columns:1fr 1fr}.forms li .form{min-height:150px!important}.forms li:first-child{grid-column:1/-1}.forms li:first-child .form{min-height:190px!important}}
-</style>
-<h2 class="lvh">Sekolah menengah</h2>
-<ul class="forms" id="forms"></ul>
-<h2 class="lvh">Sekolah rendah</h2>
-<ul class="forms sr" id="sr"></ul>
+<section id="lv" hidden>
+  <button class="back" id="back" type="button">← Tukar sekolah</button>
+  <div class="lvhead"><h2 id="lvT"></h2></div>
+  <p class="lvsub" id="lvS"></p>
+  <ul class="years" id="years"></ul>
+</section>
 
 <footer class="foot">
   <p>Kandungan sekolah menengah mengikut DSKP KSSM, sekolah rendah mengikut DSKP KSSR (Semakan 2017). Murid yang masuk Tingkatan 1 pada 2027 mengikuti Kurikulum Persekolahan 2027 (KP2027), dan sebahagian topiknya berbeza.</p>
@@ -82,25 +133,40 @@ a.form:hover,a.form:focus-visible{transform:translateY(-6px) scale(1.03);border-
 </div>
 <script>
 {
-const F=[
- [1,"Sains dan Matematik sudah boleh dimain","/t1/","#1747c9","#0a1d5c"],
- [2,"Akan datang","","#6b2bd9","#1c0b52"],
- [3,"Akan datang","","#0f8a5a","#053324"],
- [4,"Akan datang","","#c2263f","#470815"],
- [5,"Akan datang","","#d98a00","#4a2600"]];
-const R=[
- [1,"Akan datang","","#ff8a1f","#5a2600"],
- [2,"Matematik dan Sains","/tahun2/","#ff4f6d","#4f0a1a"],
- [3,"Matematik dan Sains","/tahun3/","#13a36b","#064a30"],
- [4,"Akan datang","","#2ec4ff","#08324f"],
- [5,"Akan datang","","#b06bff","#2a0a6b"],
- [6,"Akan datang","","#ffc83d","#4a3000"]];
-document.getElementById("sr").innerHTML=R.map(([n,s,u,c1,c2])=>{
- const inner=`<span class="badge">${u?"MAIN SEKARANG":"AKAN DATANG"}</span><span class="num" aria-hidden="true">${n}</span><b>Tahun ${n}</b><span class="s">${s}</span>`;
- return `<li>${u?`<a class="form" href="${u}" style="--c1:${c1};--c2:${c2}">${inner}</a>`:`<div class="form off" style="--c1:${c1};--c2:${c2}">${inner}</div>`}</li>`}).join("");
-document.getElementById("forms").innerHTML=F.map(([n,s,u,c1,c2])=>{
- const inner=`<span class="badge">${u?"MAIN SEKARANG":"AKAN DATANG"}</span><span class="num" aria-hidden="true">${n}</span><b>Tingkatan ${n}</b><span class="s">${s}</span>`;
- return `<li>${u?`<a class="form" href="${u}" style="--c1:${c1};--c2:${c2}">${inner}</a>`:`<div class="form off" style="--c1:${c1};--c2:${c2}">${inner}</div>`}</li>`}).join("");
+const $=id=>document.getElementById(id);
+const CORNER='<path d="M2 2h16c-6 2-10 6-12 12-2-4-4-8-4-12zm4 4c2 0 4 1 5 3-2 0-4 1-5 3V6z"/><circle cx="20" cy="4" r="2"/><circle cx="4" cy="20" r="2"/>';
+const EMB={
+ rendah:`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 34c-12-8-30-10-44-6v62c14-4 32-2 44 6 12-8 30-10 44-6V28c-14-4-32-2-44 6z" fill="#fff6e0" stroke="#f5c95c" stroke-width="4" stroke-linejoin="round"/><path d="M60 34v62" stroke="#c9963a" stroke-width="3"/><path d="M26 44c8-2 18-1 26 3M26 56c8-2 18-1 26 3M26 68c8-2 18-1 26 3M68 47c8-4 18-5 26-3M68 59c8-4 18-5 26-3M68 71c8-4 18-5 26-3" stroke="#e0a9b3" stroke-width="3" stroke-linecap="round"/><path d="M60 6l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffd84a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M96 84l14 14-6 6-14-14z" fill="#3d8bff" stroke="#fff" stroke-width="2"/><path d="M90 90l-4-10 10 4z" fill="#ffd9a6"/></svg>`,
+ menengah:`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="56" rx="50" ry="18" fill="none" stroke="#8fd3ff" stroke-width="3" transform="rotate(-25 60 56)"/><ellipse cx="60" cy="56" rx="50" ry="18" fill="none" stroke="#f5c95c" stroke-width="3" transform="rotate(25 60 56)"/><path d="M48 20h24M52 20v30L30 92a8 8 0 0 0 7 12h46a8 8 0 0 0 7-12L68 50V20" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M38 80h44l8 14a6 6 0 0 1-5 9H35a6 6 0 0 1-5-9z" fill="#5ab8ff"/><circle cx="50" cy="90" r="4" fill="#fff"/><circle cx="64" cy="86" r="3" fill="#fff"/><circle cx="104" cy="36" r="6" fill="#f5c95c"/><circle cx="16" cy="78" r="5" fill="#8fd3ff"/></svg>`};
+const L={
+ rendah:{t:"Sekolah Rendah",lbl:"SEKOLAH",nm:"Rendah",sub:"Tahun 1 hingga 6",c1:"#c3335a",c2:"#3d0a22",glow:"rgba(255,110,150,.55)",lvs:"Pilih tahun kamu. Matematik dan Sains, ikut DSKP KSSR.",
+  items:[[1,"Akan datang","","#c8792a","#3d1c00"],[2,"Matematik dan Sains","/tahun2/","#e0405f","#4f0a1a"],[3,"Matematik dan Sains","/tahun3/","#16a870","#053524"],[4,"Akan datang","","#2b9fd8","#08324f"],[5,"Akan datang","","#8b5be0","#24094f"],[6,"Akan datang","","#d9a520","#3d2a00"]],word:"Tahun"},
+ menengah:{t:"Sekolah Menengah",lbl:"SEKOLAH",nm:"Menengah",sub:"Tingkatan 1 hingga 5",c1:"#2a5be0",c2:"#0a1650",glow:"rgba(110,170,255,.6)",lvs:"Pilih tingkatan kamu. Ikut DSKP KSSM.",
+  items:[[1,"Sains dan Matematik","/t1/","#2a5be0","#0a1d5c"],[2,"Akan datang","","#6b2bd9","#1c0b52"],[3,"Akan datang","","#0f8a5a","#053324"],[4,"Akan datang","","#c2263f","#470815"],[5,"Akan datang","","#d98a00","#4a2600"]],word:"Tingkatan"}};
+const open=k=>L[k].items.filter(x=>x[2]).length;
+const sparks=()=>[[12,18,0],[82,12,.8],[88,64,1.6],[8,70,.4],[50,6,1.2]].map(([x,y,d])=>`<i class="spark" style="left:${x}%;top:${y}%;animation-delay:${d}s"></i>`).join("");
+$("deck").innerHTML=["rendah","menengah"].map(k=>{const v=L[k];return `<a class="mcard" href="#${k}" data-k="${k}" style="--c1:${v.c1};--c2:${v.c2};--glow:${v.glow}" aria-label="${v.t}, ${v.sub}">
+ <div class="tilt"><div class="frame"><div class="face">${["a","b","c","d"].map(c=>`<svg class="corner ${c}" viewBox="0 0 24 24" aria-hidden="true">${CORNER}</svg>`).join("")}
+ <div class="lbl">${v.lbl}</div><div class="orb"><div class="glow"></div><div class="ring"></div>${EMB[k]}</div>
+ <div class="nm">${v.nm}</div><div class="sub">${v.sub}</div><div class="rib">${open(k)} ${v.word.toLowerCase()} dibuka</div><div class="sheen"></div>${sparks()}</div></div></div></a>`}).join("");
+
+/* condong ikut jari / tetikus */
+document.querySelectorAll(".mcard").forEach(c=>{
+ const mv=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty("--ry",(x*18)+"deg");c.style.setProperty("--rx",(-y*18)+"deg")};
+ c.addEventListener("pointermove",mv);c.addEventListener("pointerleave",()=>{c.style.setProperty("--rx","0deg");c.style.setProperty("--ry","0deg")});
+ c.addEventListener("click",e=>{e.preventDefault();const k=c.dataset.k;if(matchMedia("(prefers-reduced-motion: reduce)").matches){location.hash=k;return}
+  $("deck").classList.add("going");c.classList.add("pick");setTimeout(()=>{location.hash=k},620)})});
+
+function show(){const k=location.hash.slice(1),v=L[k];
+ document.querySelectorAll(".mcard").forEach(c=>c.classList.remove("pick"));$("deck").classList.remove("going");
+ if(!v){$("lv").hidden=true;$("pilih").hidden=false;return}
+ $("pilih").hidden=true;$("lv").hidden=false;$("lv").style.setProperty("--glow",v.glow);
+ $("lvT").textContent=v.t;$("lvS").textContent=v.lvs;
+ $("years").innerHTML=v.items.map(([n,s,u,c1,c2],i)=>{const inner=`<div class="in"><span class="st">${u?"MAIN SEKARANG":"AKAN DATANG"}</span><span class="num" aria-hidden="true">${n}</span><b>${v.word} ${n}</b><span class="s">${s}</span>${u?'<div class="sheen"></div>':""}</div>`;
+  return `<li style="--i:${i}">${u?`<a class="yc" href="${u}" style="--c1:${c1};--c2:${c2}">${inner}</a>`:`<div class="yc off" style="--c1:${c1};--c2:${c2}">${inner}</div>`}</li>`}).join("");
+ window.scrollTo({top:0})}
+$("back").addEventListener("click",()=>{history.pushState("",document.title,location.pathname+location.search);show()});
+addEventListener("hashchange",show);show();
 }
 </script>
 </body>
