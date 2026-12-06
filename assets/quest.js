@@ -1,5 +1,18 @@
 {
 const EMB={
+nisbah:`<line x1="15" y1="110" x2="185" y2="110" stroke="#fff" stroke-width="6"/>${[-3,-2,-1,0,1,2,3].map((n,i)=>`<line x1="${25+i*25}" y1="98" x2="${25+i*25}" y2="122" stroke="#fff" stroke-width="4"/><text x="${25+i*25}" y="150" text-anchor="middle" font-family="Chakra Petch" font-weight="700" font-size="20" fill="${n<0?"#ff8fa3":n>0?"#7cc4ff":"#fff"}">${n}</text>`).join("")}<circle cx="50" cy="80" r="12" fill="#ff4f6d"/><circle cx="150" cy="80" r="12" fill="#3d8bff"/>`,
+faktor:`<g font-family="Chakra Petch" font-weight="700" font-size="26" fill="#fff" text-anchor="middle"><text x="100" y="45">60</text><text x="55" y="105">2</text><text x="145" y="105">30</text><text x="100" y="165">2</text><text x="175" y="165">15</text></g><g stroke="#7cc4ff" stroke-width="5"><path d="M90 55L62 85M110 55L138 85M135 115L108 145M155 115L170 145"/></g><circle cx="55" cy="96" r="20" fill="none" stroke="#ffc83d" stroke-width="4"/><circle cx="100" cy="156" r="20" fill="none" stroke="#ffc83d" stroke-width="4"/>`,
+kuasa:`<rect x="35" y="45" width="110" height="110" fill="rgba(124,196,255,.25)" stroke="#fff" stroke-width="5"/><path d="M35 82h110M35 118h110M72 45v110M108 45v110" stroke="#7cc4ff" stroke-width="2"/><text x="160" y="60" font-family="Chakra Petch" font-weight="700" font-size="34" fill="#ffc83d">x²</text><text x="90" y="190" text-anchor="middle" font-family="Chakra Petch" font-weight="700" font-size="24" fill="#fff">√9 = 3</text>`,
+nisbah2:`<circle cx="100" cy="100" r="70" fill="#3d8bff" stroke="#fff" stroke-width="5"/><path d="M100 100L100 30A70 70 0 0 1 166.6 121.6z" fill="#ffc83d" stroke="#fff" stroke-width="4"/><text x="100" y="190" text-anchor="middle" font-family="Chakra Petch" font-weight="700" font-size="28" fill="#fff">2 : 3</text>`,
+algebra:`<g font-family="Chakra Petch" font-weight="700" text-anchor="middle"><text x="100" y="95" font-size="54" fill="#fff">3x+2y</text><text x="60" y="160" font-size="40" fill="#ffc83d">a</text><text x="140" y="160" font-size="40" fill="#7cc4ff">b²</text></g>`,
+neraca:`<path d="M100 40v120M60 170h80" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M30 70h140" stroke="#ffc83d" stroke-width="7" stroke-linecap="round"/><path d="M30 70l-18 45h36zM170 70l-18 45h36z" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="4"/><g font-family="Chakra Petch" font-weight="700" font-size="22" fill="#fff" text-anchor="middle"><text x="30" y="108">2x</text><text x="170" y="108">8</text></g>`,
+taksama:`<g font-family="Chakra Petch" font-weight="700" text-anchor="middle"><text x="100" y="115" font-size="80" fill="#ffc83d">≤</text></g><line x1="20" y1="160" x2="180" y2="160" stroke="#fff" stroke-width="5"/><circle cx="70" cy="160" r="10" fill="#fff"/><path d="M70 160H175" stroke="#3d8bff" stroke-width="9"/><path d="M175 150l12 10-12 10z" fill="#3d8bff"/>`,
+sudut:`<path d="M30 160H180M30 160L150 45" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M90 160A60 60 0 0 0 73 118" fill="none" stroke="#ffc83d" stroke-width="5"/><text x="110" y="140" font-family="Chakra Petch" font-weight="700" font-size="28" fill="#ffc83d">45°</text>`,
+poligon:`<path d="M100 25L166 63V137L100 175L34 137V63z" fill="rgba(124,196,255,.25)" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M100 25L100 175M34 63L166 137M166 63L34 137" stroke="#7cc4ff" stroke-width="2" stroke-dasharray="5 5"/>`,
+luas:`<path d="M30 40h140v70H100v60H30z" fill="rgba(255,200,61,.3)" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><g font-family="Chakra Petch" font-weight="700" font-size="20" fill="#fff" text-anchor="middle"><text x="100" y="32">10 cm</text><text x="65" y="115">A = ?</text></g>`,
+venn:`<rect x="15" y="30" width="170" height="140" rx="10" fill="none" stroke="#fff" stroke-width="5"/><circle cx="80" cy="100" r="45" fill="rgba(61,139,255,.45)" stroke="#fff" stroke-width="4"/><circle cx="125" cy="100" r="45" fill="rgba(255,200,61,.35)" stroke="#fff" stroke-width="4"/><text x="28" y="58" font-family="Chakra Petch" font-weight="700" font-size="22" fill="#fff">ξ</text>`,
+data:`<path d="M30 170V30M30 170H185" stroke="#fff" stroke-width="5"/>${[[50,90],[85,50],[120,110],[155,70]].map(([x,h],i)=>`<rect x="${x}" y="${170-h}" width="26" height="${h}" fill="${["#3d8bff","#ffc83d","#2ee59d","#ff4f6d"][i]}"/>`).join("")}`,
+pythagoras:`<path d="M40 160H140V60z" fill="rgba(124,196,255,.25)" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M125 160v-15h15" fill="none" stroke="#fff" stroke-width="3"/><g font-family="Chakra Petch" font-weight="700" font-size="24" fill="#fff" text-anchor="middle"><text x="90" y="188">a</text><text x="160" y="115">b</text><text x="78" y="100" fill="#ffc83d">c</text></g><text x="100" y="40" text-anchor="middle" font-family="Chakra Petch" font-weight="700" font-size="22" fill="#ffc83d">a²+b²=c²</text>`,
 flask:`<path d="M80 30h40v48l42 78a14 14 0 0 1-12 20H50a14 14 0 0 1-12-20l42-78z" fill="rgba(255,255,255,.1)" stroke="#fff" stroke-width="5"/><path d="M58 120h84l20 38a10 10 0 0 1-9 14H47a10 10 0 0 1-9-14z" fill="#3d8bff"/><circle cx="85" cy="140" r="7" fill="#fff" opacity=".7"/><circle cx="112" cy="152" r="5" fill="#fff" opacity=".6"/><rect x="74" y="22" width="52" height="12" rx="6" fill="#fff"/>`,
 cell:`<ellipse cx="100" cy="100" rx="78" ry="64" fill="rgba(46,229,157,.25)" stroke="#2ee59d" stroke-width="7"/><circle cx="92" cy="96" r="24" fill="#7b3cff" stroke="#fff" stroke-width="5"/><circle cx="88" cy="92" r="7" fill="#fff" opacity=".6"/><ellipse cx="140" cy="120" rx="14" ry="8" fill="#ff9a3d"/><ellipse cx="58" cy="124" rx="12" ry="7" fill="#ff9a3d"/><circle cx="140" cy="78" r="6" fill="#2ee59d"/>`,
 thermo:`<rect x="84" y="20" width="32" height="120" rx="16" fill="rgba(255,255,255,.15)" stroke="#fff" stroke-width="6"/><circle cx="100" cy="150" r="30" fill="#ff4f6d" stroke="#fff" stroke-width="6"/><rect x="93" y="60" width="14" height="90" fill="#ff4f6d"/><g stroke="#7cc4ff" stroke-width="6" stroke-linecap="round"><path d="M140 50h22M140 74h16M140 98h22"/></g><path d="M40 70c0-10 14-10 14 0 0-10 14-10 14 0 0 12-14 20-14 22 0-2-14-10-14-22z" fill="#ffc83d"/>`,
@@ -19,7 +32,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let actx;
 const snd=ok=>{try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;o.type=ok?"triangle":"sawtooth";o.frequency.setValueAtTime(ok?520:160,t);if(ok)o.frequency.exponentialRampToValueAtTime(1040,t+.12);g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(actx.destination);o.start();o.stop(t+.31)}catch(e){}};
-const DB={get(){let v=null;try{v=JSON.parse(localStorage.getItem("sainsT1Quest")||"null")}catch(e){}v=v&&v.best?v:{xp:0,best:{},read:{}};v.wrong=v.wrong||{};v.read=v.read||{};return v},set(v){try{localStorage.setItem("sainsT1Quest",JSON.stringify(v))}catch(e){}}};
+const DB={get(){let v=null;try{v=JSON.parse(localStorage.getItem((window.SUBJ||{}).key||"sainsT1Quest")||"null")}catch(e){}v=v&&v.best?v:{xp:0,best:{},read:{}};v.wrong=v.wrong||{};v.read=v.read||{};return v},set(v){try{localStorage.setItem((window.SUBJ||{}).key||"sainsT1Quest",JSON.stringify(v))}catch(e){}}};
 let save=DB.get();
 
 /* Istilah BI: tandakan istilah BM dengan padanan BI */
@@ -46,7 +59,7 @@ function drawHome(){
 }
 $("tiles").addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;sel=+t.dataset.i;drawHome();$("tiles").children[sel].focus();if(innerWidth<640)$("hTitle").scrollIntoView({behavior:"smooth",block:"center"})});
 $("hMs").addEventListener("click",e=>{const b=e.target.closest(".mi");if(b)start(sel,b.dataset.m)});
-document.addEventListener("keydown",e=>{if($("home").hidden||!e.target.closest(".tile"))return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){sel=(sel+(e.key==="ArrowRight"?1:8))%9;drawHome();$("tiles").children[sel].focus();e.preventDefault()}});
+document.addEventListener("keydown",e=>{if($("home").hidden||!e.target.closest(".tile"))return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){sel=(sel+(e.key==="ArrowRight"?1:C.length-1))%C.length;drawHome();$("tiles").children[sel].focus();e.preventDefault()}});
 
 function show(id){["home","game","done"].forEach(x=>$(x).hidden=x!==id);try{window.scrollTo({top:0})}catch(e){}}
 function start(ch,m){sel=ch;G={ch,m,xp:0,ok:0,n:0,hearts:null,tm:null};show("game");$("gName").textContent=`Bab ${ch+1} · ${MS.find(x=>x[0]===m)[1]}`;hud();({notes,match,order,quiz,boss,ulang})[m]()}
@@ -99,16 +112,24 @@ function order(){const [title,items]=C[G.ch].order;G.hearts=3;hud();let need=0;c
  draw();
 }
 function markWrong(qi,ok){const w=new Set(save.wrong[G.ch]||[]);if(ok){if(G.m==="ulang")w.delete(qi)}else w.add(qi);save.wrong[G.ch]=[...w];DB.set(save)}
+const norm=v=>String(v).toLowerCase().replace(/[−–]/g,"-").replace(/,/g,".").replace(/[^0-9.\-\/]/g,"");
+const same=(u,a)=>{const x=norm(u),y=norm(a);if(!x)return false;if(x===y)return true;const f=t=>t.includes("/")?t.split("/").reduce((p,q)=>p/q):parseFloat(t);const n1=f(x),n2=f(y);return isFinite(n1)&&isFinite(n2)&&Math.abs(n1-n2)<1e-9};
 function mcq({top,item,qi,next,timed}){
- const [tp,q,opts,expl,ex]=item,o=shuf(opts),right=opts[0],x=ex||{},sec=(x.fig||x.tbl)?40:25;
- A(`${top}${timed?'<div class="timer"><i id="tbar"></i></div>':""}<div style="margin-bottom:8px"><span class="tag tp">TP${tp}</span>${tp>=4?'<span class="tag k">KBAT</span>':""}</div>${fig(x.fig)}${tbl(x.tbl)}<h2>${tx(q)}</h2><div class="opts" id="op">${o.map((v,i)=>`<button class="ch" data-i="${i}"><b style="margin-right:8px">${"ABCD"[i]}</b>${tx(v)}</button>`).join("")}</div><div id="fbx"></div>`);
+ const [tp,q,opts,expl,ex]=item,x=ex||{},sec=(x.fig||x.tbl)?45:(Array.isArray(opts)?25:40);
+ const isian=!Array.isArray(opts),bp=!isian&&opts.length===2,right=isian?opts.a[0]:opts[0];
+ const o=isian?[]:bp?["Betul","Palsu"]:shuf(opts);
+ const head=`${top}${timed?'<div class="timer"><i id="tbar"></i></div>':""}<div style="margin-bottom:8px"><span class="tag tp">TP${tp}</span>${tp>=4?'<span class="tag k">KBAT</span>':""}${bp?'<span class="tag tp">Betul / Palsu</span>':isian?'<span class="tag tp">Jawapan isian</span>':""}</div>${fig(x.fig)}${tbl(x.tbl)}<h2>${tx(q)}</h2>`;
+ const body=isian?`<form class="isi" id="isf"><input id="isv" inputmode="decimal" autocomplete="off" placeholder="Jawapan" aria-label="Jawapan">${opts.u?`<span class="u">${esc(opts.u)}</span>`:""}<button class="btn" id="isb">SEMAK</button></form><p class="lead" style="margin:8px 0 0;font-size:14px">Tulis nombor sahaja. Nombor negatif guna tanda -, pecahan guna /, contoh 3/4.</p>`:`<div class="opts" id="op">${o.map((v,i)=>`<button class="ch" data-i="${i}"><b style="margin-right:8px">${"ABCD"[i]}</b>${tx(v)}</button>`).join("")}</div>`;
+ A(head+body+'<div id="fbx"></div>');
  let done=false;
- const resolve=(pick,btn)=>{if(done)return;done=true;clearInterval(G.tm);const ok=pick===right;award(ok);markWrong(qi,ok);
-  [...$("op").children].forEach(b=>{b.disabled=true;if(o[+b.dataset.i]===right)b.classList.add("ok")});
-  if(btn&&!ok)btn.classList.add("no","shake");
-  $("fbx").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Tepat!":pick==null?"Masa tamat!":"Belum tepat."}</b><div>${ok?"":`Jawapan: <b>${tx(right)}</b>. `}${tx(expl||"")}</div><div class="r"><button class="btn" id="nx">TERUSKAN</button></div></div>`;
+ const resolve=(pick,btn)=>{if(done)return;done=true;clearInterval(G.tm);
+  const ok=pick!=null&&(isian?opts.a.some(a=>same(pick,a)):pick===right);award(ok);markWrong(qi,ok);
+  if(isian){$("isv").disabled=true;$("isb").disabled=true;$("isv").classList.add(ok?"ok":"no")}
+  else{[...$("op").children].forEach(b=>{b.disabled=true;if(o[+b.dataset.i]===right)b.classList.add("ok")});if(btn&&!ok)btn.classList.add("no","shake")}
+  $("fbx").innerHTML=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Tepat!":pick==null?"Masa tamat!":"Belum tepat."}</b><div>${ok?"":`Jawapan: <b>${tx(right)}${isian&&opts.u?" "+esc(opts.u):""}</b>. `}${tx(expl||"")}</div><div class="r"><button class="btn" id="nx">TERUSKAN</button></div></div>`;
   $("nx").focus({preventScroll:true});$("nx").addEventListener("click",next)};
- $("op").addEventListener("click",e=>{const b=e.target.closest(".ch");if(b)resolve(o[+b.dataset.i],b)});
+ if(isian){$("isf").addEventListener("submit",e=>{e.preventDefault();const v=$("isv").value;if(!norm(v)){$("isv").focus();return}resolve(v,null)});$("isv").focus({preventScroll:true})}
+ else $("op").addEventListener("click",e=>{const b=e.target.closest(".ch");if(b)resolve(o[+b.dataset.i],b)});
  if(timed){let t=sec;const bar=$("tbar");G.tm=setInterval(()=>{t-=.1;bar.style.width=Math.max(0,t/sec*100)+"%";if(t<=0)resolve(null,null)},100)}
 }
 function runSet(idx,timed,label){let k=0;const bank=C[G.ch].q;
