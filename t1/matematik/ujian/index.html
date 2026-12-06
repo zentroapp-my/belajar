@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ujian Diagnostik Matematik T1</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#030a24">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful game for a 13-year-old, honest report for the parent
+   IDEA: an "obby" course: 13 worlds, 39 floating blocks, one per question
+   PICTURE: an original blocky avatar hopping block to block above the clouds
+   COLOUR and TYPE: sky blue, grass green, coin yellow, bold outlines; Lilita One + Nunito
+   LAYOUT: HUD bar, course strip, big question card with chunky answer buttons */
+:root{color-scheme:light dark;--sky:light-dark(#4fb8ff,#0b1533);--sky2:light-dark(#c9ecff,#1f2f66);--ink:light-dark(#10213a,#eef3ff);--card:light-dark(#ffffff,#16224a);--soft:light-dark(#eef6ff,#22306a);--line:#0c1730;--grass:#3fbf4a;--dirt:#9a6532;--coin:#ffc928;--bad:#ff4d5e;--good:#22c55e;--acc:#7b3cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--sky) 0,var(--sky2) 70%);background-attachment:fixed;color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.g{font-family:"Lilita One",Impact,sans-serif;font-weight:400;letter-spacing:.01em;margin:0;line-height:1.05}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coin);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:16px max(4vw,14px) 48px}
+.btn{background:var(--grass);color:#fff;border:3px solid var(--line);border-radius:14px;padding:12px 22px;min-height:48px;font-family:"Lilita One",sans-serif;font-size:20px;box-shadow:0 5px 0 var(--line);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.btn.alt{background:var(--acc)}.btn.ghost{background:var(--card);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.panel{background:var(--card);border:3px solid var(--line);border-radius:20px;box-shadow:0 8px 0 var(--line);padding:clamp(18px,4vw,32px)}
+#start .hero{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:20px;align-items:center}
+#start h1{font-size:clamp(36px,7vw,52px);color:var(--acc)}
+#start h1 span{color:var(--grass)}
+.field{display:block;margin:18px 0 6px;font-weight:900}
+input[type=text]{width:100%;font:800 18px Nunito,sans-serif;padding:12px 14px;border:3px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);min-height:48px}
+.skins{display:flex;gap:10px;flex-wrap:wrap}
+.skin{width:52px;height:52px;border:3px solid var(--line);border-radius:12px;padding:0}
+.skin[aria-pressed=true]{outline:4px solid var(--coin);outline-offset:2px}
+.worlds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:20px 0;padding:0;list-style:none}
+.worlds li{background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:800}
+.worlds b{display:block;font-family:"Lilita One",sans-serif;font-weight:400;color:var(--acc)}
+.note{font-size:13px;opacity:.75;margin-top:12px}
+#hist{margin-top:14px;font-size:14px}
+@media(max-width:600px){#start .hero{grid-template-columns:1fr}#start .hero svg{width:120px;justify-self:center;order:-1}}
+</style>
+<p style="margin:0 0 12px"><a href="/t1/matematik/" style="color:var(--ink);font-weight:900">← Kembali ke Matematik T1 Quest</a></p>
+<section id="start" class="panel">
+  <div class="hero">
+    <div>
+      <h1>Obby <span>Matematik</span> T1</h1>
+      <p>Lompat 39 blok, lalui 13 dunia. Jawab betul, kumpul syiling. Jawab salah, blok runtuh! Sediakan kertas dan pensel untuk mengira. Jangan main teka!</p>
+    </div>
+    <svg id="heroAv" viewBox="0 0 60 90" width="170" aria-hidden="true"></svg>
+  </div>
+  <label class="field" for="nm">Nama pemain</label>
+  <input id="nm" type="text" value="" placeholder="Tulis nama kamu" autocomplete="off">
+  <div class="field">Pilih warna avatar</div>
+  <div class="skins" id="skins"></div>
+  <ul class="worlds" id="worldList"></ul>
+  <button class="btn" id="go">MULA MAIN</button>
+  <p class="note">Soalan berdasarkan silibus KSSM Matematik Tingkatan 1 (13 bab). Ada 39 soalan, 3 bagi setiap bab, dan tiada had masa.</p>
+  <div id="hist"></div>
+</section>
+
+<style>
+#play[hidden],#start[hidden],#end[hidden]{display:none}
+.hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.chip{background:var(--card);border:3px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:900;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.chip .c{width:16px;height:16px;border-radius:50%;background:var(--coin);border:2px solid var(--line)}
+.chip.w{background:var(--acc);color:#fff}
+.course{position:relative;overflow-x:auto;scroll-behavior:smooth;padding:96px 10px 26px;margin:0 -4px 14px;scrollbar-width:none}
+.course::-webkit-scrollbar{display:none}
+.track{display:flex;gap:14px;align-items:flex-end;width:max-content;padding-right:40vw}
+.blk{width:46px;height:30px;flex:none;border:3px solid var(--line);border-radius:6px;background:linear-gradient(var(--grass) 0 38%,var(--dirt) 38%);position:relative;transition:transform .5s,opacity .5s}
+.blk:nth-child(odd){transform:translateY(-14px)}
+.blk.new{border-top-width:5px}
+.blk.ok{background:linear-gradient(var(--coin) 0 38%,#c48a12 38%)}
+.blk.bad{transform:translateY(40px) rotate(14deg);opacity:.35}
+.flag{flex:none;width:46px;height:70px;position:relative}
+.flag::before{content:"";position:absolute;left:8px;bottom:0;width:5px;height:70px;background:var(--line)}
+.flag::after{content:"";position:absolute;left:13px;top:0;width:30px;height:22px;background:repeating-conic-gradient(var(--line) 0 25%,#fff 0 50%) 0 0/11px 11px;border:2px solid var(--line)}
+#av{position:absolute;top:8px;width:44px;transition:left .45s cubic-bezier(.3,1.6,.5,1)}
+#av.hop{animation:hop .45s}#av.fall{animation:fall .6s}
+@keyframes hop{40%{transform:translateY(-34px)}}
+@keyframes fall{30%{transform:translateY(30px) rotate(-20deg)}60%{transform:translateY(-20px)}}
+.qcard h2{font-size:clamp(22px,4.2vw,30px);margin:6px 0 18px;font-family:Nunito,sans-serif;font-weight:900;line-height:1.3}
+.wn{font-family:"Lilita One",sans-serif;color:var(--acc);font-size:17px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--soft);border:3px solid var(--line);border-radius:14px;padding:12px 14px;min-height:64px;font-weight:800;font-size:17px;box-shadow:0 5px 0 var(--line);transition:transform .08s}
+.opt:hover:not(:disabled){background:light-dark(#dff0ff,#2c3d80)}
+.opt:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.opt .k{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:var(--line);color:#fff;font-family:"Lilita One",sans-serif}
+.opt.right{background:var(--good);color:#fff}.opt.wrong{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:18px;border-radius:14px;padding:14px 16px;border:3px solid var(--line);display:grid;gap:10px}
+.fb.ok{background:light-dark(#dcfce7,#14532d)}.fb.no{background:light-dark(#ffe1e4,#5c1620)}
+.fb h3{font-size:24px}
+.fb .row{display:flex;justify-content:flex-end}
+.toast{position:fixed;inset:0;display:grid;place-items:center;background:rgba(5,10,30,.55);z-index:5;padding:16px}
+.toast .panel{text-align:center;max-width:380px;animation:pop .35s}
+.stars{font-size:46px;color:var(--coin);-webkit-text-stroke:2px var(--line);letter-spacing:4px}
+.stars .off{color:light-dark(#d5dbe6,#3a4675)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.opt{min-height:56px}}
+</style>
+<section id="play" hidden>
+  <div class="hud">
+    <span class="chip w" id="hWorld">Dunia 1</span>
+    <span class="chip" id="hQ">1/39</span>
+    <span class="chip"><span class="c"></span><span id="hCoin">0</span></span>
+    <span class="chip" id="hStreak">Combo 0</span>
+  </div>
+  <div class="course" id="course"><div class="track" id="track"></div><svg id="av" viewBox="0 0 60 90" aria-hidden="true"></svg></div>
+  <div class="panel qcard">
+    <div class="wn" id="qTopic"></div>
+    <h2 id="qText"></h2>
+    <div class="opts" id="opts"></div>
+    <div id="fb"></div>
+  </div>
+</section>
+
+<style>
+.res h1{font-size:clamp(34px,6vw,48px)}
+.big{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.score{font-family:"Lilita One",sans-serif;font-size:clamp(54px,12vw,84px);line-height:1;color:var(--acc)}
+.rank{display:inline-block;background:var(--coin);border:3px solid var(--line);border-radius:12px;padding:4px 12px;font-family:"Lilita One",sans-serif;font-size:22px}
+.rep{margin-top:22px}
+.rep h2{font-size:28px;margin-bottom:4px}
+.trow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 92px;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dashed light-dark(#c8d3e6,#33407a)}
+.bar{height:16px;border:2px solid var(--line);border-radius:999px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%}
+.tag{font-weight:900;font-size:14px;text-align:center;border-radius:8px;padding:3px 6px;color:#fff;white-space:nowrap}
+.tK{background:var(--good)}.tS{background:#f59e0b}.tL{background:var(--bad)}
+.focus{background:var(--soft);border:3px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:18px}
+.focus ul{margin:6px 0 0;padding-left:20px}
+details{margin-top:18px}summary{font-weight:900;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.wr{border-left:5px solid var(--bad);padding:8px 12px;margin:10px 0;background:var(--soft);border-radius:0 10px 10px 0;font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:600px){.trow{grid-template-columns:minmax(0,1fr) 84px}.trow .bar{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="end" class="panel res" hidden>
+  <h1 id="eTitle">Tahniah!</h1>
+  <div class="big"><div class="score" id="eScore"></div><div><div class="rank" id="eRank"></div><p id="eCoins" style="margin:8px 0 0"></p></div></div>
+  <div class="rep">
+    <h2>Laporan kefahaman</h2>
+    <p id="eSum" style="margin:0"></p>
+    <div id="eTopics"></div>
+    <div class="focus" id="eFocus"></div>
+    <details><summary id="eWrongH">Semak jawapan yang salah</summary><div id="eWrong"></div></details>
+  </div>
+  <div class="acts">
+    <button class="btn" id="again">MAIN SEMULA</button>
+    <button class="btn ghost" id="copy">Salin laporan</button>
+    <a class="btn alt" href="/t1/matematik/" style="text-decoration:none;display:inline-flex;align-items:center">BELAJAR DI MATEMATIK QUEST</a>
+  </div>
+  <p class="note" id="copyMsg"></p>
+</section>
+</div>
+
+<footer style="text-align:center;font-size:13px;opacity:.75;padding:8px 16px 28px">Hakcipta Terpelihara © 2026 Zentro AI Solution</footer>
+<script>
+{
+const T=[
+ ["Nombor Nisbah","Lembah Integer"],["Faktor dan Gandaan","Hutan Faktor"],["Kuasa Dua, Punca Kuasa Dua, Kuasa Tiga dan Punca Kuasa Tiga","Gua Kuasa"],
+ ["Nisbah, Kadar dan Kadaran","Pasar Nisbah"],["Ungkapan Algebra","Menara Algebra"],["Persamaan Linear","Jambatan Neraca"],["Ketaksamaan Linear","Laluan Ketaksamaan"],
+ ["Garis dan Sudut","Padang Sudut"],["Poligon Asas","Istana Poligon"],["Perimeter dan Luas","Taman Luas"],["Pengenalan Set","Pulau Set"],["Pengendalian Data","Bandar Data"],["Teorem Pythagoras","Puncak Pythagoras"]];
+const Q=[
+[0,"Hitung −12 + 5 − (−3).",["−4","−10","−20","4"],"−12 + 5 = −7. Kemudian −7 − (−3) = −7 + 3 = −4."],
+[0,"Hitung −24 ÷ (−6) × 2.",["8","2","−8","−2"],"Kiri ke kanan: −24 ÷ (−6) = 4, kemudian 4 × 2 = 8."],
+[0,"Suhu dalam peti sejuk beku ialah −18°C dan suhu di luar ialah 30°C. Berapakah beza suhunya?",["48°C","12°C","−48°C","42°C"],"30 − (−18) = 48."],
+[1,"Antara berikut, yang manakah nombor perdana?",["37","39","51","57"],"39 = 3 × 13, 51 = 3 × 17, 57 = 3 × 19."],
+[1,"Cari FSTB bagi 36 dan 54.",["18","9","6","108"],"18 ialah faktor terbesar yang membahagi kedua-duanya. 108 ialah GSTK."],
+[1,"Lampu A berkelip setiap 6 saat dan lampu B setiap 8 saat. Kedua-duanya berkelip serentak sekarang. Selepas berapa saat ia berkelip serentak semula?",["24","48","14","2"],"GSTK bagi 6 dan 8 = 24."],
+[2,"Nilai (−5)² ialah…",["25","−25","−10","10"],"(−5) × (−5) = 25."],
+[2,"Nilai ∛(−125) + √49 ialah…",["2","−12","12","−2"],"−5 + 7 = 2."],
+[2,"Isi padu sebuah kubus ialah 512 cm³. Panjang sisinya ialah…",["8 cm","16 cm","64 cm","22.6 cm"],"∛512 = 8."],
+[3,"Ungkapkan 36 : 48 dalam bentuk termudah.",["3 : 4","4 : 3","6 : 8","9 : 16"],"Bahagi dengan FSTB 12."],
+[3,"Harga 4 botol air ialah RM6. Berapakah harga 10 botol?",["RM15","RM24","RM12","RM60"],"1 botol = RM1.50. 10 botol = RM15."],
+[3,"Hasil tanaman dibahagikan antara Ah Meng dan Ravi mengikut nisbah 3 : 7. Ravi mendapat 28 kg lebih daripada Ah Meng. Berapakah jumlah hasil tanaman?",["70 kg","49 kg","21 kg","98 kg"],"Beza 4 bahagian = 28 kg, jadi 1 bahagian = 7 kg. Jumlah 10 bahagian = 70 kg."],
+[4,"Ringkaskan 7p − 3q − 2p + 5q.",["5p + 2q","9p + 2q","5p − 8q","7pq"],"(7p − 2p) + (−3q + 5q) = 5p + 2q."],
+[4,"Nilai 2m² − 3m apabila m = −1 ialah…",["5","−1","−5","1"],"2(1) − 3(−1) = 2 + 3 = 5."],
+[4,"Sehelai reben sepanjang (8x + 6) cm dipotong kepada 2 bahagian yang sama panjang. Panjang setiap bahagian ialah…",["(4x + 3) cm","(4x + 6) cm","(8x + 3) cm","(16x + 12) cm"],"(8x + 6) ÷ 2 = 4x + 3."],
+[5,"Selesaikan 2x − 9 = 7.",["8","−1","1","16"],"2x = 16, x = 8."],
+[5,"Selesaikan persamaan serentak x + y = 7 dan x − y = 1.",["x = 4, y = 3","x = 3, y = 4","x = 5, y = 2","x = 6, y = 1"],"Tambah: 2x = 8, x = 4. Kemudian y = 3."],
+[5,"Sebuah keluarga membeli 2 tiket dewasa dan 3 tiket kanak-kanak dengan harga RM62. Tiket dewasa RM6 lebih mahal daripada tiket kanak-kanak. Berapakah harga tiket kanak-kanak?",["RM10","RM16","RM12","RM8"],"2(c + 6) + 3c = 62 → 5c = 50 → c = 10."],
+[6,"Selesaikan x − 4 ≥ 3.",["x ≥ 7","x ≥ −1","x ≤ 7","x > 7"],"Tambah 4 kepada kedua-dua belah."],
+[6,"Selesaikan −3x > 12.",["x < −4","x > −4","x < 4","x > 4"],"Bahagi dengan −3, terbalikkan simbol."],
+[6,"Sebatang pensel berharga RM1.20. Seorang murid ada RM10. Berapakah bilangan maksimum pensel yang boleh dibeli?",["8","9","10","12"],"1.2n ≤ 10 → n ≤ 8.33, jadi 8 batang."],
+[7,"Penggenap bagi 65° ialah…",["115°","25°","295°","35°"],"180° − 65° = 115°."],
+[7,"Dua garis selari dipotong oleh garis rentas lintang. Satu sudut sepadan ialah 72°. Sudut sepadan yang satu lagi ialah…",["72°","108°","18°","144°"],"Sudut sepadan sama besar."],
+[7,"Sudut x dan 3x ialah sudut penggenap. Cari x.",["45°","60°","22.5°","135°"],"4x = 180° → x = 45°."],
+[8,"Poligon dengan 6 sisi dipanggil…",["heksagon","pentagon","heptagon","oktagon"],""],
+[8,"Dua sudut pedalaman sebuah segi tiga ialah 48° dan 67°. Sudut ketiga ialah…",["65°","115°","75°","55°"],"180° − 48° − 67° = 65°."],
+[8,"Satu sudut sebuah segi empat selari ialah 70°. Berapakah sudut yang bersebelahan dengannya?",["110°","70°","290°","20°"],"Sudut bersebelahan dalam segi empat selari jumlahnya 180°."],
+[9,"Luas sebuah segi tiga dengan tapak 12 cm dan tinggi 9 cm ialah…",["54 cm²","108 cm²","21 cm²","42 cm²"],"½ × 12 × 9 = 54."],
+[9,"Perimeter sebuah segi empat tepat 7 cm × 4 cm ialah…",["22 cm","28 cm","11 cm","44 cm"],"2(7 + 4) = 22. 28 cm² ialah luasnya."],
+[9,"Sebuah padang berukuran 50 m × 30 m. Kos memotong rumput ialah RM2 per m². Berapakah jumlah kosnya?",["RM3 000","RM1 500","RM320","RM160"],"Luas = 1 500 m². 1 500 × 2 = RM3 000."],
+[10,"Diberi A = {gandaan 5 yang kurang daripada 30}. Nilai n(A) ialah…",["5","6","4","30"],"A = {5, 10, 15, 20, 25}."],
+[10,"Bilangan subset bagi {p, q, r, s} ialah…",["16","8","4","12"],"2⁴ = 16."],
+[10,"Diberi ξ = {1, 2, 3, 4, 5, 6} dan B = {2, 3, 5}. Senaraikan B′.",["{1, 4, 6}","{2, 3, 5}","{1, 2, 3, 4, 5, 6}","{4, 6}"],"Unsur dalam ξ yang bukan dalam B."],
+[11,"Data \"jisim beg sekolah murid\" ialah data…",["numerik selanjar","numerik diskret","kategori","bukan numerik"],"Jisim diukur, jadi data selanjar."],
+[11,"Dalam satu tinjauan 60 orang murid, 15 orang memilih badminton. Sudut sektor badminton dalam carta pai ialah…",["90°","15°","60°","45°"],"15/60 × 360° = 90°."],
+[11,"Perwakilan manakah PALING sesuai untuk menunjukkan bahagian perbelanjaan isi rumah mengikut kategori?",["Carta pai","Graf garis","Plot titik","Plot batang-dan-daun"],"Carta pai menunjukkan bahagian daripada keseluruhan."],
+[12,"Hipotenus bagi segi tiga bersudut tegak dengan sisi tegak 5 cm dan 12 cm ialah…",["13 cm","17 cm","7 cm","169 cm"],"√(25 + 144) = √169 = 13."],
+[12,"Set sisi manakah membentuk segi tiga bersudut tegak?",["9, 12, 15","6, 9, 12","4, 6, 8","5, 7, 9"],"9² + 12² = 81 + 144 = 225 = 15²."],
+[12,"Sebatang tangga 10 m bersandar pada dinding tegak. Hujung atasnya berada 8 m dari lantai. Berapakah jarak kaki tangga dari dinding?",["6 m","2 m","18 m","12.8 m"],"√(10² − 8²) = √36 = 6."]];
+const SK=[["#ff8a1f","#7b3cff"],["#2ec4ff","#ff3d7f"],["#9be15d","#1f5eff"],["#ffd23f","#e53935"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let skin=0,S=null,actx=null;
+const avatar=k=>{const[h,b]=SK[k];return `<rect x="14" y="2" width="32" height="30" rx="4" fill="${h}" stroke="#0c1730" stroke-width="3"/><rect x="19" y="11" width="22" height="10" rx="3" fill="#0c1730"/><rect x="22" y="13" width="5" height="5" fill="#7ff"/><rect x="33" y="13" width="5" height="5" fill="#7ff"/><rect x="10" y="0" width="40" height="7" rx="2" fill="${b}" stroke="#0c1730" stroke-width="3"/><rect x="12" y="33" width="36" height="28" rx="3" fill="${b}" stroke="#0c1730" stroke-width="3"/><rect x="2" y="34" width="10" height="24" rx="3" fill="${h}" stroke="#0c1730" stroke-width="3"/><rect x="48" y="34" width="10" height="24" rx="3" fill="${h}" stroke="#0c1730" stroke-width="3"/><rect x="14" y="61" width="14" height="26" rx="2" fill="#3b4a6b" stroke="#0c1730" stroke-width="3"/><rect x="32" y="61" width="14" height="26" rx="2" fill="#3b4a6b" stroke="#0c1730" stroke-width="3"/>`};
+const store={get(){try{return JSON.parse(localStorage.getItem("obbyMatT1")||"[]")}catch(e){return[]}},add(r){try{const a=store.get();a.unshift(r);localStorage.setItem("obbyMatT1",JSON.stringify(a.slice(0,10)))}catch(e){}}};
+function beep(ok){try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.type="square";o.frequency.setValueAtTime(ok?660:200,actx.currentTime);if(ok)o.frequency.setValueAtTime(990,actx.currentTime+.08);g.gain.setValueAtTime(.06,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.25);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.26)}catch(e){}}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const level=p=>p>=75?["Kuat","tK"]:p>=50?["Sederhana","tS"]:["Lemah","tL"];
+const today=()=>{const d=new Date();return d.toLocaleDateString("ms-MY",{day:"numeric",month:"short",year:"numeric"})};
+
+function drawStart(){
+ $("heroAv").innerHTML=avatar(skin);
+ $("skins").innerHTML=SK.map((c,i)=>`<button class="skin" aria-label="Warna ${i+1}" aria-pressed="${i===skin}" data-s="${i}" style="background:linear-gradient(${c[0]} 50%,${c[1]} 50%)"></button>`).join("");
+ $("worldList").innerHTML=T.map((t,i)=>`<li><b>Dunia ${i+1}: ${t[1]}</b>${t[0]}</li>`).join("");
+ const h=store.get();
+ $("hist").innerHTML=h.length?"<b>Percubaan lepas:</b> "+h.slice(0,5).map(r=>`${esc(r.d)}, ${esc(r.n)}: ${r.s}/${r.t||39}`).join(" · "):"";
+}
+$("skins").addEventListener("click",e=>{const b=e.target.closest(".skin");if(!b)return;skin=+b.dataset.s;drawStart()});
+$("go").addEventListener("click",()=>{
+ S={name:($("nm").value.trim()||"Pemain").slice(0,40),i:0,coins:0,streak:0,best:0,ans:[],opts:Q.map(q=>shuf(q[2]))};
+ $("start").hidden=true;$("end").hidden=true;$("play").hidden=false;
+ $("av").innerHTML=avatar(skin);
+ $("track").innerHTML=Q.map((q,i)=>`<div class="blk${i>0&&q[0]!==Q[i-1][0]?" new":""}" title="Dunia ${q[0]+1}"></div>`).join("")+`<div class="flag"></div>`;
+ place();showQ();
+});
+function place(){const b=$("track").children[S.i];if(!b)return;$("av").style.left=(b.offsetLeft+1+10)+"px";const c=$("course");c.scrollTo({left:Math.max(0,b.offsetLeft-c.clientWidth*.3)})}
+function showQ(){
+ const q=Q[S.i];
+ $("hWorld").textContent=`Dunia ${q[0]+1}: ${T[q[0]][1]}`;
+ $("hQ").textContent=`${S.i+1}/${Q.length}`;$("hCoin").textContent=S.coins;$("hStreak").textContent=`Combo ${S.streak}`;
+ $("qTopic").textContent=T[q[0]][0];$("qText").textContent=q[1];
+ $("opts").innerHTML=S.opts[S.i].map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`).join("");
+ $("fb").innerHTML="";
+ $("opts").querySelector(".opt").focus({preventScroll:true});
+}
+$("opts").addEventListener("click",e=>{
+ const b=e.target.closest(".opt");if(!b||b.disabled)return;
+ const q=Q[S.i],pick=S.opts[S.i][+b.dataset.k],ok=pick===q[2][0];
+ [...$("opts").children].forEach(x=>{x.disabled=true;if(S.opts[S.i][+x.dataset.k]===q[2][0])x.classList.add("right")});
+ if(!ok)b.classList.add("wrong");
+ S.ans.push({ok,pick});beep(ok);
+ let gain=0;if(ok){S.streak++;S.best=Math.max(S.best,S.streak);gain=10+(S.streak>=3?5:0);S.coins+=gain}else S.streak=0;
+ $("hCoin").textContent=S.coins;$("hStreak").textContent=`Combo ${S.streak}`;
+ const blk=$("track").children[S.i];blk.classList.add(ok?"ok":"bad");
+ const av=$("av");av.classList.remove("hop","fall");void av.offsetWidth;av.classList.add(ok?"hop":"fall");
+ $("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><h3>${ok?`Betul! +${gain} syiling${S.streak>=3?" (combo!)":""}`:"Alamak, blok runtuh!"}</h3><div>${ok?"":`Jawapan betul: <b>${esc(q[2][0])}</b>. `}${esc(q[3])}</div><div class="row"><button class="btn" id="nx">${S.i===Q.length-1?"LIHAT KEPUTUSAN":"SETERUSNYA"}</button></div></div>`;
+ $("nx").focus({preventScroll:true});
+ $("fb").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("fb").addEventListener("click",e=>{
+ if(e.target.id!=="nx")return;
+ const t=Q[S.i][0],last=S.i===Q.length-1,worldDone=last||Q[S.i+1][0]!==t;
+ const next=()=>{if(last)finish();else{S.i++;place();showQ()}};
+ if(worldDone)toast(t,next);else next();
+});
+function toast(t,cb){
+ const idx=Q.map((q,i)=>i).filter(i=>Q[i][0]===t),c=idx.filter(i=>S.ans[i]&&S.ans[i].ok).length,n=idx.length;
+ const st=c===n?3:c/n>=.5?2:c>0?1:0;
+ const d=document.createElement("div");d.className="toast";
+ d.innerHTML=`<div class="panel"><div class="stars">${[0,1,2].map(i=>`<span class="${i<st?"":"off"}">★</span>`).join("")}</div><h2 style="font-size:30px;margin:6px 0">Dunia ${t+1} selesai!</h2><p>${esc(T[t][1])}: ${c} daripada ${n} betul</p><button class="btn alt" id="tgo">${t===T.length-1?"TAMAT":"DUNIA SETERUSNYA"}</button></div>`;
+ document.body.appendChild(d);const g=d.querySelector("#tgo");g.focus();g.addEventListener("click",()=>{d.remove();cb()});
+}
+function finish(){
+ const s=S.ans.filter(a=>a.ok).length,p=Math.round(s/Q.length*100);
+ const rank=p>=85?"Legenda Matematik":p>=70?"Pro Matematik":p>=50?"Penjelajah":p>=30?"Pengembara Baru":"Pemula";
+ const overall=p>=80?"cemerlang":p>=65?"baik":p>=50?"sederhana":p>=40?"lemah":"sangat lemah dan perlu bimbingan rapi";
+ const rows=T.map((t,k)=>{const idx=Q.map((q,i)=>i).filter(i=>Q[i][0]===k),c=idx.filter(i=>S.ans[i].ok).length,pc=Math.round(c/idx.length*100);return{k,t,c,n:idx.length,pc,lv:level(pc)}});
+ $("play").hidden=true;$("end").hidden=false;
+ $("eTitle").textContent=`Tamat, ${S.name}!`;
+ $("eScore").textContent=`${s}/${Q.length}`;$("eRank").textContent=rank;
+ $("eCoins").textContent=`${S.coins} syiling · combo terbaik ${S.best} · ${p}%`;
+ $("eSum").textContent=`Kefahaman keseluruhan Matematik Tingkatan 1: ${overall} (${p}%). Kuat = 75% ke atas, Sederhana = 50–74%, Lemah = bawah 50%.`;
+ $("eTopics").innerHTML=rows.map(r=>`<div class="trow"><div><b>${r.k+1}. ${esc(r.t[0])}</b><div style="font-size:14px;opacity:.75">${r.c}/${r.n} betul</div></div><div class="bar"><i style="width:${r.pc}%;background:var(--${r.lv[1]==="tK"?"good":r.lv[1]==="tS"?"coin":"bad"})"></i></div><span class="tag ${r.lv[1]}">${r.lv[0]}</span></div>`).join("");
+ const weak=rows.filter(r=>r.pc<50).sort((a,b)=>a.pc-b.pc),mid=rows.filter(r=>r.pc>=50&&r.pc<75);
+ $("eFocus").innerHTML=weak.length||mid.length?`<b>Fokus ulang kaji dahulu:</b><ul>${weak.map(r=>`<li>${esc(r.t[0])} (${r.c}/${r.n})</li>`).join("")}${mid.map(r=>`<li>${esc(r.t[0])} (${r.c}/${r.n}), perlu sedikit pengukuhan</li>`).join("")}</ul>`:"<b>Semua topik kuat.</b> Teruskan dengan latihan soalan yang lebih mencabar.";
+ const wr=Q.map((q,i)=>({q,a:S.ans[i]})).filter(x=>!x.a.ok);
+ $("eWrongH").textContent=wr.length?`Semak ${wr.length} jawapan yang salah`:"Tiada jawapan salah";
+ $("eWrong").innerHTML=wr.map(x=>`<div class="wr"><b>${esc(x.q[1])}</b><br>Dijawab: ${esc(x.a.pick)}<br>Betul: <b>${esc(x.q[2][0])}</b><br><span style="opacity:.8">${esc(x.q[3])}</span></div>`).join("");
+ S.report=`Keputusan Obby Matematik T1 (${today()})\n${S.name}: ${s}/${Q.length} (${p}%), kefahaman ${overall}\n`+rows.map(r=>`${r.k+1}. ${r.t[0]}: ${r.c}/${r.n} (${r.lv[0]})`).join("\n");
+ store.add({d:today(),n:S.name,s,t:Q.length});
+ $("copyMsg").textContent="";window.scrollTo({top:0,behavior:"smooth"});
+}
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(S.report);$("copyMsg").textContent="Laporan disalin. Boleh tampal ke WhatsApp."}catch(e){$("copyMsg").textContent="Tidak dapat menyalin di sini."}});
+$("again").addEventListener("click",()=>{$("end").hidden=true;$("start").hidden=false;drawStart();window.scrollTo({top:0})});
+drawStart();
+}
+</script>
+</body>
+</html>
