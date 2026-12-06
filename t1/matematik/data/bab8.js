@@ -30,3 +30,4 @@ q:[
 [3,"Sudut pedalaman di antara dua garis selari adalah sama besar.",["Palsu","Betul"],"Sudut pedalaman di sebelah yang sama berjumlah 180°. Yang sama besar ialah sudut selang-seli."],
 [5,"Sebatang tangga bersandar pada dinding tegak. Sudut antara tangga dengan lantai ialah 65°. Berapakah sudut antara tangga dengan dinding?",["25°","65°","115°","35°"],"Dinding dan lantai membentuk 90°, jadi 90° − 65° = 25°."],
 [5,"Sudut refleks bagi suatu sudut ialah 5 kali sudut itu. Apakah sudut itu?",["60°","72°","30°","45°"],"x + 5x = 360° → x = 60°."]]};
+B[7].lab=["sudut"];

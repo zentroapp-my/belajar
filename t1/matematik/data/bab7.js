@@ -30,3 +30,4 @@ q:[
 [5,"Markah Ali dalam dua ujian ialah 65 dan 72. Dia mahu purata tiga ujian sekurang-kurangnya 70. Berapakah markah minimum yang perlu diperolehnya dalam ujian ketiga?",{a:["73"]},"(65 + 72 + m) ÷ 3 ≥ 70 → 137 + m ≥ 210 → m ≥ 73."],
 [5,"Sebuah teksi mengenakan tambang asas RM4 dan RM1.50 bagi setiap km. Siti hanya mempunyai RM19. Berapakah jarak maksimum yang boleh dilaluinya?",["10 km","12 km","15 km","9 km"],"4 + 1.5d ≤ 19 → 1.5d ≤ 15 → d ≤ 10."],
 [5,"Integer x memuaskan 3 < 2x − 1 ≤ 9. Apakah hasil tambah semua nilai x?",["12","9","15","14"],"4 < 2x ≤ 10 → 2 < x ≤ 5. Integer: 3, 4, 5. Hasil tambah = 12."]]};
+B[6].lab=["ketaksamaan"];

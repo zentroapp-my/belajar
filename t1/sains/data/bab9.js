@@ -43,3 +43,4 @@ q:[
 [5,"Penduduk di kaki bukit melihat retakan tanah dan pokok condong selepas hujan lebat. Apakah tindakan terbaik?",["Berpindah sementara dan maklumkan pihak berkuasa","Tanam lebih banyak pokok dengan segera","Tunggu di dalam rumah sehingga hujan benar-benar berhenti","Bina dinding batu di dalam rumah"],"Ini tanda awal tanah runtuh."],
 [3,"Hidupan di Bumi bergantung pada atmosfera untuk…",["oksigen dan perlindungan daripada sinaran","makanan, tempat tinggal dan tanah yang subur","air minuman sahaja","batuan dan mineral"],""],
 [6,"Daerah anda kerap mengalami banjir lumpur selepas bukit diteroka. Cadangan manakah PALING berkesan?",["Hadkan penerokaan bukit dan tanam semula pokok","Bina lebih banyak rumah dan jalan raya di lereng bukit","Buang sisa tanah ke dalam sungai","Tebang pokok di tebing sungai"],""]]};
+B[8].label=[["lapisanBumi",["Kerak","Mantel","Teras luar","Teras dalam"]],["kitarAir",["Penyejatan","Kondensasi","Kerpasan","Air larian"]]];

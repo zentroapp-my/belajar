@@ -43,3 +43,4 @@ q:[
 [5,"Penyelam di dasar laut melihat objek merah kelihatan gelap. Mengapa?",["Cahaya merah sudah diserap oleh air di atas","Air memantulkan semua cahaya merah","Objek merah menyerap semua warna","Mata tidak dapat melihat merah dalam air"],""],
 [5,"Pemandu tidak dapat melihat kenderaan di sebalik selekoh tajam. Apakah cadangan terbaik?",["Pasang cermin cembung di selekoh","Pasang cermin cekung di selekoh","Pasang cermin satah yang kecil","Pasang lampu berwarna merah"],""],
 [6,"Ain mahu membina periskop daripada kotak. Pada sudut berapakah setiap cermin perlu dipasang?",["45° kepada dinding kotak","90° kepada dinding kotak","30° kepada dinding kotak","Selari dengan dinding kotak"],"Cermin 45° memantulkan cahaya 90° ke cermin kedua."]]};
+B[7].lab=["pantulan","warna"];

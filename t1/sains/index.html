@@ -8,170 +8,61 @@
 <link rel="icon" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#030a24">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
-<style>
-/* VOICE: console game library, cinematic and clear for a 13-year-old learner
-   IDEA: a games-console home screen where every chapter is a game in the library
-   PICTURE: glowing chapter emblem on a deep blue stage, with mission list and trophies
-   COLOUR and TYPE: deep console blue, electric blue, trophy gold; Chakra Petch + Nunito
-   LAYOUT: top bar, hero stage (chapter + missions), chapter tile grid; in game a HUD over one large panel */
-:root{color-scheme:dark;--bg:#030a24;--bg2:#0b2a7a;--ink:#f2f6ff;--mute:#a9b8e6;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.18);--blue:#3d8bff;--blue2:#7cc4ff;--gold:#ffc83d;--good:#2ee59d;--bad:#ff4f6d}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;color:var(--ink);font:600 16px/1.55 Nunito,system-ui,sans-serif;background:radial-gradient(120% 80% at 70% 0%,var(--bg2) 0,var(--bg) 62%) fixed;overflow-x:clip}
-h1,h2,h3,.t{font-family:"Chakra Petch",sans-serif;font-weight:700;margin:0;line-height:1.08}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
-.wrap{max-width:1080px;margin:0 auto;padding:16px max(4vw,14px) 48px}
-.btn{background:#fff;color:#04103a;border:0;border-radius:999px;padding:12px 26px;min-height:48px;font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:17px;letter-spacing:.02em;transition:box-shadow .2s,transform .1s}
-.btn:hover,.btn:focus-visible{box-shadow:0 0 0 4px var(--blue),0 0 30px var(--blue)}
-.btn:active{transform:scale(.97)}
-.btn.sec{background:var(--glass);color:var(--ink);border:2px solid var(--edge)}
-.glass{background:var(--glass);border:1px solid var(--edge);border-radius:18px;backdrop-filter:blur(8px)}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<style>
-.bi-t{border:1px solid var(--edge);background:var(--glass);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:800;font-size:14px}
-.bi-t[aria-pressed=true]{background:var(--blue);border-color:var(--blue2)}
-.bi{font-style:normal;color:var(--blue2);font-weight:700;font-size:.88em}
-.figbox{background:rgba(255,255,255,.05);border:1px solid var(--edge);border-radius:14px;padding:10px;margin:0 0 14px}
-.figbox svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
-.dt{border-collapse:collapse;margin:0 0 14px;font-size:15px;width:100%;max-width:520px}
-.dt th,.dt td{border:1px solid var(--edge);padding:6px 10px;text-align:center}
-.dt th{background:rgba(61,139,255,.2)}
-.tag{display:inline-block;font-size:12px;font-weight:900;padding:2px 8px;border-radius:6px;margin-right:6px;vertical-align:middle}
-.tag.k{background:var(--gold);color:#2a1a00}.tag.tp{background:rgba(255,255,255,.14)}
-.scroll{overflow-x:auto}
-.isi{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.isi input{font:800 22px Nunito,sans-serif;width:200px;max-width:100%;min-height:52px;padding:8px 14px;border-radius:12px;border:2px solid var(--edge);background:rgba(255,255,255,.08);color:var(--ink)}.isi input.ok{border-color:var(--good);background:rgba(46,229,157,.18)}.isi input.no{border-color:var(--bad);background:rgba(255,79,109,.18)}.isi .u{font-weight:900;font-size:18px}
-.mi .cnt{flex:none;background:var(--bad);color:#fff;border-radius:999px;padding:2px 9px;font-weight:900;font-size:13px}
-</style>
+<link rel="stylesheet" href="/assets/quest.css">
 </head>
 <body>
 <div class="wrap">
-
-<style>
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.brand{font-family:"Chakra Petch",sans-serif;font-size:15px;color:var(--mute)}
-.me{display:flex;align-items:center;gap:12px}
-.lv{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--blue2) var(--p,0%),rgba(255,255,255,.12) 0);font-family:"Chakra Petch";font-weight:700}
-.lv span{width:38px;height:38px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
-.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center;padding:clamp(20px,4vw,36px)}
-.stage h1{font-size:clamp(30px,5.4vw,46px);text-wrap:balance}
-.sub{color:var(--blue2);font-family:"Chakra Petch";font-size:16px;margin-bottom:8px}
-.ms{display:grid;gap:8px;margin-top:18px}
-.mi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px;min-height:54px;border-radius:14px;border:1px solid var(--edge);background:rgba(255,255,255,.05);transition:background .2s,box-shadow .2s}
-.mi:hover,.mi:focus-visible{background:rgba(61,139,255,.22);box-shadow:0 0 0 2px var(--blue)}
-.mi .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.1);font-family:"Chakra Petch"}
-.mi .nm{flex:1;font-weight:900}
-.mi .nm small{display:block;font-weight:600;color:var(--mute);font-size:13px}
-.mi svg{width:26px;height:26px;flex:none}
-.emb{width:100%;max-width:300px;justify-self:center;aspect-ratio:1;filter:drop-shadow(0 0 40px rgba(61,139,255,.55));animation:float 5s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-10px)}}
-.tiles{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px;margin-top:18px}
-.tile{position:relative;aspect-ratio:3/4;border-radius:14px;border:2px solid var(--edge);background:linear-gradient(160deg,var(--c1),var(--c2));padding:8px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .18s,box-shadow .18s;overflow:hidden}
-.tile svg{position:absolute;right:-12px;top:-4px;width:88%;opacity:.85}
-.tile b{font-family:"Chakra Petch";font-size:13px;line-height:1.1;position:relative}
-.tile small{position:relative;font-family:"Chakra Petch";font-size:12px;color:rgba(255,255,255,.85)}
-.tile .bar{position:relative;height:4px;border-radius:4px;background:rgba(255,255,255,.25);margin-top:6px;overflow:hidden}
-.tile .bar i{display:block;height:100%;background:var(--gold)}
-.tile[aria-current=true]{transform:scale(1.07);border-color:#fff;box-shadow:0 0 0 3px var(--blue),0 18px 40px rgba(0,0,0,.5);z-index:1}
-.hint{font-size:13px;color:var(--mute);margin-top:14px}
-@media(max-width:900px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:640px){.stage{grid-template-columns:1fr}.emb{max-width:150px;order:-1}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style>
 <section id="home">
   <div class="top">
-    <a class="brand" href="/t1/" style="text-decoration:none">← Subjek Tingkatan 1 · SAINS T1 QUEST</a>
-    <div class="me"><button class="bi-t" id="biT" aria-pressed="false">Istilah BI: Mati</button><div class="lv" id="lvRing"><span id="lvNum">1</span></div><div><div class="t" id="xpTxt">0 XP</div><div style="font-size:13px;color:var(--mute)" id="lvTxt">Tahap 1</div></div></div>
-  </div>
-  <div class="stage glass">
-    <div>
-      <div class="sub" id="hSub"></div>
-      <h1 id="hTitle"></h1>
-      <div class="ms" id="hMs"></div>
+    <a class="brand" href="/t1/">← Subjek Tingkatan 1 · SAINS T1 QUEST</a>
+    <div class="stats">
+      <button class="chipb" id="btnStreak" aria-label="Streak harian"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 2 4 3 4-1-3-1-6 0-9z" fill="#ff8a3d"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd23f"/></svg><span id="stStreak">0</span></button>
+      <button class="chipb" id="btnCoins" aria-label="Syiling"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc83d" stroke="#fff" stroke-width="1.5"/></svg><span id="stCoins">0</span></button>
+      <div class="me"><div class="lv" id="lvRing"><span id="lvNum">1</span></div><div><div class="t" id="xpTxt">0 XP</div><div class="small" id="lvTxt">Tahap 1</div></div></div>
+      <button class="avbtn" id="btnAv" aria-label="Kedai avatar"><svg id="topAv" viewBox="0 0 84 90"></svg></button>
     </div>
+  </div>
+  <div class="tools">
+    <button class="tool" id="btnDaily">Misi Harian <b id="dailyN">0/3</b></button>
+    <button class="tool" id="btnBadges">Lencana <b id="badgeN">0</b></button>
+    <button class="tool" id="btnShop">Kedai Avatar</button>
+    <button class="tool" id="btnMode" aria-pressed="false">Mod Pengembaraan</button>
+    <button class="tool" id="biT" aria-pressed="false">Istilah BI: Mati</button>
+    <button class="tool" id="btnMus" aria-pressed="true">Muzik: Hidup</button>
+  </div>
+  <div class="mapwrap glass" aria-label="Peta pulau"><div class="map" id="map"></div></div>
+  <div class="stage glass">
+    <div><div class="sub" id="hSub"></div><h1 id="hTitle"></h1><div id="hMs"></div></div>
     <svg class="emb" id="hEmb" viewBox="0 0 200 200" aria-hidden="true"></svg>
   </div>
-  <div class="tiles" id="tiles"></div>
-  <p class="hint"><a href="/t1/sains/ujian/" style="color:var(--blue2)">Ambil Ujian Diagnostik 30 soalan</a> untuk tahu bab mana paling lemah. Pilih bab, kemudian pilih misi. Mula dengan Kad Ilmu, kemudian main cabaran. Dapatkan trofi emas (90% ke atas) untuk setiap misi!</p>
+  <p class="hint">Ikut peta pulau: baca Kad Ilmu, cuba makmal dan latihan, kemudian tumpaskan bos untuk buka pulau seterusnya. Mahu ulang kaji bab tertentu terus? Tekan Mod Pengembaraan untuk tukar ke Mod Bebas. <a href="/t1/sains/ujian/" style="color:var(--blue2)">Ambil Ujian Diagnostik</a> untuk tahu bab mana paling lemah.</p>
 </section>
 
-<style>
-.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.hud .l{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.pill{padding:6px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);font-weight:800;white-space:nowrap}
-.hearts{color:var(--bad);letter-spacing:3px;font-size:20px}
-.prog{height:6px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:18px}
-.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue2));transition:width .4s}
-.arena{padding:clamp(18px,4vw,34px);min-height:380px}
-.arena h2{font-size:clamp(22px,4vw,32px);margin-bottom:10px;text-wrap:balance}
-.lead{color:var(--mute);margin:0 0 16px}
-.note{border-radius:16px;border:1px solid var(--edge);background:rgba(255,255,255,.05);padding:clamp(18px,3vw,28px);animation:in .35s both;font-size:18px;line-height:1.65}
-.note .n{font-family:"Chakra Petch";color:var(--blue2);font-size:14px}
-.note h3{font-size:clamp(24px,4vw,32px);color:var(--gold);margin:6px 0 12px}
-.note ul{margin:0;padding-left:22px}.note li{margin:4px 0}
-@keyframes in{from{opacity:0;transform:translateY(12px)}}
-.kod{border-left:4px solid var(--gold);padding:10px 14px;background:rgba(255,200,61,.08);border-radius:0 12px 12px 0;margin:0 0 16px}
-.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
-.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:18px}
-.slot{min-height:56px;border-radius:12px;border:2px dashed var(--edge);padding:8px;font-size:14px;font-weight:800;display:flex;gap:6px;align-items:center}
-.slot.f{border-style:solid;border-color:var(--good);background:rgba(46,229,157,.12)}
-.slot i{font-style:normal;font-family:"Chakra Petch";color:var(--mute)}
-.pool{display:flex;flex-wrap:wrap;gap:10px}
-.ch{border-radius:12px;border:2px solid var(--edge);background:rgba(255,255,255,.06);padding:12px 16px;min-height:48px;font-weight:800;text-align:left;transition:transform .12s,background .2s}
-.ch:hover:not(:disabled){background:rgba(61,139,255,.25);border-color:var(--blue2)}
-.ch.ok{background:var(--good);color:#032417;border-color:var(--good)}
-.ch.no{background:var(--bad);border-color:var(--bad)}
-.ch.sel{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
-.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.mgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
-.mcol{display:grid;gap:10px;align-content:start}
-.mcol .ch{width:100%}
-.opts{display:grid;gap:10px}.opts .ch{width:100%}
-.fb{margin-top:16px;padding:14px 16px;border-radius:14px;border:1px solid var(--edge);display:grid;gap:10px}
-.fb.ok{background:rgba(46,229,157,.14)}.fb.no{background:rgba(255,79,109,.14)}
-.fb .r{display:flex;justify-content:flex-end}
-.timer{height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:14px}
-.timer i{display:block;height:100%;background:var(--gold);width:100%}
-.xpf{position:fixed;left:50%;top:40%;transform:translateX(-50%);font-family:"Chakra Petch";font-size:34px;color:var(--gold);pointer-events:none;animation:up .9s forwards;text-shadow:0 0 20px var(--gold)}
-@keyframes up{to{opacity:0;transform:translate(-50%,-60px)}}
-@media(max-width:640px){.mgrid{grid-template-columns:1fr 1fr;gap:8px}.mcol .ch{font-size:14px;padding:10px}}
-</style>
 <section id="game" hidden>
   <div class="hud">
-    <div class="l"><button class="btn sec" id="quit" style="padding:8px 16px;min-height:44px;font-size:15px">← Menu</button><span class="pill" id="gName"></span></div>
+    <div class="l"><button class="btn sec" id="quit" style="padding:8px 16px;min-height:44px;font-size:15px">← Peta</button><span class="pill" id="gName"></span></div>
     <div class="l"><span class="hearts" id="gHearts"></span><span class="pill" id="gXp">+0 XP</span></div>
   </div>
   <div class="prog"><i id="gProg" style="width:0"></i></div>
   <div class="arena glass" id="arena"></div>
 </section>
 
-<style>
-.done{text-align:center;padding:clamp(24px,5vw,48px)}
-.done svg{width:150px;height:150px;filter:drop-shadow(0 0 30px var(--gold));animation:in .6s both}
-.done h1{font-size:clamp(28px,6vw,44px);margin:10px 0}
-.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px 0 24px}
-.stats div{padding:12px 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--edge)}
-.stats b{display:block;font-family:"Chakra Petch";font-size:28px;color:var(--blue2)}
-.acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-</style>
 <section id="done" class="glass done" hidden>
-  <svg id="dCup" viewBox="0 0 100 100" aria-hidden="true"></svg>
+  <svg id="dCup" class="cup" viewBox="0 0 100 100" aria-hidden="true"></svg>
   <h1 id="dTitle"></h1>
   <p id="dMsg" style="color:var(--mute);max-width:52ch;margin:0 auto"></p>
-  <div class="stats" id="dStats"></div>
-  <div class="acts"><button class="btn" id="dAgain">MAIN SEMULA</button><button class="btn sec" id="dHome">KEMBALI KE MENU</button></div>
+  <div class="dstats" id="dStats"></div>
+  <div class="acts"><button class="btn" id="dAgain">MAIN SEMULA</button><button class="btn sec" id="dHome">KEMBALI KE PETA</button></div>
 </section>
 </div>
-
+<div id="modal" class="modal" hidden><div class="panel glass" role="dialog" aria-modal="true"><button class="x" id="mClose">Tutup</button><div id="mBody"></div></div></div>
+<div id="toast" class="toastmsg" role="status" hidden></div>
 <footer style="text-align:center;color:var(--mute);font-size:13px;padding:8px 16px 28px">Hakcipta Terpelihara © 2026 Zentro AI Solution</footer>
-<script>window.SUBJ={key:"sainsT1Quest"}</script>
-<script src="figs.js"></script>
-<script src="data/bab1.js"></script><script src="data/bab2.js"></script><script src="data/bab3.js"></script>
-<script src="data/bab4.js"></script><script src="data/bab5.js"></script><script src="data/bab6.js"></script>
-<script src="data/bab7.js"></script><script src="data/bab8.js"></script><script src="data/bab9.js"></script>
-<script src="/assets/quest.js"></script>
+<script>window.SUBJ={key:"sainsT1Quest",name:"Sains"}</script>
+<script src="/assets/emblems.js"></script><script src="figs.js"></script>
+<script src="data/bab1.js"></script><script src="data/bab2.js"></script><script src="data/bab3.js"></script><script src="data/bab4.js"></script><script src="data/bab5.js"></script><script src="data/bab6.js"></script><script src="data/bab7.js"></script><script src="data/bab8.js"></script><script src="data/bab9.js"></script>
+<script src="/assets/games.js"></script><script src="/assets/quest.js"></script>
 </body>
 </html>

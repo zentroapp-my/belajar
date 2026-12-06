@@ -29,3 +29,4 @@ q:[
 [2,"Luas trapezium = ½ × (hasil tambah sisi selari) × tinggi.",["Betul","Palsu"],""],
 [5,"Sebuah dinding 6 m × 3 m mempunyai tingkap 1.5 m × 1 m. Satu tin cat boleh mengecat 5 m². Berapakah bilangan tin minimum yang diperlukan untuk mengecat dinding itu?",["4","3","5","18"],"Luas dicat = 18 − 1.5 = 16.5 m². 16.5 ÷ 5 = 3.3, jadi perlu 4 tin."],
 [5,"Panjang sebuah segi empat tepat digandakan dan lebarnya dikekalkan. Apakah yang berlaku kepada luasnya?",["Luas menjadi dua kali ganda","Luas menjadi empat kali ganda","Luas tidak berubah sama sekali","Luas berkurang menjadi separuh"],"Luas = (2p) × l = 2 × (p × l)."]]};
+B[9].lab=["luasGrid"];

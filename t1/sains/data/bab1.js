@@ -48,3 +48,4 @@ q:[
 [2,"Apakah tindakan pertama jika bahan kimia terkena kulit?",["Basuh dengan air yang banyak","Lap dengan kain kering","Sapu krim pada kulit","Biarkan sehingga bahan itu kering"],"Air yang banyak mencairkan dan membuang bahan kimia. Kemudian beritahu guru."],
 [4,"Bebuli termometer menyentuh dasar bikar yang sedang dipanaskan. Bacaan suhu air akan…",["lebih tinggi daripada suhu sebenar","lebih rendah daripada suhu sebenar","sama dengan suhu sebenar air","tidak dapat dibaca langsung"],"Dasar bikar lebih panas daripada air di dalamnya."],
 [6,"Ali mahu menyiasat sama ada saiz ketulan gula mempengaruhi masa gula larut. Reka bentuk manakah PALING adil?",["Sama jisim gula, isi padu dan suhu air","Gula ketul dalam air panas, gula pasir dalam air sejuk","Gula ketul 10 g dan gula pasir 5 g dalam air yang sama","Gula ketul dikacau tetapi gula pasir tidak dikacau"],"Hanya saiz gula diubah. Semua yang lain dimalarkan."]]};
+B[0].lab=["gula","apung"];

@@ -33,3 +33,4 @@ q:[
 [3,"Nilai −(−(−4)) ialah…",["−4","4","0","16"],"−(−4) = 4, kemudian −(4) = −4."],
 [4,"Dalam satu kuiz, jawapan betul mendapat +3 markah, jawapan salah −1 markah dan soalan tidak dijawab 0. Aminah menjawab 12 betul dan 5 salah. Berapakah markahnya?",{a:["31"]},"12 × 3 + 5 × (−1) = 36 − 5 = 31."],
 [5,"Hasil tambah dua integer ialah −3 dan hasil darabnya ialah −10. Apakah dua integer itu?",["−5 dan 2","5 dan −2","−10 dan 1","−3 dan 0"],"−5 + 2 = −3 dan −5 × 2 = −10. Pilihan lain gagal satu syarat."]]};
+B[0].lab=["garisNombor"];

@@ -31,3 +31,4 @@ q:[
 [3,"Langkah pertama yang paling sesuai untuk menyelesaikan 2x + 7 = 15 ialah…",["Tolak 7 daripada kedua-dua belah","Bahagi kedua-dua belah dengan 7","Tambah 7 kepada kedua-dua belah","Darab kedua-dua belah dengan 2"],"Asingkan sebutan x dahulu."],
 [5,"Persamaan serentak x + y = 5 dan 2x + 2y = 10 mempunyai satu penyelesaian unik.",["Palsu","Betul"],"Persamaan kedua ialah dua kali persamaan pertama, jadi kedua-duanya mewakili garis yang sama dan ada banyak penyelesaian."],
 [5,"Hasil tambah dua nombor ialah 50 dan bezanya ialah 14. Apakah nombor yang lebih besar?",["32","18","36","25"],"x + y = 50, x − y = 14. 2x = 64, x = 32."]]};
+B[5].lab=["neraca"];

@@ -41,3 +41,4 @@ q:[
 [6,"Lim mahu menyiasat kesan jenis bahan api terhadap jumlah jelaga. Pemboleh ubah manakah perlu DIMALARKAN?",["Jisim bahan api","Jenis bahan api","Jumlah jelaga","Warna nyalaan"],"Jenis bahan api diubah, jelaga diukur. Jisim mesti sama."],
 [3,"Hujan asid boleh menyebabkan…",["bangunan batu kapur terhakis","tanah menjadi lebih subur","ikan membiak lebih banyak","daun menjadi lebih hijau"],""],
 [2,"Bahan api ialah bahan yang…",["terbakar dan membebaskan haba","memadamkan api","tidak boleh terbakar","menyerap oksigen tanpa terbakar"],""]]};
+B[6].lab=["api"];

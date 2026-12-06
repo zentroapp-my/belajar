@@ -45,3 +45,4 @@ q:[
 [4,"Tabung manakah perlu dibandingkan untuk menunjukkan suhu sesuai diperlukan?",["A dan C","A dan B","B dan C","A sahaja"],"A dan C hanya berbeza dari segi suhu.",{tbl:[["Tabung","Keadaan","Keputusan"],["A","Kapas lembap, suhu bilik","Bercambah"],["B","Kapas kering, suhu bilik","Tidak bercambah"],["C","Kapas lembap, dalam peti sejuk","Tidak bercambah"]]}],
 [5,"Seorang petani mahu menghasilkan banyak pokok pisang yang sama baik dengan cepat. Kaedah manakah PALING sesuai?",["Menanam sulur (anak pokok)","Menanam biji benih","Pendebungaan kacuk","Pendebungaan sendiri"],"Pembiakan vegetatif menghasilkan pokok yang sama seperti induk dengan cepat."],
 [4,"Testis terletak dalam skrotum di luar badan. Mengapa?",["Penghasilan sperma memerlukan suhu lebih rendah","Supaya testis mudah membesar","Supaya sperma lebih cepat sampai ke ovum semasa persenyawaan","Supaya testis dapat menghasilkan ovum"],""]]};
+B[3].label=[["bunga",["Anter","Stigma","Ovari","Kelopak"]]];

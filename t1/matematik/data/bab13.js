@@ -30,3 +30,4 @@ q:[
 [3,"Sebuah segi tiga bersudut tegak mempunyai dua sisi tegak 1 cm dan 2 cm. Jika x ialah hipotenus, nilai x² ialah…",["5","3","√5","9"],"x² = 1² + 2² = 5. (√5 ialah nilai x, bukan x².)"],
 [5,"Tapak sebuah kotak berukuran 12 cm × 9 cm. Bolehkah sebatang pensel 16 cm diletakkan rata di dasar kotak itu?",["Tidak, kerana pepenjuru tapak hanya 15 cm","Ya, kerana pepenjuru tapak ialah 21 cm","Ya, kerana 12 + 9 lebih besar daripada 16","Tidak, kerana panjang kotak itu hanya 9 cm"],"Pepenjuru tapak = √(12² + 9²) = √225 = 15 cm, kurang daripada 16 cm."],
 [4,"Aminah menerbangkan layang-layang dengan tali tegang sepanjang 50 m. Layang-layang itu berada tepat di atas satu titik 30 m dari Aminah. Berapakah ketinggian layang-layang? (Abaikan ketinggian Aminah.)",["40 m","20 m","80 m","58 m"],"√(50² − 30²) = √1 600 = 40."]]};
+B[12].lab=["pythagoras"];B[12].label=[["pyth",["Tapak","Tinggi","Hipotenus"]]];
