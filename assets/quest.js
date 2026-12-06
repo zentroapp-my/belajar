@@ -2,6 +2,12 @@
 {
 const C=window.B,SUBJ=window.SUBJ||{key:"sainsT1Quest",name:"Sains"},EMB=window.EMB||{},GAMES=window.GAMES||{};
 const $=id=>document.getElementById(id);
+const KID=!!SUBJ.kid,BAB=SUBJ.bab||"Bab";if(KID)document.body.classList.add("kid");
+/* baca kuat (sekolah rendah) */
+const plain=h=>{const d=document.createElement("div");d.innerHTML=String(h);d.querySelectorAll(".bi").forEach(x=>x.remove());return d.textContent.replace(/\s+/g," ").trim()};
+function say(t){try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(plain(t).replace(/×/g," darab ").replace(/÷/g," bahagi ").replace(/=/g," sama dengan ").replace(/RM ?(\d)/g,"R M $1"));const v=S.getVoices(),pk=v.find(x=>/^ms/i.test(x.lang))||v.find(x=>/^id/i.test(x.lang));if(pk){u.voice=pk;u.lang=pk.lang}else u.lang="ms-MY";u.rate=.9;S.speak(u)}catch(e){}}
+const SPK=`<button class="spk" type="button" aria-label="Dengar soalan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg> Dengar</button>`;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".spk");if(!b)return;const box=b.closest("[data-say]")||document.getElementById("arena");say(box.dataset.say||box.textContent)});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -104,19 +110,19 @@ function drawMap(){const n=C.length,W=100+n*120,H=272,P=C.map((c,i)=>[70+i*120,[
  let d=`M${P[0][0]} ${P[0][1]}`;for(let i=1;i<n;i++){const [x0,y0]=P[i-1],[x1,y1]=P[i];d+=` C${x0+60} ${y0} ${x1-60} ${y1} ${x1} ${y1}`}
  $("map").style.width=W+"px";
  $("map").innerHTML=`<svg class="route" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/></svg>`+
- C.map((c,i)=>{const lk=!unlocked(i),st=starsOf(i);return `<button class="isl${lk?" lock":""}" data-i="${i}" aria-current="${i===sel}" style="left:${P[i][0]}px;top:${P[i][1]}px;--c1:${c.c[0]};--c2:${c.c[1]}" aria-label="Bab ${i+1}: ${esc(c.n)}${lk?" (terkunci)":""}">${i===sel?AVS(null,"here"):""}<span class="disc"><span class="num">${i+1}</span><svg viewBox="0 0 200 200">${EMB[c.e]||""}</svg>${lk?`<span class="lk">${LOCK}</span>`:""}</span><span class="stars">${"★".repeat(st)}<span class="o">${"★".repeat(3-st)}</span></span><span class="nm">${esc(c.s)}</span></button>`}).join("");
+ C.map((c,i)=>{const lk=!unlocked(i),st=starsOf(i);return `<button class="isl${lk?" lock":""}" data-i="${i}" aria-current="${i===sel}" style="left:${P[i][0]}px;top:${P[i][1]}px;--c1:${c.c[0]};--c2:${c.c[1]}" aria-label="${BAB} ${i+1}: ${esc(c.n)}${lk?" (terkunci)":""}">${i===sel?AVS(null,"here"):""}<span class="disc"><span class="num">${i+1}</span><svg viewBox="0 0 200 200">${EMB[c.e]||""}</svg>${lk?`<span class="lk">${LOCK}</span>`:""}</span><span class="stars">${"★".repeat(st)}<span class="o">${"★".repeat(3-st)}</span></span><span class="nm">${esc(c.s)}</span></button>`}).join("");
  const el=$("map").children[sel+1];if(el&&el.scrollIntoView)try{el.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}}
 function missions(ch){const c=C[ch],g=[];
  g.push(["Belajar",[["notes","Kad Ilmu","Nota ringkas dan rajah","i"],...(c.label?[["label","Label Rajah","Seret nama ke bahagian rajah","✎"]]:[]),...(c.lab||[]).filter(k=>GAMES[k]).map(k=>["lab:"+k,GAMES[k].t,GAMES[k].d,"⚗"])]]);
- g.push(["Latihan",[["match","Padankan","Padankan istilah dengan maksud","⇄"],...(c.order?[["order","Susun","Susun ikut urutan, 3 nyawa","↕"]]:[]),["quiz","Kuiz","10 soalan rawak","?"],["memori","Kad Memori","Terbalikkan kad, cari pasangan","▦"],["arked","Arked Pantas","Betul atau Palsu dalam 60 saat","⚡"]]]);
+ g.push(["Latihan",[["match","Padankan","Padankan istilah dengan maksud","⇄"],...(c.order?[["order","Susun","Susun ikut urutan, 3 nyawa","↕"]]:[]),["quiz","Kuiz","10 soalan rawak","?"],["memori","Kad Memori","Terbalikkan kad, cari pasangan","▦"],["arked","Arked Pantas",`Betul atau Palsu dalam ${KID?90:60} saat`,"⚡"]]]);
  g.push(["Cabaran",[["boss","Lawan Bos","Tumpaskan bos untuk buka pulau seterusnya","☠"],["duel","Mod 2 Pemain","Lawan kawan dalam satu telefon","⚔"]]]);
  if((save.wrong[ch]||[]).length)g.push(["Ulang kaji",[["ulang","Ulang Soalan Salah","Soalan yang pernah kamu salah","↺"]]]);
  return g}
-function drawPanel(){const c=C[sel];$("hSub").textContent=`BAB ${sel+1}${beaten(sel)?" · BOS DITUMPASKAN":""}`;$("hTitle").textContent=c.n;$("hEmb").innerHTML=EMB[c.e]||"";
+function drawPanel(){const c=C[sel];$("hSub").textContent=`${BAB.toUpperCase()} ${sel+1}${beaten(sel)?" · BOS DITUMPASKAN":""}`;$("hTitle").textContent=c.n;$("hEmb").innerHTML=EMB[c.e]||"";
  $("hMs").innerHTML=missions(sel).map(([gn,ms])=>`<div class="grp"><h3>${gn}</h3><div class="ms">${ms.map(m=>{const b=save.best[sel+"-"+m[0]],r=m[0]==="notes"&&save.read[sel],w=m[0]==="ulang"?(save.wrong[sel]||[]).length:0,a=m[0]==="arked"&&save.arked[sel];
   return `<button class="mi${m[0]==="boss"?" boss":""}" data-m="${m[0]}"><span class="ic">${m[3]}</span><span class="nm">${m[1]}<small>${m[2]}${b?` · terbaik ${b.p}%`:""}${a?` · rekod ${a}`:""}</small></span>${w?`<span class="cnt">${w}</span>`:b?`<svg viewBox="0 0 100 100">${CUP(TC[b.t][0])}</svg>`:r?`<span style="color:var(--good);font-weight:900">✓</span>`:""}</button>`}).join("")}</div></div>`).join("")}
 function drawHome(){refreshTop();drawMap();drawPanel()}
-$("map").addEventListener("click",e=>{const b=e.target.closest(".isl");if(!b)return;const i=+b.dataset.i;if(!unlocked(i)){toast(`Tumpaskan bos Bab ${i} dahulu, atau tukar ke Mod Bebas.`);snd("no");return}sel=i;drawMap();drawPanel();if(innerWidth<700)$("hTitle").scrollIntoView({behavior:"smooth",block:"start"})});
+$("map").addEventListener("click",e=>{const b=e.target.closest(".isl");if(!b)return;const i=+b.dataset.i;if(!unlocked(i)){toast(`Tumpaskan bos ${BAB} ${i} dahulu, atau tukar ke Mod Bebas.`);snd("no");return}sel=i;drawMap();drawPanel();if(innerWidth<700)$("hTitle").scrollIntoView({behavior:"smooth",block:"start"})});
 $("hMs").addEventListener("click",e=>{const b=e.target.closest(".mi");if(b)start(sel,b.dataset.m)});
 $("btnMode").addEventListener("click",()=>{save.free=!save.free;putS();toast(save.free?"Mod Bebas: semua pulau dibuka untuk ulang kaji.":"Mod Pengembaraan: tumpaskan bos untuk buka pulau seterusnya.");if(!unlocked(sel))sel=0;drawHome()});
 $("biT").addEventListener("click",()=>{save.bi=!save.bi;putS();refreshTop();drawPanel()});
@@ -143,7 +149,7 @@ $("btnDaily").addEventListener("click",dailyModal);$("btnStreak").addEventListen
 let G=null;
 function show(id){["home","game","done"].forEach(x=>$(x).hidden=x!==id);setTheme(id==="game"?(G&&G.m==="boss"?"bos":"main"):"peta");try{window.scrollTo({top:0})}catch(e){}}
 const MNAME=m=>m.startsWith("lab:")?(GAMES[m.slice(4)]||{}).t:{notes:"Kad Ilmu",label:"Label Rajah",match:"Padankan",order:"Susun",quiz:"Kuiz",memori:"Kad Memori",arked:"Arked Pantas",boss:"Lawan Bos",duel:"Mod 2 Pemain",ulang:"Ulang Soalan Salah"}[m];
-function start(ch,m){clearInterval(G&&G.tm);sel=ch;G={ch,m,xp:0,ok:0,n:0,hearts:null,tm:null};show("game");$("gName").textContent=`Bab ${ch+1} · ${MNAME(m)}`;hud();$("gProg").style.width="0";
+function start(ch,m){clearInterval(G&&G.tm);sel=ch;G={ch,m,xp:0,ok:0,n:0,hearts:null,tm:null};show("game");$("gName").textContent=`${BAB} ${ch+1} · ${MNAME(m)}`;hud();$("gProg").style.width="0";
  if(m.startsWith("lab:"))return runGame(m.slice(4));({notes,label,match,order,quiz,memori,arked,boss,duel,ulang})[m]()}
 function hud(){$("gXp").textContent=`+${G.xp} XP`;$("gHearts").textContent=G.hearts==null?"":"♥".repeat(Math.max(0,G.hearts))+"♡".repeat(Math.max(0,(G.maxH||3)-G.hearts))}
 const prog=p=>{$("gProg").style.width=p+"%"};
@@ -164,7 +170,7 @@ const tbl=t=>t?`<div class="scroll"><table class="dt"><tr>${t[0].map(h=>`<th>${t
 
 function notes(){const c=C[G.ch];let i=0;
  const draw=()=>{prog((i+1)/c.notes.length*100);const [t,pts,f]=c.notes[i];
-  A(`${i===0&&c.kod?`<p class="kod">Kod rahsia: ${c.kod}</p>`:""}<div class="note"><div class="n">KAD ${i+1} DARIPADA ${c.notes.length}</div><h3>${tx(t)}</h3>${fig(f)}<ul>${pts.map(p=>`<li>${tx(p)}</li>`).join("")}</ul></div>
+  A(`${i===0&&c.kod?`<p class="kod">Kod rahsia: ${c.kod}</p>`:""}<div class="note"><div class="n">KAD ${i+1} DARIPADA ${c.notes.length}</div><h3>${tx(t)}</h3>${fig(f)}<ul>${pts.map(p=>`<li>${tx(p)}</li>`).join("")}</ul>${KID?`<div class="spkrow" data-say="${esc(plain(tx(t)+". "+pts.map(tx).join(". ")))}">${SPK}</div>`:""}</div>
   <div class="nav"><button class="btn sec" id="pv" ${i===0?"disabled":""}>← SEBELUM</button><button class="btn" id="nx">${i===c.notes.length-1?"SAYA DAH FAHAM":"SETERUSNYA →"}</button></div>`);
   $("pv").addEventListener("click",()=>{if(i>0){i--;draw()}});
   $("nx").addEventListener("click",()=>{if(i<c.notes.length-1){i++;draw();return}if(!save.read[G.ch]){save.read[G.ch]=1;G.xp+=20}bump("kad");markDay();
@@ -194,12 +200,13 @@ const norm=v=>String(v).toLowerCase().replace(/[−–]/g,"-").replace(/,/g,".")
 const same=(u,a)=>{const x=norm(u),y=norm(a);if(!x)return false;if(x===y)return true;const f=t=>t.includes("/")?t.split("/").reduce((p,q)=>p/q):parseFloat(t);const n1=f(x),n2=f(y);return isFinite(n1)&&isFinite(n2)&&Math.abs(n1-n2)<1e-9};
 function markWrong(qi,ok){const w=new Set(save.wrong[G.ch]||[]);if(ok){if(G.m==="ulang")w.delete(qi)}else w.add(qi);save.wrong[G.ch]=[...w];putS()}
 function mcq({top,item,qi,next,timed,onResult,noRecord}){
- const [tp,q,opts,expl,ex]=item,x=ex||{},sec=(x.fig||x.tbl)?45:(Array.isArray(opts)?25:40);
+ const [tp,q,opts,expl,ex]=item,x=ex||{},sec=((x.fig||x.tbl)?45:(Array.isArray(opts)?25:40))*(KID?2:1);
  const isian=!Array.isArray(opts),bp=!isian&&opts.length===2,right=isian?opts.a[0]:opts[0];
  const o=isian?[]:bp?["Betul","Palsu"]:shuf(opts);
- const head=`${top||""}${timed?'<div class="timer"><i id="tbar"></i></div>':""}<div style="margin-bottom:8px"><span class="tag tp">TP${tp}</span>${tp>=4?'<span class="tag k">KBAT</span>':""}${bp?'<span class="tag tp">Betul / Palsu</span>':isian?'<span class="tag tp">Jawapan isian</span>':""}</div>${fig(x.fig)}${tbl(x.tbl)}<h2>${tx(q)}</h2>`;
- const body=isian?`<form class="isi" id="isf"><input id="isv" inputmode="decimal" autocomplete="off" placeholder="Jawapan" aria-label="Jawapan">${opts.u?`<span class="u">${esc(opts.u)}</span>`:""}<button class="btn" id="isb">SEMAK</button></form><p class="lead" style="margin:8px 0 0;font-size:14px">Tulis nombor sahaja. Nombor negatif guna tanda -, pecahan guna /, contoh 3/4.</p>`:`<div class="opts" id="op">${o.map((v,i)=>`<button class="ch" data-i="${i}"><b style="margin-right:8px">${"ABCD"[i]}</b>${tx(v)}</button>`).join("")}</div>`;
+ const head=`${top||""}${timed?'<div class="timer"><i id="tbar"></i></div>':""}<div style="margin-bottom:8px">${KID?(tp>=4?'<span class="tag k">Cabar minda</span>':""):`<span class="tag tp">TP${tp}</span>`+(tp>=4?'<span class="tag k">KBAT</span>':"")}${bp?'<span class="tag tp">Betul / Palsu</span>':isian?'<span class="tag tp">Jawapan isian</span>':""}</div>${fig(x.fig)}${tbl(x.tbl)}<h2>${tx(q)}</h2>`;
+ const body=isian?`<form class="isi" id="isf"><input id="isv" inputmode="decimal" autocomplete="off" placeholder="Jawapan" aria-label="Jawapan">${opts.u?`<span class="u">${esc(opts.u)}</span>`:""}<button class="btn" id="isb">SEMAK</button></form><p class="lead" style="margin:8px 0 0;font-size:14px">${KID?"Tulis nombor sahaja. Pecahan guna /, contoh 1/2.":"Tulis nombor sahaja. Nombor negatif guna tanda -, pecahan guna /, contoh 3/4."}</p>`:`<div class="opts" id="op">${o.map((v,i)=>`<button class="ch" data-i="${i}"><b style="margin-right:8px">${"ABCD"[i]}</b>${tx(v)}</button>`).join("")}</div>`;
  A(head+body+'<div id="fbx"></div>');
+ if(KID){const sp=document.createElement("div");sp.className="spkrow";sp.innerHTML=SPK;sp.dataset.say=plain(tx(q))+(isian?"":bp?". Betul atau palsu?":". "+o.map((v,i)=>"ABCD"[i]+", "+plain(tx(v))).join(". "));const h2=$("arena").querySelector("h2");h2.after(sp)}
  let done=false;
  const resolve=(pick,btn)=>{if(done)return;done=true;clearInterval(G.tm);
   const ok=pick!=null&&(isian?opts.a.some(a=>same(pick,a)):pick===right);
@@ -221,14 +228,14 @@ function ulang(){const w=shuf(save.wrong[G.ch]||[]).filter(i=>C[G.ch].q[i]).slic
 const BN=["Golem","Kraken","Hidra","Naga","Titan","Sfinks","Grifon","Kimera","Wyvern","Minotaur","Leviatan","Ifrit","Basilisk"];
 const bossSVG=c=>`<svg viewBox="0 0 120 120" class="bossv" id="bossv" aria-hidden="true"><path d="M20 30l14 14M100 30L86 44" stroke="#ffc83d" stroke-width="8" stroke-linecap="round"/><path d="M14 100c-6-40 10-66 46-66s52 26 46 66z" fill="${c.c[0]}" stroke="#fff" stroke-width="4"/><circle cx="44" cy="62" r="11" fill="#fff"/><circle cx="76" cy="62" r="11" fill="#fff"/><circle cx="46" cy="64" r="5" fill="#0c1730"/><circle cx="74" cy="64" r="5" fill="#0c1730"/><path d="M34 50l18 6M86 50l-18 6" stroke="#0c1730" stroke-width="5" stroke-linecap="round"/><path d="M40 84h40l-6 10-7-8-7 8-7-8-7 8z" fill="#fff" stroke="#0c1730" stroke-width="2"/></svg>`;
 function boss(){const c=C[G.ch],b=c.q,hi=shuf(b.map((x,i)=>i).filter(i=>b[i][0]>=4)),lo=shuf(b.map((x,i)=>i).filter(i=>b[i][0]<4));
- G.queue=hi.concat(lo);G.hp=6;G.max=6;G.hearts=3;G.maxH=3;hud();bump("bos");bossQ()}
+ G.queue=hi.concat(lo);G.hp=6;G.max=6;G.hearts=KID?4:3;G.maxH=G.hearts;hud();bump("bos");bossQ()}
 function bossQ(){const c=C[G.ch];if(G.hp<=0)return bossEnd(true);if(G.hearts<=0||!G.queue.length)return bossEnd(false);
  prog((G.max-G.hp)/G.max*100);const qi=G.queue.shift(),name=BN[G.ch%BN.length]+" "+c.s;
  mcq({top:`<div class="arenaB" id="arB">${bossSVG(c)}<div><div class="bname">${esc(name)}</div><div class="hpbar"><i id="hp" style="width:${G.hp/G.max*100}%"></i></div><div class="small" style="margin-top:4px">HP bos ${G.hp}/${G.max} · Jawapan betul menyerang bos. Jawapan salah, bos menyerang kamu.</div></div></div>`,item:c.q[qi],qi,timed:true,next:bossQ,
   onResult:ok=>{const v=$("bossv"),ar=$("arB");if(ok){G.hp--;v.classList.add("hit");snd("hit")}else{G.hearts--;hud();v.classList.add("atk");ar.classList.add("flash")}$("hp").style.width=Math.max(0,G.hp/G.max*100)+"%"}})}
 function bossEnd(win){const p=G.n?Math.round(G.ok/G.n*100):0,c=C[G.ch];
  if(win){const first=!beaten(G.ch);save.beat[G.ch]=true;PF.st.bosses++;PF.coins+=20;const t=record(p);snd("win");
-  endScreen({cup:CUP(TC[t][0]),title:"Bos ditumpaskan!",msg:(first&&G.ch<C.length-1&&!save.free?`Pulau Bab ${G.ch+2} kini dibuka. `:"")+`Trofi ${TC[t][1]}. +20 syiling.`,stats:[[p+"%","Ketepatan"],["+"+G.xp,"XP"],[G.hearts+"/3","Nyawa tinggal"]]})}
+  endScreen({cup:CUP(TC[t][0]),title:"Bos ditumpaskan!",msg:(first&&G.ch<C.length-1&&!save.free?`Pulau ${BAB} ${G.ch+2} kini dibuka. `:"")+`Trofi ${TC[t][1]}. +20 syiling.`,stats:[[p+"%","Ketepatan"],["+"+G.xp,"XP"],[G.hearts+"/"+G.maxH,"Nyawa tinggal"]]})}
  else endScreen({cup:bossSVG(c).replace('class="bossv"','class="cup"'),title:"Bos menang kali ini",msg:"Jangan putus asa. Baca Kad Ilmu dan main Kuiz bab ini, kemudian cabar bos sekali lagi.",stats:[[p+"%","Ketepatan"],["+"+G.xp,"XP"]],again:"CABAR LAGI"})}
 
 /* ===== label rajah ===== */
@@ -267,13 +274,13 @@ function memori(){const P=C[G.ch].match,cards=shuf(P.flatMap((p,i)=>[{i,s:p[0]},
    else{lock=true;snd("no");setTimeout(()=>{open.forEach(x=>{x.classList.remove("up");x.textContent="?"});open=[];lock=false},900)}}})}
 
 /* ===== arked pantas ===== */
-function arked(){const P=C[G.ch].match,ALL=C.flatMap(c=>c.match);let score=0,t=60,cur=null,busy=false;
- A(`<h2>Arked Pantas: Betul atau Palsu?</h2><p class="lead">Adakah pasangan ini betul? Kamu ada 60 saat. Jawapan salah menolak 3 saat.</p><div class="timer"><i id="tbar"></i></div><div class="hud"><span class="pill" id="asc">Skor 0</span><span class="pill" id="atm">60 s</span></div><div class="arc" id="aS"></div><div class="arcbtn"><button id="aT" style="background:var(--good);color:#032417">BETUL</button><button id="aF" style="background:var(--bad);color:#fff">PALSU</button></div><p class="small">Papan kekunci: ← Betul, → Palsu</p>`);
+function arked(){const P=C[G.ch].match,ALL=C.flatMap(c=>c.match);const TT=KID?90:60;let score=0,t=TT,cur=null,busy=false;
+ A(`<h2>Arked Pantas: Betul atau Palsu?</h2><p class="lead">Adakah pasangan ini betul? Kamu ada ${TT} saat. Jawapan salah menolak 3 saat.</p><div class="timer"><i id="tbar"></i></div><div class="hud"><span class="pill" id="asc">Skor 0</span><span class="pill" id="atm">${TT} s</span></div><div class="arc" id="aS"></div><div class="arcbtn"><button id="aT" style="background:var(--good);color:#032417">BETUL</button><button id="aF" style="background:var(--bad);color:#fff">PALSU</button></div><p class="small">Papan kekunci: ← Betul, → Palsu</p>`);
  const nx=()=>{const [a,b]=rnd(P),truth=Math.random()<.5;let m=b;if(!truth){const o=P.filter(p=>p[1]!==b);m=rnd(o.length?o:ALL.filter(p=>p[1]!==b))[1]}cur={truth:truth||m===b};$("aS").innerHTML=`<div><b style="color:var(--gold)">${tx(a)}</b><div style="opacity:.6;margin:6px 0">↓</div>${tx(m)}</div>`};
  const ans=v=>{if(busy||t<=0)return;busy=true;const ok=v===cur.truth;snd(ok);if(ok){score++;$("asc").textContent="Skor "+score}else{t=Math.max(0,t-3);$("aS").classList.add("shake")}setTimeout(()=>{busy=false;if(!$("aS"))return;$("aS").classList.remove("shake");if(t>0)nx()},ok?120:350)};
  $("aT").addEventListener("click",()=>ans(true));$("aF").addEventListener("click",()=>ans(false));
  const key=e=>{if(e.key==="ArrowLeft")ans(true);if(e.key==="ArrowRight")ans(false)};document.addEventListener("keydown",key);
- nx();G.tm=setInterval(()=>{t-=.1;const bar=$("tbar");if(!bar){clearInterval(G.tm);document.removeEventListener("keydown",key);return}bar.style.width=Math.max(0,t/60*100)+"%";$("atm").textContent=Math.ceil(Math.max(0,t))+" s";
+ nx();G.tm=setInterval(()=>{t-=.1;const bar=$("tbar");if(!bar){clearInterval(G.tm);document.removeEventListener("keydown",key);return}bar.style.width=Math.max(0,t/TT*100)+"%";$("atm").textContent=Math.ceil(Math.max(0,t))+" s";
   if(t<=0){clearInterval(G.tm);document.removeEventListener("keydown",key);const best=Math.max(save.arked[G.ch]||0,score),nb=score>(save.arked[G.ch]||0);save.arked[G.ch]=best;PF.st.arked=Math.max(PF.st.arked,score);G.xp+=score*3;PF.coins+=Math.floor(score/2);bump("arked");if(score)markDay();
    endScreen({cup:CUP(score>=20?TC.gold[0]:score>=12?TC.silver[0]:TC.bronze[0]),title:nb?`Rekod baharu: ${score}!`:`Skor: ${score}`,msg:`Rekod terbaik bab ini: ${best}. Cuba capai 20 untuk lencana Jari Pantas.`,stats:[[score,"Skor"],["+"+score*3,"XP"],["+"+Math.floor(score/2),"Syiling"]]})}},100)}
 

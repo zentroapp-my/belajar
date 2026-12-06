@@ -43,7 +43,7 @@ a:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
   <small>Belajar sambil main · percuma</small>
 </header>
 <section class="hero">
-  <h1>Pilih tingkatan kamu, kemudian mula main.</h1>
+  <h1>Pilih tahun atau tingkatan kamu, kemudian mula main.</h1>
   <p>Setiap subjek ialah satu game: Kad Ilmu untuk belajar, kemudian Padankan, Kuiz dan Cabaran Bos untuk menguji diri. Kumpul XP dan trofi emas.</p>
 </section>
 
@@ -61,15 +61,20 @@ a.form:hover,a.form:focus-visible{transform:translateY(-6px) scale(1.03);border-
 .rendah{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px;border-radius:16px;border:1px dashed var(--edge);background:var(--glass)}
 .rendah b{font-family:"Chakra Petch";font-size:18px}
 .rendah span{color:var(--mute);font-size:14px}
+.lvh{font-size:24px;margin:34px 0 0}
+.forms.sr{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:14px}.forms.sr li .form{min-height:180px!important}.forms.sr .num{font-size:90px}
+@media(max-width:760px){.forms.sr{grid-template-columns:1fr 1fr 1fr}.forms.sr li:first-child{grid-column:auto}}
 .foot{margin-top:36px;padding-top:18px;border-top:1px solid var(--edge);color:var(--mute);font-size:14px;display:grid;gap:8px;max-width:75ch}
 .foot p{margin:0}
 @media(max-width:760px){.forms{grid-template-columns:1fr 1fr}.forms li .form{min-height:150px!important}.forms li:first-child{grid-column:1/-1}.forms li:first-child .form{min-height:190px!important}}
 </style>
+<h2 class="lvh">Sekolah menengah</h2>
 <ul class="forms" id="forms"></ul>
-<div class="rendah"><div><b>Sekolah rendah</b><br><span>Tahun 1 hingga Tahun 6</span></div><span class="t" style="color:var(--mute)">AKAN DATANG</span></div>
+<h2 class="lvh">Sekolah rendah</h2>
+<ul class="forms sr" id="sr"></ul>
 
 <footer class="foot">
-  <p>Kandungan mengikut DSKP KSSM. Murid yang masuk Tingkatan 1 pada 2027 mengikuti Kurikulum Persekolahan 2027 (KP2027), dan sebahagian topiknya berbeza.</p>
+  <p>Kandungan sekolah menengah mengikut DSKP KSSM, sekolah rendah mengikut DSKP KSSR (Semakan 2017). Murid yang masuk Tingkatan 1 pada 2027 mengikuti Kurikulum Persekolahan 2027 (KP2027), dan sebahagian topiknya berbeza.</p>
   <p>Kemajuan (XP dan trofi) disimpan dalam browser peranti kamu. Untuk rasa macam app, buka menu browser dan pilih <b>Add to Home Screen</b>.</p>
   <p>Laman ini ialah bahan latihan tambahan, bukan pengganti buku teks dan guru.</p>
   <p style="margin:0;padding-top:6px"><b>Hakcipta Terpelihara © 2026 Zentro AI Solution</b></p>
@@ -83,6 +88,16 @@ const F=[
  [3,"Akan datang","","#0f8a5a","#053324"],
  [4,"Akan datang","","#c2263f","#470815"],
  [5,"Akan datang","","#d98a00","#4a2600"]];
+const R=[
+ [1,"Akan datang","","#ff8a1f","#5a2600"],
+ [2,"Matematik dan Sains","/tahun2/","#ff4f6d","#4f0a1a"],
+ [3,"Matematik dan Sains","/tahun3/","#13a36b","#064a30"],
+ [4,"Akan datang","","#2ec4ff","#08324f"],
+ [5,"Akan datang","","#b06bff","#2a0a6b"],
+ [6,"Akan datang","","#ffc83d","#4a3000"]];
+document.getElementById("sr").innerHTML=R.map(([n,s,u,c1,c2])=>{
+ const inner=`<span class="badge">${u?"MAIN SEKARANG":"AKAN DATANG"}</span><span class="num" aria-hidden="true">${n}</span><b>Tahun ${n}</b><span class="s">${s}</span>`;
+ return `<li>${u?`<a class="form" href="${u}" style="--c1:${c1};--c2:${c2}">${inner}</a>`:`<div class="form off" style="--c1:${c1};--c2:${c2}">${inner}</div>`}</li>`}).join("");
 document.getElementById("forms").innerHTML=F.map(([n,s,u,c1,c2])=>{
  const inner=`<span class="badge">${u?"MAIN SEKARANG":"AKAN DATANG"}</span><span class="num" aria-hidden="true">${n}</span><b>Tingkatan ${n}</b><span class="s">${s}</span>`;
  return `<li>${u?`<a class="form" href="${u}" style="--c1:${c1};--c2:${c2}">${inner}</a>`:`<div class="form off" style="--c1:${c1};--c2:${c2}">${inner}</div>`}</li>`}).join("");

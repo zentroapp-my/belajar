@@ -197,3 +197,13 @@ input[type=range]{width:min(100%,360px);accent-color:var(--gold);height:32px}
 .arcbtn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .arcbtn button{min-height:70px;font-size:22px;border-radius:16px;border:0;font-family:"Chakra Petch";font-weight:700}
 .turn{font-family:"Chakra Petch";font-size:20px;margin-bottom:10px;padding:8px 14px;border-radius:12px;display:inline-block}
+/* mod sekolah rendah */
+.spkrow{margin:4px 0 12px}
+.spk{display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:2px solid var(--blue2);background:rgba(124,196,255,.14);color:var(--ink);padding:8px 16px;min-height:44px;font-weight:900;font-size:16px}
+.spk svg{width:22px;height:22px}
+.spk:hover{background:rgba(124,196,255,.3)}
+body.kid .arena h2{font-size:clamp(22px,4.4vw,32px);line-height:1.25}
+body.kid .ch{font-size:19px;min-height:60px;padding:14px 18px}
+body.kid .note li{font-size:19px;margin:8px 0}
+body.kid .figbox svg,body.kid .labfig svg{max-height:300px}
+body.kid .isi input{font-size:26px}
