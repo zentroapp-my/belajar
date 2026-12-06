@@ -100,7 +100,7 @@ function refreshTop(){const lv=Math.floor(save.xp/150)+1,pct=Math.round(save.xp%
  $("dailyN").textContent=dailyDone()+"/3";$("badgeN").textContent=Object.keys(PF.badges).length+"/"+BADGES.length;
  $("btnMode").setAttribute("aria-pressed",!!save.free);$("btnMode").textContent=save.free?"Mod Bebas":"Mod Pengembaraan";
  refreshMus();$("biT").setAttribute("aria-pressed",!!save.bi);$("biT").textContent="Istilah BI: "+(save.bi?"Hidup":"Mati")}
-function drawMap(){const n=C.length,W=100+n*120,H=250,P=C.map((c,i)=>[70+i*120,[90,180,128,70,165][i%5]]);
+function drawMap(){const n=C.length,W=100+n*120,H=272,P=C.map((c,i)=>[70+i*120,[110,196,146,96,184][i%5]]);
  let d=`M${P[0][0]} ${P[0][1]}`;for(let i=1;i<n;i++){const [x0,y0]=P[i-1],[x1,y1]=P[i];d+=` C${x0+60} ${y0} ${x1-60} ${y1} ${x1} ${y1}`}
  $("map").style.width=W+"px";
  $("map").innerHTML=`<svg class="route" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/></svg>`+
