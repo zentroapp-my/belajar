@@ -106,12 +106,25 @@ function refreshTop(){const lv=Math.floor(save.xp/150)+1,pct=Math.round(save.xp%
  $("dailyN").textContent=dailyDone()+"/3";$("badgeN").textContent=Object.keys(PF.badges).length+"/"+BADGES.length;
  $("btnMode").setAttribute("aria-pressed",!!save.free);$("btnMode").textContent=save.free?"Mod Bebas":"Mod Pengembaraan";
  refreshMus();$("biT").setAttribute("aria-pressed",!!save.bi);$("biT").textContent="Istilah BI: "+(save.bi?"Hidup":"Mati")}
-function drawMap(){const n=C.length,W=100+n*120,H=272,P=C.map((c,i)=>[70+i*120,[110,196,146,96,184][i%5]]);
- let d=`M${P[0][0]} ${P[0][1]}`;for(let i=1;i<n;i++){const [x0,y0]=P[i-1],[x1,y1]=P[i];d+=` C${x0+60} ${y0} ${x1-60} ${y1} ${x1} ${y1}`}
- $("map").style.width=W+"px";
- $("map").innerHTML=`<svg class="route" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/></svg>`+
+function drawMap(){const n=C.length,box=$("map").parentElement,W=Math.max(300,box.clientWidth||900),cols=W<520?3:W<860?4:5,cw=W/cols,RH=W<520?178:190,TOP=86,rows=Math.ceil(n/cols),H=TOP+rows*RH+24;
+ const rnd=k=>{const x=Math.sin(k*9301+49297)*233280;return x-Math.floor(x)};
+ const P=C.map((c,i)=>{const r=Math.floor(i/cols),k=i%cols,col=r%2?cols-1-k:k;return [Math.round(cw*(col+.5)+(rnd(i)-.5)*cw*.18),Math.round(TOP+r*RH+RH*.42+(rnd(i+7)-.5)*34)]});
+ let d=`M${P[0][0]} ${P[0][1]}`;for(let i=1;i<n;i++){const [x0,y0]=P[i-1],[x1,y1]=P[i];if(Math.abs(y1-y0)>RH*.5){const sx=x0>W/2?1:-1,bx=x0+sx*cw*.55;d+=` C${bx} ${y0} ${bx} ${y1} ${x1} ${y1}`}else d+=` C${(x0+x1)/2} ${y0-30} ${(x0+x1)/2} ${y1+30} ${x1} ${y1}`}
+ /* daratan, ombak dan hiasan */
+ const blob=(x,y,rx,ry,k)=>{let p="";for(let a=0;a<12;a++){const t=a/12*Math.PI*2,f=.82+rnd(k*31+a)*.3;p+=(a?"L":"M")+(x+Math.cos(t)*rx*f).toFixed(1)+" "+(y+Math.sin(t)*ry*f).toFixed(1)}return p+"z"};
+ const palm=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 0q2-14 6-26" stroke="#8a5a2b" stroke-width="3" fill="none"/><path d="M6-26q-12-4-18 4M6-26q12-6 18 2M6-26q-4-10-14-10M6-26q6-12 16-10" stroke="#2fbf71" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+ const mtn=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-22 0l14-26 8 10 8-16 16 32z" fill="#7a6a9a"/><path d="M-8-26l4 7-4 2-3-4zM8-32l5 10-5 2-4-5z" fill="#fff"/></g>`;
+ let land="",deco="";P.forEach(([x,y],i)=>{const lk=!unlocked(i);land+=`<path d="${blob(x,y+18,cw*.4,46,i)}" fill="#e8cf8f" opacity=".95"/><path d="${blob(x,y+14,cw*.34,38,i+50)}" fill="${lk?"#3d5a4a":"#3fa86a"}"/>`;
+  const sd=rnd(i+3)>.5?1:-1;deco+=rnd(i+11)>.45?palm(x+sd*cw*.3,y+30,.9):mtn(x+sd*cw*.28,y+34,.8);if(lk)deco+=`<g opacity=".75"><ellipse cx="${x-18}" cy="${y-6}" rx="34" ry="16" fill="#cfd8f0"/><ellipse cx="${x+14}" cy="${y+2}" rx="38" ry="18" fill="#e6ecfb"/></g>`});
+ let waves="";for(let i=0;i<Math.round(W*H/9000);i++){const x=rnd(i+400)*W,y=TOP-30+rnd(i+900)*(H-TOP+20);waves+=`<path d="M${x.toFixed(0)} ${y.toFixed(0)}q6-5 12 0t12 0" stroke="rgba(160,210,255,.35)" stroke-width="2" fill="none"/>`}
+ const comp=`<g transform="translate(${W-46},44)"><circle r="26" fill="rgba(5,10,38,.6)" stroke="#f5c95c" stroke-width="2"/><path d="M0-22l5 18-5 4-5-4zM0 22l5-18-5-4-5 4z" fill="#f5c95c"/><path d="M-22 0l18-5 4 5-4 5zM22 0l-18-5-4 5 4 5z" fill="#fff1b8" opacity=".7"/><text y="-30" fill="#f5c95c" font-size="11" font-weight="900" text-anchor="middle" font-family="Chakra Petch">U</text></g>`;
+ const ttl=`<g transform="translate(${W/2},40)"><path d="M-130 -18h260l-14 18 14 18h-260l14-18z" fill="#f5c95c"/><path d="M-118 -14h236v28h-236z" fill="#fff1b8"/><text y="7" fill="#3a2600" font-family="Cinzel,serif" font-weight="900" font-size="${W<420?15:18}" text-anchor="middle">PETA ${esc((SUBJ.name||"").toUpperCase())}</text></g>`;
+ const done=C.filter((c,i)=>beaten(i)).length;
+ $("map").style.width=W+"px";$("map").style.height=H+"px";
+ $("map").innerHTML=`<svg class="route" viewBox="0 0 ${W} ${H}" aria-hidden="true">${waves}${land}<path d="${d}" fill="none" stroke="#5a3a12" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff1b8" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round"/>${deco}${comp}${ttl}<text x="16" y="${H-12}" fill="#fff1b8" font-size="13" font-weight="800" font-family="Nunito">${done}/${n} bos ditumpaskan</text></svg>`+
  C.map((c,i)=>{const lk=!unlocked(i),st=starsOf(i);return `<button class="isl${lk?" lock":""}" data-i="${i}" aria-current="${i===sel}" style="left:${P[i][0]}px;top:${P[i][1]}px;--c1:${c.c[0]};--c2:${c.c[1]}" aria-label="${BAB} ${i+1}: ${esc(c.n)}${lk?" (terkunci)":""}">${i===sel?AVS(null,"here"):""}<span class="disc"><span class="num">${i+1}</span><svg viewBox="0 0 200 200">${EMB[c.e]||""}</svg>${lk?`<span class="lk">${LOCK}</span>`:""}</span><span class="stars">${"★".repeat(st)}<span class="o">${"★".repeat(3-st)}</span></span><span class="nm">${esc(c.s)}</span></button>`}).join("");
- const el=$("map").children[sel+1];if(el&&el.scrollIntoView)try{el.scrollIntoView({block:"nearest",inline:"center"})}catch(e){}}
+ }
+let _mw=0;addEventListener("resize",()=>{const w=$("map").parentElement.clientWidth;if(Math.abs(w-_mw)>30&&!$("home").hidden){_mw=w;drawMap()}});
 function missions(ch){const c=C[ch],g=[];
  g.push(["Belajar",[["notes","Kad Ilmu","Nota ringkas dan rajah","i"],...(c.label?[["label","Label Rajah","Seret nama ke bahagian rajah","✎"]]:[]),...(c.lab||[]).filter(k=>GAMES[k]).map(k=>["lab:"+k,GAMES[k].t,GAMES[k].d,"⚗"])]]);
  g.push(["Latihan",[["match","Padankan","Padankan istilah dengan maksud","⇄"],...(c.order?[["order","Susun","Susun ikut urutan, 3 nyawa","↕"]]:[]),["quiz","Kuiz","10 soalan rawak","?"],["memori","Kad Memori","Terbalikkan kad, cari pasangan","▦"],["arked","Arked Pantas",`Betul atau Palsu dalam ${KID?90:60} saat`,"⚡"]]]);

@@ -37,8 +37,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .tool[aria-pressed=true]{background:var(--blue);border-color:var(--blue2)}
 
 /* map */
-.mapwrap{overflow-x:auto;scroll-behavior:smooth;padding:0;margin-bottom:14px;background:linear-gradient(180deg,rgba(18,70,170,.45),rgba(5,20,70,.55))}
-.map{position:relative;height:272px}
+.mapwrap{overflow:hidden;padding:0;margin-bottom:14px;background:radial-gradient(120% 90% at 50% 30%,#1d5fae,#0a2a6a 60%,#061844)}
+.map{position:relative;height:420px;margin:0 auto}
 .map>svg.route{position:absolute;inset:0;width:100%;height:100%}
 .isl{position:absolute;width:92px;height:118px;transform:translate(-50%,-50%);border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px}
 .isl .disc{position:relative;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--c1),var(--c2));border:3px solid rgba(255,255,255,.35);box-shadow:0 10px 0 rgba(0,0,0,.25),0 0 0 6px rgba(124,196,255,.08);transition:transform .2s,box-shadow .2s;overflow:hidden}
