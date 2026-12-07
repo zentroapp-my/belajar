@@ -1,0 +1,88 @@
+/* Tema "Kad Ajaib": bingkai emas, langit malam berbintang dan kilauan. Dimuat selepas gaya halaman. */
+:root{--aj-gold:#f5c95c;--aj-gold2:#fff1b8;--aj-gold3:#a8741f;--aj-night:#050a26;--aj-night2:#13205e;
+ --aj-frame:linear-gradient(145deg,#fff1b8,#f5c95c 22%,#a8741f 48%,#f5c95c 70%,#fff1b8);
+ --aj-c1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f5c95c'%3E%3Cg transform=''%3E%3Cpath d='M2 2h16c-6 2-10 6-12 12-2-4-4-8-4-12zm4 4c2 0 4 1 5 3-2 0-4 1-5 3V6z'/%3E%3Ccircle cx='20' cy='4' r='2'/%3E%3Ccircle cx='4' cy='20' r='2'/%3E%3C/g%3E%3C/svg%3E");
+ --aj-c2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f5c95c'%3E%3Cg transform='matrix(-1 0 0 1 24 0)'%3E%3Cpath d='M2 2h16c-6 2-10 6-12 12-2-4-4-8-4-12zm4 4c2 0 4 1 5 3-2 0-4 1-5 3V6z'/%3E%3Ccircle cx='20' cy='4' r='2'/%3E%3Ccircle cx='4' cy='20' r='2'/%3E%3C/g%3E%3C/svg%3E");
+ --aj-c3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f5c95c'%3E%3Cg transform='matrix(1 0 0 -1 0 24)'%3E%3Cpath d='M2 2h16c-6 2-10 6-12 12-2-4-4-8-4-12zm4 4c2 0 4 1 5 3-2 0-4 1-5 3V6z'/%3E%3Ccircle cx='20' cy='4' r='2'/%3E%3Ccircle cx='4' cy='20' r='2'/%3E%3C/g%3E%3C/svg%3E");
+ --aj-c4:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f5c95c'%3E%3Cg transform='matrix(-1 0 0 -1 24 24)'%3E%3Cpath d='M2 2h16c-6 2-10 6-12 12-2-4-4-8-4-12zm4 4c2 0 4 1 5 3-2 0-4 1-5 3V6z'/%3E%3Ccircle cx='20' cy='4' r='2'/%3E%3Ccircle cx='4' cy='20' r='2'/%3E%3C/g%3E%3C/svg%3E");
+ --aj-stars:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 72%,#fff,transparent),radial-gradient(1.5px 1.5px at 46% 34%,#ffe9a8,transparent),radial-gradient(1px 1px at 64% 12%,#fff,transparent),radial-gradient(2px 2px at 78% 58%,#fff,transparent),radial-gradient(1px 1px at 88% 26%,#ffe9a8,transparent),radial-gradient(1.5px 1.5px at 8% 88%,#fff,transparent),radial-gradient(1px 1px at 54% 92%,#fff,transparent),radial-gradient(1.5px 1.5px at 94% 84%,#fff,transparent),radial-gradient(1px 1px at 36% 8%,#fff,transparent)}
+body.aj{background:var(--aj-stars),radial-gradient(110% 70% at 50% -10%,#2a2f86 0,var(--aj-night2) 30%,var(--aj-night) 70%);background-attachment:fixed}
+
+.aj h1{font-family:Cinzel,"Chakra Petch",serif;font-weight:900;letter-spacing:.01em;text-shadow:0 2px 20px rgba(245,201,92,.3)}
+@keyframes ajSheen{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
+@keyframes ajFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes ajDeal{from{opacity:0;transform:translateY(30px) rotateX(35deg) scale(.85)}}
+
+/* ===== Halaman subjek (hub) ===== */
+.aj-hub .feat{border:3px solid transparent;border-radius:22px;backdrop-filter:none;
+ background:var(--aj-c1) left 8px top 8px/24px no-repeat,var(--aj-c2) right 8px top 8px/24px no-repeat,var(--aj-c3) left 8px bottom 8px/24px no-repeat,var(--aj-c4) right 8px bottom 8px/24px no-repeat,radial-gradient(120% 90% at 80% 10%,var(--hubc,#2a4fd0),#0b1240 70%) padding-box,var(--aj-frame) border-box;
+ outline:1px solid rgba(245,201,92,.38);outline-offset:-11px;box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 34px rgba(245,201,92,.16)}
+.aj-hub .feat .k{font-family:Cinzel,serif;letter-spacing:.16em;color:var(--aj-gold)}
+.aj-hub .emb{filter:drop-shadow(0 0 30px rgba(245,201,92,.5))}
+.aj-hub .btn{background:linear-gradient(#fff1b8,#f5c95c);color:#3a2600;box-shadow:0 4px 0 #a8741f,0 0 22px rgba(245,201,92,.35);text-align:center}
+.aj-hub .btn:hover,.aj-hub .btn:focus-visible{box-shadow:0 4px 0 #a8741f,0 0 36px rgba(245,201,92,.7)}
+.aj-hub .btn.sec{background:rgba(245,201,92,.1);color:#fff1b8;border:2px solid var(--aj-gold);box-shadow:none}
+.aj-hub .sec-h{font-family:Cinzel,serif;font-weight:900;font-size:26px}
+.aj-hub .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;perspective:900px}
+.aj-hub .grid li{animation:ajDeal .5s cubic-bezier(.2,1.3,.5,1) both}
+.aj-hub .grid li:nth-child(2){animation-delay:.06s}.aj-hub .grid li:nth-child(3){animation-delay:.12s}.aj-hub .grid li:nth-child(4){animation-delay:.18s}.aj-hub .grid li:nth-child(5){animation-delay:.24s}.aj-hub .grid li:nth-child(6){animation-delay:.3s}.aj-hub .grid li:nth-child(n+7){animation-delay:.36s}
+.aj-hub .sub{aspect-ratio:5/6;min-height:0;padding:14px;border:4px solid transparent;border-radius:16px;background:radial-gradient(110% 80% at 50% 20%,var(--c1),var(--c2) 75%) padding-box,var(--aj-frame) border-box;outline:1px solid rgba(245,201,92,.45);outline-offset:-9px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.aj-hub .sub b{font-family:Cinzel,serif;font-weight:900;font-size:19px}
+.aj-hub .sub .ic{right:12px;top:auto;bottom:34%;font-size:56px;opacity:.22}
+.aj-hub .sub .badge{background:linear-gradient(#fff1b8,#f5c95c);color:#3a2600}
+.aj-hub a.sub::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,241,184,.3) 47%,rgba(160,220,255,.16) 52%,transparent 64%);background-size:250% 100%;mix-blend-mode:screen;animation:ajSheen 4.5s ease-in-out infinite}
+.aj-hub a.sub:hover,.aj-hub a.sub:focus-visible{transform:translateY(-8px) rotate(-1.5deg);border-color:transparent;box-shadow:0 22px 40px rgba(0,0,0,.55),0 0 40px rgba(245,201,92,.45)}
+.aj-hub .sub.off{background:radial-gradient(110% 80% at 50% 20%,var(--c1),var(--c2) 75%) padding-box,linear-gradient(145deg,#9a9a9a,#555) border-box;filter:grayscale(.7) brightness(.75);opacity:1}
+@media(max-width:520px){.aj-hub .grid{grid-template-columns:1fr 1fr;gap:12px}.aj-hub .sub b{font-size:17px}}
+
+/* ===== Halaman Quest ===== */
+.aj-quest .glass{border:2px solid transparent;background:linear-gradient(160deg,rgba(29,42,114,.92),rgba(10,16,60,.92)) padding-box,var(--aj-frame) border-box;backdrop-filter:none}
+.aj-quest .stage,.aj-quest #game>.glass,.aj-quest .arena,.aj-quest .done,.aj-quest .modal .panel{border:3px solid transparent!important;border-radius:20px;
+ background:var(--aj-c1) left 7px top 7px/20px no-repeat,var(--aj-c2) right 7px top 7px/20px no-repeat,var(--aj-c3) left 7px bottom 7px/20px no-repeat,var(--aj-c4) right 7px bottom 7px/20px no-repeat,radial-gradient(120% 90% at 50% 0%,#24307e,#0b1240 75%) padding-box,var(--aj-frame) border-box;
+ outline:1px solid rgba(245,201,92,.35);outline-offset:-10px;box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 30px rgba(245,201,92,.12)}
+.aj-quest .stage h1,.aj-quest .done h2,.aj-quest .arena>h2:first-child{font-family:Cinzel,"Chakra Petch",serif;font-weight:900}
+.aj-quest .stage .sub{font-family:Cinzel,serif;letter-spacing:.16em;color:var(--aj-gold)}
+.aj-quest .mapwrap{border:3px solid transparent;background:var(--aj-stars),radial-gradient(120% 120% at 50% 0%,#23338c,#081040 80%) padding-box,var(--aj-frame) border-box;outline:1px solid rgba(245,201,92,.3);outline-offset:-9px}
+.aj-quest .emb{filter:drop-shadow(0 0 26px rgba(245,201,92,.45));animation:ajFloat 4.5s ease-in-out infinite}
+.aj-quest .isl .disc{border-color:var(--aj-gold);box-shadow:0 0 0 3px rgba(245,201,92,.25),0 0 22px rgba(245,201,92,.35)}
+.aj-quest .tool,.aj-quest .chipb{border:1.5px solid rgba(245,201,92,.55);background:rgba(245,201,92,.08)}
+.aj-quest .tool[aria-pressed=true]{background:linear-gradient(#fff1b8,#f5c95c);color:#3a2600;border-color:transparent}
+.aj-quest .mi{border:2px solid transparent;background:linear-gradient(160deg,#1d2a72,#0c1446) padding-box,linear-gradient(145deg,rgba(255,241,184,.85),rgba(168,116,31,.85) 50%,rgba(245,201,92,.85)) border-box;transition:transform .15s,box-shadow .15s}
+.aj-quest .mi:hover:not(:disabled),.aj-quest .mi:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.4),0 0 22px rgba(245,201,92,.35)}
+.aj-quest .mi .ic{background:rgba(245,201,92,.18);color:var(--aj-gold2)}
+.aj-quest .btn{background:linear-gradient(#fff1b8,#f5c95c);color:#3a2600;box-shadow:0 4px 0 #a8741f}
+.aj-quest .btn.sec,.aj-quest .btn.ghost{background:rgba(245,201,92,.1);color:#fff1b8;border:2px solid var(--aj-gold);box-shadow:none}
+.aj-quest .note,.aj-quest .figbox,.aj-quest .labfig,.aj-quest .arc,.aj-quest .item,.aj-quest .badge,.aj-quest .dm,.aj-quest .dstats div{border:2px solid transparent;background:linear-gradient(160deg,#1a2668,#0b1342) padding-box,linear-gradient(145deg,rgba(255,241,184,.7),rgba(168,116,31,.7) 50%,rgba(245,201,92,.7)) border-box}
+.aj-quest .note{outline:1px solid rgba(245,201,92,.25);outline-offset:-8px}
+.aj-quest .note h3,.aj-quest .note h2{font-family:Cinzel,serif;font-weight:900;color:var(--aj-gold2)}
+.aj-quest .ch{border-color:rgba(245,201,92,.45);background:linear-gradient(160deg,rgba(40,56,140,.6),rgba(12,20,70,.6))}
+.aj-quest .ch:hover:not(:disabled){border-color:var(--aj-gold);box-shadow:0 0 18px rgba(245,201,92,.3)}
+.aj-quest .mc{border:2px solid transparent;background:radial-gradient(110% 80% at 50% 20%,#3a2a8a,#120a40 75%) padding-box,var(--aj-frame) border-box}
+.aj-quest .kod{border-left-color:var(--aj-gold);background:rgba(245,201,92,.1)}
+.aj-quest .pill{border-color:rgba(245,201,92,.5)}
+.aj-quest .prog i,.aj-quest .timer i{background:linear-gradient(90deg,#f5c95c,#fff1b8)}
+.aj-quest .spk{border-color:var(--aj-gold);background:rgba(245,201,92,.12)}
+
+/* ===== Ujian diagnostik (Obby) ===== */
+.aj-diag{--sky:#050a26;--sky2:#13205e;--ink:#f6f1e3;--card:#121b5a;--soft:#1d2a72;--line:#07102f;color-scheme:dark}
+.aj-diag .panel{border:3px solid transparent!important;border-radius:20px;
+ background:var(--aj-c1) left 7px top 7px/22px no-repeat,var(--aj-c2) right 7px top 7px/22px no-repeat,var(--aj-c3) left 7px bottom 7px/22px no-repeat,var(--aj-c4) right 7px bottom 7px/22px no-repeat,radial-gradient(120% 90% at 50% 0%,#24307e,#0b1240 75%) padding-box,var(--aj-frame) border-box;
+ outline:1px solid rgba(245,201,92,.35);outline-offset:-10px;box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 30px rgba(245,201,92,.14)}
+.aj-diag #start h1{font-family:Cinzel,serif;font-weight:900;color:var(--aj-gold2)}
+.aj-diag #start h1 span{color:var(--aj-gold)}
+.aj-diag .worlds li{border:2px solid transparent;background:linear-gradient(160deg,#1d2a72,#0c1446) padding-box,linear-gradient(145deg,rgba(255,241,184,.75),rgba(168,116,31,.75)) border-box}
+.aj-diag .worlds b,.aj-diag .wn{color:var(--aj-gold)}
+.aj-diag .opt{border:2px solid rgba(245,201,92,.55);box-shadow:0 4px 0 #07102f}
+.aj-diag .opt:hover:not(:disabled){background:#2a3a8f;border-color:var(--aj-gold)}
+.aj-diag .opt .k{background:linear-gradient(#fff1b8,#f5c95c);color:#3a2600}
+.aj-diag .btn{background:linear-gradient(#fff1b8,#f5c95c);color:#3a2600;border-color:#a8741f;box-shadow:0 5px 0 #a8741f}
+.aj-diag .btn.ghost{background:rgba(245,201,92,.1);color:#fff1b8;border-color:var(--aj-gold)}
+.aj-diag .chip{border-color:rgba(245,201,92,.6)}
+.aj-diag .chip.w{background:linear-gradient(#fff1b8,#f5c95c);color:#3a2600}
+.aj-diag .score,.aj-diag .res h1{color:var(--aj-gold)}
+.aj-diag .rank{background:linear-gradient(#fff1b8,#f5c95c);color:#3a2600;border-color:#a8741f}
+.aj-diag .spk{border-color:var(--aj-gold)}
+.aj-diag .course{background:var(--aj-stars);border-radius:16px}
+.aj-diag a{color:var(--aj-gold2)}
+
+@media (prefers-reduced-motion:reduce){.aj *,.aj *::before,.aj *::after{animation:none!important}}
