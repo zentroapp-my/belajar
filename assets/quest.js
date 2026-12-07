@@ -188,9 +188,10 @@ const fig=f=>f&&window.FIG&&window.FIG[f[0]]?`<div class="figbox">${window.FIG[f
 const tbl=t=>t?`<div class="scroll"><table class="dt"><tr>${t[0].map(h=>`<th>${tx(h)}</th>`).join("")}</tr>${t.slice(1).map(r=>`<tr>${r.map(d=>`<td>${tx(d)}</td>`).join("")}</tr>`).join("")}</table></div>`:"";
 
 function notes(){const c=C[G.ch];let i=0;
- const draw=()=>{prog((i+1)/c.notes.length*100);const [t,pts,f]=c.notes[i];
-  A(`${i===0&&c.kod?`<p class="kod">Kod rahsia: ${c.kod}</p>`:""}<div class="note"><div class="n">KAD ${i+1} DARIPADA ${c.notes.length}</div><h3>${tx(t)}</h3>${fig(f)}<ul>${pts.map(p=>`<li>${tx(p)}</li>`).join("")}</ul>${KID?`<div class="spkrow" data-say="${esc(plain(tx(t)+". "+pts.map(tx).join(". ")))}">${SPK}</div>`:""}</div>
+ const draw=()=>{prog((i+1)/c.notes.length*100);const [t,pts,f]=c.notes[i],an=window.ANOTE&&window.ANIM&&window.ANIM[window.ANOTE[t]]?window.ANOTE[t]:null;
+  A(`${i===0&&c.kod?`<p class="kod">Kod rahsia: ${c.kod}</p>`:""}<div class="note"><div class="n">KAD ${i+1} DARIPADA ${c.notes.length}</div><h3>${tx(t)}</h3>${an?'<div class="animhost" id="anh"></div>':fig(f)}<ul>${pts.map(p=>`<li>${tx(p)}</li>`).join("")}</ul>${KID?`<div class="spkrow" data-say="${esc(plain(tx(t)+". "+pts.map(tx).join(". ")))}">${SPK}</div>`:""}</div>
   <div class="nav"><button class="btn sec" id="pv" ${i===0?"disabled":""}>← SEBELUM</button><button class="btn" id="nx">${i===c.notes.length-1?"SAYA DAH FAHAM":"SETERUSNYA →"}</button></div>`);
+  if(an)window.animMount($("anh"),an);
   $("pv").addEventListener("click",()=>{if(i>0){i--;draw()}});
   $("nx").addEventListener("click",()=>{if(i<c.notes.length-1){i++;draw();return}if(!save.read[G.ch]){save.read[G.ch]=1;G.xp+=20}bump("kad");markDay();
    endScreen({cup:CUP("#7cc4ff"),title:"Kad Ilmu selesai!",msg:"Sekarang cuba Label Rajah, makmal atau Kuiz untuk bab ini.",stats:[[c.notes.length,"Kad dibaca"],["+"+G.xp,"XP"]],again:"BACA SEMULA"})});
