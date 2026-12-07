@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Teko:wght@500;700&family=Chakra+Petch:wght@600;700&display=swap");
 /* VOICE: console-style learning game, playful but clear for 12–14 year olds
    IDEA: an adventure map of islands; each island is a chapter with missions and a boss
    PICTURE: winding sea route of glowing islands with the player's avatar standing on the current one
@@ -341,3 +342,74 @@ body.kid .acap{font-size:19px}
 .mk-data{background:rgba(0,0,0,.2);border-radius:12px;padding:8px;margin-bottom:8px}.mk-graf{width:100%;height:auto;display:block}.mk-bar{transform-box:fill-box;transform-origin:bottom;animation:mkBar .7s both}@keyframes mkBar{from{transform:scaleY(0)}}
 .mk-ln{stroke-dasharray:900;animation:mkLn 1.4s both}@keyframes mkLn{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}.mk-smk{animation:mkSmk 1.6s infinite}@keyframes mkSmk{from{opacity:.7;transform:translateY(0)}to{opacity:0;transform:translateY(-20px)}}
 body.kid .mk-op,body.kid .mk-it{font-size:1.02rem}
+
+/* ===== UI pulau gaya arena ===== */
+.arena .stage{display:block!important}
+.arena #hSub,.arena #hTitle,.arena .stage>svg.emb{display:none!important}
+.arena .stage>div{min-width:0}
+.azk,.azpr,.azlab,.aztag,.azzt small,.azbt2 small,.azt em,.azdc,.azgt small{font-family:"Chakra Petch",Nunito,sans-serif;letter-spacing:.14em;font-weight:700}
+.azban{padding:2px;background:linear-gradient(90deg,#ffd76a,#3d8bff,#ffd76a);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);margin-bottom:14px}
+.azban>*{background:linear-gradient(180deg,#0f2a6e,#081640)}
+.azbi{display:flex;align-items:center;gap:12px;padding:14px 18px 6px;clip-path:polygon(17px 0,100% 0,100% 100%,0 100%,0 17px)}
+.azbt{flex:1;min-width:0}.azk{font-size:12px;color:#9fd0ff}
+.azban h2{margin:2px 0 0;font:700 clamp(30px,5vw,50px)/1 Teko,"Arial Narrow","Roboto Condensed",sans-serif;letter-spacing:.03em;color:#fff;text-transform:uppercase}
+.azemb{width:clamp(56px,10vw,96px);height:auto;flex:none;filter:drop-shadow(0 0 16px rgba(245,201,92,.5))}
+.azpr{display:flex;justify-content:space-between;padding:4px 18px 0;font-size:12px;color:#9fd0ff}.azpr b{color:#ffd76a}
+.azseg{display:flex;gap:4px;padding:8px 18px 14px;clip-path:polygon(0 0,100% 0,100% calc(100% - 17px),calc(100% - 17px) 100%,0 100%)}
+.azsg{flex:1;height:12px;min-height:0;padding:0;border:0;background:rgba(255,255,255,.16);transform:skewX(-20deg);cursor:pointer}
+.azsg.ok{background:#ffd76a;box-shadow:0 0 8px #ffd76a}.azsg.bos{background:rgba(255,79,109,.55)}.azsg.bos.ok{background:#ffd76a}
+.azsg.now{background:#2ee59d;animation:azPulse 1.4s infinite}
+@keyframes azPulse{50%{box-shadow:0 0 14px #2ee59d}}
+.azlab{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--zc);margin:4px 0 8px}.azlab i{width:9px;height:9px;background:var(--zc);transform:rotate(45deg);box-shadow:0 0 8px var(--zc)}
+.azfeat{padding:3px;background:linear-gradient(135deg,#ffe08a,var(--zc) 45%,#ffe08a);clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px);animation:azGlow 1.8s infinite;margin-bottom:16px}
+@keyframes azGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(255,200,61,.5))}50%{filter:drop-shadow(0 0 14px rgba(255,200,61,.9))}}
+.azfi{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;padding:20px 22px;background:radial-gradient(320px 220px at 85% 40%,color-mix(in srgb,var(--zc) 40%,transparent),transparent),linear-gradient(160deg,#10224f,#071232);clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
+.azshine{position:absolute;top:0;left:0;width:70px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);animation:azSh 3.4s infinite;pointer-events:none}
+@keyframes azSh{0%{transform:translateX(-150%) skewX(-20deg)}60%,100%{transform:translateX(1200%) skewX(-20deg)}}
+.azft{position:relative;flex:1;min-width:0}.azfic{flex:none;opacity:.9}
+.aztag{display:inline-block;padding:3px 10px;background:var(--zc);color:#06142e;font-size:12px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.azfn{font:700 clamp(36px,7vw,66px)/.9 Teko,"Arial Narrow","Roboto Condensed",sans-serif;color:#fff;margin-top:8px;text-transform:uppercase;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.azft p{margin:6px 0 0;color:#d8ecff;font-size:15px;line-height:1.4}
+.azsteps{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.azsteps span{padding:3px 9px;background:rgba(255,255,255,.13);font:700 11px "Chakra Petch",sans-serif;transform:skewX(-12deg)}
+.azbtn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;cursor:pointer;color:#2a1600;background:linear-gradient(180deg,#ffe08a,#f5a623 60%,#c97a08);clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,20px 100%,0 50%)}
+.azgo{margin-top:14px;height:60px;padding:0 38px}.azgo b{font:700 36px/1 Teko,"Arial Narrow","Roboto Condensed",sans-serif;letter-spacing:.1em}
+.azch{font:900 20px/1 Nunito,sans-serif;letter-spacing:-2px;animation:azCh 1.1s infinite}.azch.r{transform:scaleX(-1)}
+@keyframes azCh{50%{opacity:.35}}
+.azdone{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;margin-bottom:10px;border:0;color:#fff;background:linear-gradient(90deg,color-mix(in srgb,var(--zc) 30%,transparent),rgba(255,255,255,.03));cursor:pointer;text-align:left;clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px)}
+.azck{width:26px;height:26px;border-radius:50%;background:#2ee59d;color:#04271a;display:grid;place-items:center;font-weight:900}
+.azdn{flex:1;font:700 21px/1 Teko,"Arial Narrow","Roboto Condensed",sans-serif;letter-spacing:.04em}.azdc{font-size:11px;color:#cfe0ff}
+.azz{margin-bottom:14px;padding:2px;background:linear-gradient(135deg,var(--zc),rgba(255,255,255,.08) 55%,var(--zc));clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.azzh{display:flex;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(90deg,var(--zc),color-mix(in srgb,var(--zc) 45%,#071232));clip-path:polygon(15px 0,100% 0,100% 100%,0 100%,0 15px)}
+.azzi{width:38px;height:38px;display:grid;place-items:center;background:rgba(255,255,255,.2);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.azzt{flex:1;min-width:0;display:flex;flex-direction:column}.azzt small{font-size:11px;color:rgba(255,255,255,.85)}.azzt b{font:700 24px/1 Teko,"Arial Narrow","Roboto Condensed",sans-serif;letter-spacing:.04em}
+.azzc{padding:3px 10px;background:rgba(0,0,0,.3);font:700 13px "Chakra Petch",sans-serif}
+.azcl{border:0;background:rgba(0,0,0,.3);color:#fff;width:30px;height:30px;cursor:pointer}
+.azzb{padding:14px 10px;background:linear-gradient(180deg,#0c1a44,#070f2c);clip-path:polygon(0 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%)}
+.azgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px 6px}
+.azt{display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 2px;border:0;background:none;color:#fff;cursor:pointer;text-align:center}
+.azt b{font:700 17px/1 Teko,"Arial Narrow","Roboto Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.azt em{font-style:normal;font-size:10px;color:#2ee59d}.azt em.bn{color:#cdb8ff}.azt small{font-size:11px;color:#9fd0ff}
+.azhx{position:relative;width:66px;height:72px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(180deg,color-mix(in srgb,var(--zc) 80%,#fff 20%),color-mix(in srgb,var(--zc) 55%,#000));transition:transform .2s}
+.azt:hover .azhx{transform:translateY(-3px) scale(1.06)}
+.azt.ok .azhx{background:linear-gradient(180deg,#ffe08a,#c88a12)}
+.azt.now .azhx{animation:azNow 1.4s infinite}@keyframes azNow{50%{transform:scale(1.1);filter:brightness(1.3)}}
+.azt.bonus .azhx{background:linear-gradient(180deg,#5a4a7a,#241a40)}
+.azok{position:absolute;right:10px;bottom:10px;width:18px;height:18px;border-radius:50%;background:#2ee59d;color:#04271a;font:900 12px/18px Nunito,sans-serif}
+.azw{position:absolute;right:10px;top:12px;min-width:18px;height:18px;border-radius:9px;background:#ff4f6d;font:900 11px/18px Nunito,sans-serif}
+.azst{color:#ffd76a;font-size:12px;letter-spacing:1px}.azst i{font-style:normal;color:rgba(255,255,255,.2)}
+.azboss{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:14px;padding:12px;border:0;color:#fff;cursor:pointer;text-align:left;background:radial-gradient(180px 130px at 15% 50%,rgba(255,79,109,.45),transparent),linear-gradient(160deg,#3a0f22,#150818);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.azboss svg{width:84px;height:84px;flex:none;animation:float 3s ease-in-out infinite}
+.azbt2{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.azbt2 small{font-size:11px;color:#ff9aa8}.azbt2 b{font:700 26px/1 Teko,"Arial Narrow","Roboto Condensed",sans-serif;letter-spacing:.03em}
+.azhp{height:9px;background:rgba(255,255,255,.12);transform:skewX(-20deg)}.azhp i{display:block;height:100%;background:linear-gradient(90deg,#ff4f6d,#ff9a3d)}
+.azbs{font-size:13px;color:#ffd0d8;font-weight:800}
+#azGo{display:none}
+@media(max-width:700px){
+ body.arena[data-scr=home] #azGo:not([hidden]),body.arena:not([data-scr]) #azGo:not([hidden]){display:flex;position:fixed;left:10px;right:10px;bottom:12px;z-index:40;height:62px;padding:0 26px;justify-content:space-between}
+ body.arena .wrap{padding-bottom:96px}
+ #azGo .azgt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}#azGo .azgt small{font-size:10px}#azGo .azgt b{font:700 22px/1 Teko,"Arial Narrow","Roboto Condensed",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-transform:uppercase}
+ #azGo .azmain{padding:8px 14px;background:#2a1600;color:#ffe08a;font:700 22px/1 Teko,"Arial Narrow","Roboto Condensed",sans-serif;letter-spacing:.08em}
+ .azfic{display:none}.azfi{padding:16px}.azgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.azzs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:14px;align-items:start}.azzs>.azz,.azzs>.azdone{margin-bottom:0}
+@media(max-width:700px){.azemb{display:none}.azban h2{font-size:30px}.azfn{font-size:40px}.azgo{height:54px}.azgo b{font-size:30px}body.arena[data-scr=home] #kiki,body.arena:not([data-scr]) #kiki{bottom:84px}}
+@media(max-width:700px){.azzt b{font-size:20px;overflow-wrap:anywhere}.azzh{gap:8px;padding:9px 10px}.azbt2 b{font-size:22px}.azboss svg{width:64px;height:64px}}
