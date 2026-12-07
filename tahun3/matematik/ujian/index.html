@@ -126,7 +126,7 @@ input[type=text]{width:100%;font:800 18px Nunito,sans-serif;padding:12px 14px;bo
   <div class="panel qcard">
     <div class="wn" id="qTopic"></div>
     <h2 id="qText"></h2>
-    <button class="spk" id="spk" type="button">🔊 Dengar</button>
+    <button class="spk" id="spk" type="button">🔊 <span class="spl">Dengar</span></button>
     <div class="qfig" id="qFig"></div>
     <div class="opts" id="opts"></div>
     <div id="fb"></div>
@@ -208,7 +208,7 @@ function showQ(){
  const q=Q[S.i];
  $("hWorld").textContent=`Dunia ${q[0]+1}: ${T[q[0]][1]}`;
  $("hQ").textContent=`${S.i+1}/${Q.length}`;$("hCoin").textContent=S.coins;$("hStreak").textContent=`Combo ${S.streak}`;
- $("qTopic").textContent=T[q[0]][0];$("qText").textContent=q[1];$("qFig").innerHTML=q[4]&&window.FIG&&FIG[q[4][0]]?FIG[q[4][0]](q[4][1]):"";
+ $("qTopic").textContent=T[q[0]][0];if(window.stopSay)stopSay();$("qText").textContent=q[1];$("qFig").innerHTML=q[4]&&window.FIG&&FIG[q[4][0]]?FIG[q[4][0]](q[4][1]):"";
  $("opts").innerHTML=S.opts[S.i].map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`).join("");
  $("fb").innerHTML="";
  $("opts").querySelector(".opt").focus({preventScroll:true});
@@ -262,7 +262,7 @@ function finish(){
 }
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(S.report);$("copyMsg").textContent="Laporan disalin. Boleh tampal ke WhatsApp."}catch(e){$("copyMsg").textContent="Tidak dapat menyalin di sini."}});
 $("again").addEventListener("click",()=>{$("end").hidden=true;$("start").hidden=false;drawStart();window.scrollTo({top:0})});
-$("spk").addEventListener("click",()=>{const q=Q[S.i];if(window.sayMs)sayMs(q[1]+". "+S.opts[S.i].map((o,k)=>"ABC"[k]+", "+o).join(". "))});
+$("spk").addEventListener("click",()=>{const q=Q[S.i];if(window.sayMs)sayMs(q[1]+". "+S.opts[S.i].map((o,k)=>"ABC"[k]+", "+o).join(". "),$("spk"))});
 drawStart();
 }
 </script>

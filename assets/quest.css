@@ -209,3 +209,25 @@ body.kid .figbox svg,body.kid .labfig svg{max-height:300px}
 body.kid .isi input{font-size:26px}
 
 @media(max-width:520px){.isl .disc{width:72px;height:72px}.isl{width:84px;height:106px}.isl .nm{font-size:11px;max-width:100px}}
+
+/* perjalanan obby dalam panel bab */
+.obby{margin:14px 0 4px;padding:12px 14px 10px;border-radius:16px;background:linear-gradient(180deg,rgba(80,160,255,.18),rgba(8,20,70,.3));border:1.5px solid rgba(245,201,92,.45)}
+.obh{display:flex;justify-content:space-between;gap:10px;font-size:14px}.obh span{color:#f5c95c;font-weight:900}
+.obtrack{display:flex;align-items:flex-end;gap:6px;padding:58px 4px 8px;overflow-x:auto;scrollbar-width:none}
+.obtrack::-webkit-scrollbar{display:none}
+.ob{position:relative;flex:1 0 34px;max-width:52px;height:30px;transform:translateY(var(--y));border:2px solid #07102f;border-radius:6px;background:linear-gradient(#3fb36b 0 36%,#8a5a2b 36%);padding:0;color:#fff;font:900 13px Nunito,sans-serif;cursor:pointer;transition:transform .2s}
+.ob span{position:relative;top:6px}
+.ob:hover{transform:translateY(calc(var(--y) - 4px))}
+.ob.ok{background:linear-gradient(#ffd84a 0 36%,#c48a12 36%);color:#3a2600}
+.ob.now{box-shadow:0 0 0 3px #fff1b8,0 0 18px #f5c95c;animation:obPulse 1.6s ease-in-out infinite}
+.ob.bos{background:linear-gradient(#ff4f6d 0 36%,#6b1022 36%)}
+.ob.bos.ok{background:linear-gradient(#ffd84a 0 36%,#c48a12 36%)}
+.obav{position:absolute;left:50%;bottom:28px;width:36px;height:40px;transform:translateX(-50%);animation:bob 1.6s ease-in-out infinite;pointer-events:none}
+.obflag{flex:none;position:relative;width:26px;height:56px;margin-left:4px}
+.obflag::before{content:"";position:absolute;left:4px;bottom:0;width:4px;height:56px;background:#f5c95c}
+.obflag::after{content:"";position:absolute;left:8px;top:0;width:20px;height:14px;background:repeating-conic-gradient(#07102f 0 25%,#fff 0 50%) 0 0/7px 7px}
+.obnext{font-size:14px;color:var(--mute)}.obnext b{color:#fff1b8}
+@keyframes obPulse{50%{box-shadow:0 0 0 3px #fff1b8,0 0 30px #f5c95c}}
+.mi.done{opacity:.85}.mi.done .ic{background:linear-gradient(#fff1b8,#f5c95c)!important;color:#3a2600!important}
+.mi.next{box-shadow:0 0 0 2px #fff1b8,0 0 26px rgba(245,201,92,.55)!important}
+.nxt{font-style:normal;margin-left:8px;font-size:10px;letter-spacing:.06em;padding:2px 7px;border-radius:999px;background:linear-gradient(#fff1b8,#f5c95c);color:#3a2600;vertical-align:middle}

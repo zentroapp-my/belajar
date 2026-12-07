@@ -5,9 +5,9 @@ const $=id=>document.getElementById(id);
 const KID=!!SUBJ.kid,BAB=SUBJ.bab||"Bab";if(KID)document.body.classList.add("kid");
 /* baca kuat (sekolah rendah) */
 const plain=h=>{const d=document.createElement("div");d.innerHTML=String(h);d.querySelectorAll(".bi").forEach(x=>x.remove());return d.textContent.replace(/\s+/g," ").trim()};
-function say(t){if(window.sayMs)return window.sayMs(plain(t));try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(plain(t).replace(/×/g," darab ").replace(/÷/g," bahagi ").replace(/=/g," sama dengan ").replace(/RM ?(\d)/g,"R M $1"));const v=S.getVoices(),pk=v.find(x=>/^ms/i.test(x.lang))||v.find(x=>/^id/i.test(x.lang));if(pk){u.voice=pk;u.lang=pk.lang}else u.lang="ms-MY";u.rate=.9;S.speak(u)}catch(e){}}
-const SPK=`<button class="spk" type="button" aria-label="Dengar soalan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg> Dengar</button>`;
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".spk");if(!b)return;const box=b.closest("[data-say]")||document.getElementById("arena");say(box.dataset.say||box.textContent)});
+function say(t,btn){if(window.sayMs)return window.sayMs(plain(t),btn);try{const S=window.speechSynthesis;if(!S)return;S.cancel();const u=new SpeechSynthesisUtterance(plain(t).replace(/×/g," darab ").replace(/÷/g," bahagi ").replace(/=/g," sama dengan ").replace(/RM ?(\d)/g,"R M $1"));const v=S.getVoices(),pk=v.find(x=>/^ms/i.test(x.lang))||v.find(x=>/^id/i.test(x.lang));if(pk){u.voice=pk;u.lang=pk.lang}else u.lang="ms-MY";u.rate=.9;S.speak(u)}catch(e){}}
+const SPK=`<button class="spk" type="button" aria-label="Dengar soalan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg> <span class="spl">Dengar</span></button>`;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".spk");if(!b)return;const box=b.closest("[data-say]")||document.getElementById("arena");say(box.dataset.say||box.textContent,b)});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -131,12 +131,18 @@ function missions(ch){const c=C[ch],g=[];
  g.push(["Cabaran",[["boss","Lawan Bos","Tumpaskan bos untuk buka pulau seterusnya","☠"],["duel","Mod 2 Pemain","Lawan kawan dalam satu telefon","⚔"]]]);
  if((save.wrong[ch]||[]).length)g.push(["Ulang kaji",[["ulang","Ulang Soalan Salah","Soalan yang pernah kamu salah","↺"]]]);
  return g}
+function mDone(ch,k){return k==="notes"?!!save.read[ch]:k==="arked"?!!save.arked[ch]:k==="boss"?beaten(ch):!!save.best[ch+"-"+k]}
 function drawPanel(){const c=C[sel];$("hSub").textContent=`${BAB.toUpperCase()} ${sel+1}${beaten(sel)?" · BOS DITUMPASKAN":""}`;$("hTitle").textContent=c.n;$("hEmb").innerHTML=EMB[c.e]||"";
- $("hMs").innerHTML=missions(sel).map(([gn,ms])=>`<div class="grp"><h3>${gn}</h3><div class="ms">${ms.map(m=>{const b=save.best[sel+"-"+m[0]],r=m[0]==="notes"&&save.read[sel],w=m[0]==="ulang"?(save.wrong[sel]||[]).length:0,a=m[0]==="arked"&&save.arked[sel];
-  return `<button class="mi${m[0]==="boss"?" boss":""}" data-m="${m[0]}"><span class="ic">${m[3]}</span><span class="nm">${m[1]}<small>${m[2]}${b?` · terbaik ${b.p}%`:""}${a?` · rekod ${a}`:""}</small></span>${w?`<span class="cnt">${w}</span>`:b?`<svg viewBox="0 0 100 100">${CUP(TC[b.t][0])}</svg>`:r?`<span style="color:var(--good);font-weight:900">✓</span>`:""}</button>`}).join("")}</div></div>`).join("")}
+ const G2=missions(sel),trail=[];G2.forEach(([gn,ms])=>ms.forEach(m=>{if(m[0]!=="duel"&&m[0]!=="ulang")trail.push(m)}));
+ const st=trail.map(m=>mDone(sel,m[0])),nx=st.indexOf(false),nd=st.filter(Boolean).length,num={};trail.forEach((m,i)=>num[m[0]]=i+1);
+ const obby=`<div class="obby" aria-label="Perjalanan ${BAB} ${sel+1}"><div class="obh"><b>Perjalanan ${BAB.toLowerCase()} ini</b><span>${nd}/${trail.length} selesai</span></div>
+  <div class="obtrack">${trail.map((m,i)=>`<button class="ob${st[i]?" ok":""}${i===nx?" now":""}${m[0]==="boss"?" bos":""}" data-m="${m[0]}" title="${i+1}. ${esc(m[1])}" style="--y:${[0,-12,-4,-16,-6][i%5]}px">${i===nx?AVS(null,"obav"):""}<span>${m[0]==="boss"?"☠":st[i]?"✓":i+1}</span></button>`).join("")}<span class="obflag" aria-hidden="true"></span></div>
+  <div class="obnext">${nx<0?"Semua misi selesai! Cuba Mod 2 Pemain atau pulau seterusnya.":`Seterusnya: <b>${esc(trail[nx][1])}</b>`}</div></div>`;
+ $("hMs").innerHTML=obby+G2.map(([gn,ms])=>`<div class="grp"><h3>${gn}</h3><div class="ms">${ms.map(m=>{const b=save.best[sel+"-"+m[0]],r=m[0]==="notes"&&save.read[sel],w=m[0]==="ulang"?(save.wrong[sel]||[]).length:0,a=m[0]==="arked"&&save.arked[sel],dn=num[m[0]]&&st[num[m[0]]-1],isN=num[m[0]]===nx+1;
+  return `<button class="mi${m[0]==="boss"?" boss":""}${dn?" done":""}${isN?" next":""}" data-m="${m[0]}"><span class="ic">${num[m[0]]?(dn?"✓":num[m[0]]):m[3]}</span><span class="nm">${m[1]}${isN?'<em class="nxt">SETERUSNYA</em>':""}<small>${m[2]}${b?` · terbaik ${b.p}%`:""}${a?` · rekod ${a}`:""}</small></span>${w?`<span class="cnt">${w}</span>`:b?`<svg viewBox="0 0 100 100">${CUP(TC[b.t][0])}</svg>`:""}</button>`}).join("")}</div></div>`).join("")}
 function drawHome(){refreshTop();drawMap();drawPanel()}
 $("map").addEventListener("click",e=>{const b=e.target.closest(".isl");if(!b)return;const i=+b.dataset.i;if(!unlocked(i)){toast(`Tumpaskan bos ${BAB} ${i} dahulu, atau tukar ke Mod Bebas.`);snd("no");return}sel=i;drawMap();drawPanel();if(innerWidth<700)$("hTitle").scrollIntoView({behavior:"smooth",block:"start"})});
-$("hMs").addEventListener("click",e=>{const b=e.target.closest(".mi");if(b)start(sel,b.dataset.m)});
+$("hMs").addEventListener("click",e=>{const b=e.target.closest(".mi,.ob");if(b)start(sel,b.dataset.m)});
 $("btnMode").addEventListener("click",()=>{save.free=!save.free;putS();toast(save.free?"Mod Bebas: semua pulau dibuka untuk ulang kaji.":"Mod Pengembaraan: tumpaskan bos untuk buka pulau seterusnya.");if(!unlocked(sel))sel=0;drawHome()});
 $("biT").addEventListener("click",()=>{save.bi=!save.bi;putS();refreshTop();drawPanel()});
 
@@ -166,7 +172,7 @@ function start(ch,m){clearInterval(G&&G.tm);sel=ch;G={ch,m,xp:0,ok:0,n:0,hearts:
  if(m.startsWith("lab:"))return runGame(m.slice(4));({notes,label,match,order,quiz,memori,arked,boss,duel,ulang})[m]()}
 function hud(){$("gXp").textContent=`+${G.xp} XP`;$("gHearts").textContent=G.hearts==null?"":"♥".repeat(Math.max(0,G.hearts))+"♡".repeat(Math.max(0,(G.maxH||3)-G.hearts))}
 const prog=p=>{$("gProg").style.width=p+"%"};
-const A=h=>{$("arena").innerHTML=h};
+const A=h=>{if(window.stopSay)stopSay();$("arena").innerHTML=h};
 function pop(t){const f=document.createElement("div");f.className="xpf";f.textContent=t;document.body.appendChild(f);setTimeout(()=>f.remove(),900)}
 function award(ok){G.n++;snd(ok);if(ok){G.ok++;G.xp+=10;PF.coins++;PF.st.correct++;PF.st.run++;PF.st.bestRun=Math.max(PF.st.bestRun,PF.st.run);markDay();bump("betul");pop("+10 XP")}else PF.st.run=0;putP();hud()}
 $("quit").addEventListener("click",()=>{clearInterval(G&&G.tm);save.xp+=G?G.xp:0;putS();show("home");drawHome()});
