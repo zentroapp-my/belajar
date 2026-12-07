@@ -207,3 +207,5 @@ body.kid .ch{font-size:19px;min-height:60px;padding:14px 18px}
 body.kid .note li{font-size:19px;margin:8px 0}
 body.kid .figbox svg,body.kid .labfig svg{max-height:300px}
 body.kid .isi input{font-size:26px}
+
+@media(max-width:520px){.isl .disc{width:72px;height:72px}.isl{width:84px;height:106px}.isl .nm{font-size:11px;max-width:100px}}
