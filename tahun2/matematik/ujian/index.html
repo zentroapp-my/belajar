@@ -172,7 +172,7 @@ details{margin-top:18px}summary{font-weight:900;cursor:pointer;min-height:44px;d
 </div>
 
 <footer style="text-align:center;font-size:13px;opacity:.75;padding:8px 16px 28px">Hakcipta Terpelihara © 2026 Zentro AI Solution</footer>
-<script src="/assets/figsr.js"></script><script src="/assets/muzik.js"></script>
+<script src="/assets/figsr.js"></script><script src="/assets/muzik.js"></script><script src="/assets/suara.js"></script>
 <script>
 {
 const T=[["Nombor Bulat hingga 1000", "Lembah Nombor"], ["Tambah dan Tolak", "Jambatan Tambah"], ["Darab dan Bahagi", "Gua Sifir"], ["Pecahan dan Perpuluhan", "Kedai Pizza"], ["Wang", "Pasar Ringgit"], ["Masa dan Waktu", "Menara Jam"], ["Ukuran dan Sukatan", "Taman Pembaris"], ["Ruang", "Istana Bentuk"], ["Pengurusan Data", "Bandar Carta"]];
@@ -262,7 +262,7 @@ function finish(){
 }
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(S.report);$("copyMsg").textContent="Laporan disalin. Boleh tampal ke WhatsApp."}catch(e){$("copyMsg").textContent="Tidak dapat menyalin di sini."}});
 $("again").addEventListener("click",()=>{$("end").hidden=true;$("start").hidden=false;drawStart();window.scrollTo({top:0})});
-$("spk").addEventListener("click",()=>{try{const S2=window.speechSynthesis;if(!S2)return;S2.cancel();const q=Q[S.i],t=q[1]+". "+S.opts[S.i].map((o,k)=>"ABC"[k]+", "+o).join(". ");const u=new SpeechSynthesisUtterance(t.replace(/×/g," darab ").replace(/÷/g," bahagi ").replace(/RM ?(\d)/g,"R M $1"));const v=S2.getVoices(),pk=v.find(x=>/^ms/i.test(x.lang))||v.find(x=>/^id/i.test(x.lang));if(pk){u.voice=pk;u.lang=pk.lang}else u.lang="ms-MY";u.rate=.9;S2.speak(u)}catch(e){}});
+$("spk").addEventListener("click",()=>{const q=Q[S.i];if(window.sayMs)sayMs(q[1]+". "+S.opts[S.i].map((o,k)=>"ABC"[k]+", "+o).join(". "))});
 drawStart();
 }
 </script>
