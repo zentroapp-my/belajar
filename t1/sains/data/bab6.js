@@ -42,3 +42,4 @@ q:[
 [5,"Grafit ialah bukan logam tetapi digunakan sebagai elektrod. Mengapa?",["Grafit boleh mengalirkan elektrik","Grafit ialah logam yang berkilat","Grafit mulur seperti kuprum","Grafit ialah sejenis gas adi"],"Grafit ialah pengecualian dalam kumpulan bukan logam."],
 [5,"Satu bahan boleh dipisahkan kepada dua bahan menggunakan magnet. Bahan asal itu ialah…",["campuran","sebatian","unsur","gas adi"],"Hanya campuran boleh dipisahkan secara fizik."],
 [6,"Kamal mahu tahu sama ada dakwat pen hitam mengandungi lebih daripada satu warna. Kaedah manakah PALING sesuai?",["Kromatografi kertas","Penurasan","Penyulingan","Magnet"],"Kromatografi memisahkan pewarna yang bercampur dalam dakwat."]]};
+B[5].eks=["logam"];

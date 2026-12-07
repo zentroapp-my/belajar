@@ -44,3 +44,4 @@ q:[
 [5,"Akuarium yang ada tumbuhan akuatik diletakkan di tempat bercahaya. Mengapakah ikan lebih sihat?",["Tumbuhan membebaskan oksigen melalui fotosintesis","Cahaya memanaskan air akuarium sehingga suhu sesuai","Tumbuhan menyerap oksigen daripada air","Cahaya membunuh semua bakteria"],"Oksigen daripada fotosintesis digunakan ikan untuk respirasi."],
 [3,"Sel sperma mempunyai ekor. Apakah fungsinya?",["Berenang ke arah ovum","Menyimpan makanan","Menyerap oksigen","Melindungi nukleus"],"Ekor membantu sperma bergerak."]]};
 B[1].label=[["selTumbuhan",["Nukleus","Kloroplas","Vakuol","Dinding sel"]],["selHaiwan",["Nukleus","Membran sel","Sitoplasma","Mitokondria"]]];
+B[1].eks=["fotoCahaya","fotoKlorofil","fotoCO2","fotoAir"];

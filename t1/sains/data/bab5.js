@@ -42,3 +42,4 @@ q:[
 [6,"Rina mahu menyiasat kesan luas permukaan terhadap kadar penyejatan air. Reka bentuk manakah adil?",["Isi padu air sama, bekas berlainan luas","Isi padu air berbeza, bekas sama luas","Satu bekas di bawah matahari, satu di bawah teduh","Bekas berlainan luas dengan cecair berlainan"],"Hanya luas permukaan diubah. Isi padu, jenis cecair dan tempat dimalarkan."],
 [2,"Pembekuan ialah perubahan…",["cecair kepada pepejal","pepejal kepada cecair","gas kepada cecair","pepejal kepada gas"],""]]};
 B[4].lab=["zarah"];B[4].label=[["zarah",["Pepejal","Cecair","Gas"]]];
+B[4].eks=["resapan","naftalena"];

@@ -46,3 +46,4 @@ q:[
 [5,"Seorang petani mahu menghasilkan banyak pokok pisang yang sama baik dengan cepat. Kaedah manakah PALING sesuai?",["Menanam sulur (anak pokok)","Menanam biji benih","Pendebungaan kacuk","Pendebungaan sendiri"],"Pembiakan vegetatif menghasilkan pokok yang sama seperti induk dengan cepat."],
 [4,"Testis terletak dalam skrotum di luar badan. Mengapa?",["Penghasilan sperma memerlukan suhu lebih rendah","Supaya testis mudah membesar","Supaya sperma lebih cepat sampai ke ovum semasa persenyawaan","Supaya testis dapat menghasilkan ovum"],""]]};
 B[3].label=[["bunga",["Anter","Stigma","Ovari","Kelopak"]]];
+B[3].eks=["cambah"];

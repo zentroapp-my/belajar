@@ -41,3 +41,4 @@ q:[
 [3,"Kucing menjilat bulunya pada hari panas. Bagaimanakah ini menyejukkan badan?",["Air liur tersejat dan membawa haba","Bulu menjadi lebih tebal","Bulu menyerap lebih banyak cahaya","Air liur menyimpan haba badan"],""],
 [6,"Hasan mahu menyiasat kesan suhu persekitaran terhadap kadar transpirasi. Pemboleh ubah manakah perlu DIMALARKAN?",["Jenis dan saiz tumbuhan","Suhu persekitaran","Kadar transpirasi","Bacaan termometer"],"Suhu diubah, kadar transpirasi diukur. Jenis dan saiz tumbuhan mesti sama."],
 [5,"Mengapakah tumbuhan dalam pasu perlu disiram lebih kerap pada musim kemarau?",["Kadar transpirasi lebih tinggi","Stoma sentiasa tertutup","Kadar fotosintesis terhenti","Akar berhenti menyerap air"],"Cuaca panas dan kering meningkatkan kehilangan air."]]};
+B[2].eks=["nadi"];
