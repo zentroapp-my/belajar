@@ -52,17 +52,23 @@ a:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
   <a class="logo" href="/#menengah" style="text-decoration:none"><img src="/icon-192.png" alt="">← Semua tingkatan · Tingkatan 1</a>
   <small>Belajar sambil main · percuma</small>
 </header>
-<section class="feat">
-  <div>
-    <div class="k">SUBJEK PERTAMA SUDAH SIAP</div>
-    <h1>Sains Tingkatan 1</h1>
-    <p>9 bab, setiap satu dengan Kad Ilmu, Padankan, Susun, Kuiz dan Cabaran Bos. Kumpul XP dan trofi emas. Mula dengan ujian diagnostik untuk tahu bab mana perlu fokus.</p>
-    <div class="cta"><a class="btn" href="/t1/sains/">MAIN SAINS QUEST</a><a class="btn sec" href="/t1/sains/ujian/">UJIAN DIAGNOSTIK 30 SOALAN</a></div>
-  </div>
-  <svg class="emb" viewBox="0 0 200 200" aria-hidden="true"><path d="M80 30h40v48l42 78a14 14 0 0 1-12 20H50a14 14 0 0 1-12-20l42-78z" fill="rgba(255,255,255,.1)" stroke="#fff" stroke-width="5"/><path d="M58 120h84l20 38a10 10 0 0 1-9 14H47a10 10 0 0 1-9-14z" fill="#3d8bff"/><circle cx="85" cy="140" r="7" fill="#fff" opacity=".7"/><circle cx="112" cy="152" r="5" fill="#fff" opacity=".6"/><circle cx="100" cy="98" r="5" fill="#7cc4ff"/><rect x="74" y="22" width="52" height="12" rx="6" fill="#fff"/></svg>
+<section class="pickhead">
+  <div class="k">TINGKATAN 1</div>
+  <h1>Pilih subjek kamu</h1>
+  <p>Tekan <b>MAIN</b> untuk masuk Quest, atau <b>UJIAN</b> untuk ujian diagnostik dahulu supaya tahu bahagian mana perlu fokus.</p>
 </section>
 
 <style>
+.pickhead{text-align:center;margin:6px 0 22px}
+.pickhead .k{font-family:Cinzel,serif;font-weight:700;letter-spacing:.22em;color:#f5c95c;font-size:14px}
+.pickhead h1{font-size:clamp(32px,7vw,50px);margin-top:6px}
+.pickhead p{color:var(--mute);max-width:46ch;margin:10px auto 0}
+.acts{position:static;display:flex;gap:8px;margin-top:10px}
+.acts a{flex:1;display:grid;place-items:center;min-height:42px;border-radius:999px;text-decoration:none;font:700 14px "Chakra Petch",sans-serif;letter-spacing:.04em}
+.acts .go{background:linear-gradient(#fff1b8,#f5c95c);color:#3a2600;box-shadow:0 3px 0 #a8741f}
+.acts .go::before{content:"";position:absolute;inset:0}
+.acts .dg{position:relative;z-index:2;background:rgba(0,0,0,.3);color:#fff1b8;border:2px solid #f5c95c}
+.acts a:hover,.acts a:focus-visible{filter:brightness(1.12)}
 .sec-h{font-size:24px;margin:34px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding:0;margin:0;list-style:none}
 .sub{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:130px;padding:14px;border-radius:16px;border:2px solid var(--edge);background:linear-gradient(160deg,var(--c1),var(--c2));text-decoration:none;overflow:hidden;transition:transform .18s,box-shadow .18s}
@@ -75,7 +81,6 @@ a.sub:hover,a.sub:focus-visible{transform:translateY(-4px) scale(1.03);border-co
 .sub.off .badge{background:rgba(255,255,255,.2);color:#fff}
 .foot{margin-top:36px;padding-top:18px;border-top:1px solid var(--edge);color:var(--mute);font-size:14px;display:grid;gap:8px;max-width:75ch}
 </style>
-<h2 class="sec-h">Semua subjek</h2>
 <ul class="grid" id="grid"></ul>
 
 <footer class="foot">
@@ -88,8 +93,8 @@ a.sub:hover,a.sub:focus-visible{transform:translateY(-4px) scale(1.03);border-co
 <script>
 {
 const S=[
- ["Sains","9 bab · Quest + ujian diagnostik","/t1/sains/","#1747c9","#0a1d5c","⚗"],
- ["Matematik","13 bab · Quest + ujian diagnostik","/t1/matematik/","#0f8a5a","#053324","π"],
+ ["Sains","9 bab · Quest + ujian diagnostik","/t1/sains/","/t1/sains/ujian/","#1747c9","#0a1d5c","⚗"],
+ ["Matematik","13 bab · Quest + ujian diagnostik","/t1/matematik/","/t1/matematik/ujian/","#0f8a5a","#053324","π"],
  ["Bahasa Melayu","Akan datang","","#c2263f","#470815","Aa"],
  ["Bahasa Inggeris","Akan datang","","#6b2bd9","#1c0b52","Ab"],
  ["Sejarah","Akan datang","","#a14a12","#3b1503","⌛"],
@@ -101,9 +106,9 @@ const S=[
  ["Pendidikan Seni Visual","Akan datang","","#c2410c","#431407","✎"],
  ["Pendidikan Jasmani dan Kesihatan","Akan datang","","#15803d","#052e16","⚑"]];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("grid").innerHTML=S.map(([n,s,u,c1,c2,ic])=>{
+document.getElementById("grid").innerHTML=S.map(r=>{const [n,s,u,c1,c2,ic]=r.length>6?[r[0],r[1],r[2],r[4],r[5],r[6]]:r,d=r.length>6?r[3]:"";
  const inner=`<span class="badge">${u?"MAIN SEKARANG":"AKAN DATANG"}</span><span class="ic" aria-hidden="true">${esc(ic)}</span><b>${esc(n)}</b><span class="s">${esc(s)}</span>`;
- return `<li>${u?`<a class="sub" href="${u}" style="--c1:${c1};--c2:${c2}">${inner}</a>`:`<div class="sub off" style="--c1:${c1};--c2:${c2}">${inner}</div>`}</li>`}).join("");
+ return `<li>${u?`<div class="sub on" style="--c1:${c1};--c2:${c2}">${inner}<div class="acts"><a class="go" href="${u}" aria-label="Main ${esc(n)} Quest">MAIN</a>${d?`<a class="dg" href="${d}" aria-label="Ujian diagnostik ${esc(n)}">UJIAN</a>`:""}</div></div>`:`<div class="sub off" style="--c1:${c1};--c2:${c2}">${inner}</div>`}</li>`}).join("");
 }
 </script>
 </body>
