@@ -175,4 +175,17 @@ F.susunKubus=l=>{const [p,w,h]=l.map(Number),u=26,dx=u*.55,dy=u*.45;let b="";con
  const cube=(x,y)=>`<path d="M${x} ${y}h${u}v${u}h-${u}z" fill="#ffc83d" stroke="#5a3a00" stroke-width="1.5"/><path d="M${x} ${y}l${dx} -${dy}h${u}l-${dx} ${dy}z" fill="#ffe08a" stroke="#5a3a00" stroke-width="1.5"/><path d="M${x+u} ${y}l${dx} -${dy}v${u}l-${dx} ${dy}z" fill="#d9a200" stroke="#5a3a00" stroke-width="1.5"/>`;
  for(let z=w-1;z>=0;z--)for(let y=0;y<h;y++)for(let x=0;x<p;x++)b+=cube(20+x*u+z*dx,H-10-(y+1)*u-z*dy);
  return S(W,H,b)};
+
+/* Bulatan: [jejari, "j"|"d"] tunjuk jejari atau diameter */
+F.bulatanJ=l=>{const r=+l[0],k=l[1]||"j";return S(260,200,`<circle cx="130" cy="100" r="80" fill="rgba(124,196,255,.12)" stroke="#7cc4ff" stroke-width="4"/><circle cx="130" cy="100" r="5" fill="#ffc83d"/>${k==="d"?ln(50,100,210,100,"#ffc83d",4)+T(130,92,(r*2)+" cm",{c:"#ffc83d",s:16}):ln(130,100,210,100,"#ffc83d",4)+T(170,92,r+" cm",{c:"#ffc83d",s:16})}${T(130,124,"O",{s:13,c:"#a9b8e6"})}`)};
+/* Segi tiga dengan sudut: [A, B, C] (nombor atau "?") */
+F.sudutTiga=l=>S(300,200,`<path d="M30 180L270 180L110 30z" fill="rgba(255,200,61,.15)" stroke="#ffc83d" stroke-width="4" stroke-linejoin="round"/>${T(64,170,l[0]+"°",{s:16})}${T(232,170,l[1]+"°",{s:16})}${T(112,66,l[2]+"°",{s:16})}`);
+/* Gerhana: ["bulan"|"matahari"] */
+F.gerhana=l=>{const bl=l[0]!=="matahari";return S(380,170,`<circle cx="40" cy="85" r="34" fill="#ffc83d"/>${T(40,150,"Matahari",{s:12})}
+ ${bl?`<path d="M210 70L370 78V92L210 100z" fill="rgba(0,0,0,.55)"/><circle cx="210" cy="85" r="22" fill="#3d8bff"/>${T(210,150,"Bumi",{s:12})}<circle cx="330" cy="85" r="10" fill="#5a5a6a" stroke="#a9b8e6" stroke-width="2"/>${T(330,150,"Bulan",{s:12})}`
+ :`<path d="M180 80L300 70V100L180 90z" fill="rgba(0,0,0,.55)"/><circle cx="180" cy="85" r="10" fill="#a9b8e6"/>${T(180,150,"Bulan",{s:12})}<circle cx="310" cy="85" r="26" fill="#3d8bff"/>${T(310,150,"Bumi",{s:12})}`}`)};
+/* Buruj: ["pari"|"belantik"|"biduk"|"skorpio"] */
+const BRJ={pari:[[150,30],[150,170],[90,95],[205,90],[170,130]],belantik:[[90,40],[200,40],[120,100],[145,104],[170,108],[100,170],[210,165]],biduk:[[40,70],[90,80],[130,95],[165,110],[175,160],[245,165],[250,115]],skorpio:[[240,40],[220,70],[200,95],[170,120],[150,150],[120,165],[90,160],[70,140],[80,120]]};
+const BRL={pari:[[0,1],[2,3]],belantik:[[0,2],[1,4],[2,3],[3,4],[2,5],[4,6]],biduk:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]],skorpio:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]]};
+F.buruj=l=>{const k=l[0]||"pari",P=BRJ[k];return S(300,200,`<rect width="300" height="200" fill="#050a26"/>${BRL[k].map(([a,b])=>ln(P[a][0],P[a][1],P[b][0],P[b][1],"rgba(124,196,255,.6)",2,1)).join("")}${P.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#fff1b8"/>`).join("")}`)};
 })();

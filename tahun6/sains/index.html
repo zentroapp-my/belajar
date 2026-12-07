@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sains Tahun 6 Quest</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#030a24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Chakra+Petch:wght@600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/quest.css">
+<link rel="stylesheet" href="/assets/ajaib.css">
+</head>
+<body class="aj aj-quest">
+<div class="wrap">
+<section id="home">
+  <div class="top">
+    <a class="brand" href="/tahun6/">← Subjek Tahun 6 · SAINS TAHUN 6 QUEST</a>
+    <div class="stats">
+      <button class="chipb" id="btnStreak" aria-label="Streak harian"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 0 3 2 4 3 4-1-3-1-6 0-9z" fill="#ff8a3d"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffd23f"/></svg><span id="stStreak">0</span></button>
+      <button class="chipb" id="btnCoins" aria-label="Syiling"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc83d" stroke="#fff" stroke-width="1.5"/></svg><span id="stCoins">0</span></button>
+      <div class="me"><div class="lv" id="lvRing"><span id="lvNum">1</span></div><div><div class="t" id="xpTxt">0 XP</div><div class="small" id="lvTxt">Tahap 1</div></div></div>
+      <button class="avbtn" id="btnAv" aria-label="Kedai avatar"><svg id="topAv" viewBox="0 0 84 90"></svg></button>
+    </div>
+  </div>
+  <div class="tools">
+    <button class="tool" id="btnDaily">Misi Harian <b id="dailyN">0/3</b></button>
+    <button class="tool" id="btnBadges">Lencana <b id="badgeN">0</b></button>
+    <button class="tool" id="btnShop">Kedai Avatar</button>
+    <button class="tool" id="btnMode" aria-pressed="false">Mod Pengembaraan</button>
+    <button class="tool" id="biT" aria-pressed="false">Istilah BI: Mati</button>
+    <button class="tool" id="btnMus" aria-pressed="true">Muzik: Hidup</button>
+  </div>
+  <div class="mapwrap glass" aria-label="Peta pulau"><div class="map" id="map"></div></div>
+  <div class="stage glass">
+    <div><div class="sub" id="hSub"></div><h1 id="hTitle"></h1><div id="hMs"></div></div>
+    <svg class="emb" id="hEmb" viewBox="0 0 200 200" aria-hidden="true"></svg>
+  </div>
+  <p class="hint">Ikut peta pulau: baca Kad Ilmu, main permainan, kemudian lawan bos untuk buka pulau seterusnya. Tekan butang <b>Dengar</b> untuk soalan dibacakan. Ibu bapa boleh tekan Mod Pengembaraan untuk tukar ke Mod Bebas dan buka semua unit. <a href="/tahun6/sains/ujian/" style="color:var(--gold);font-weight:900">Cuba ujian diagnostik dahulu</a> untuk tahu unit mana perlu fokus.</p>
+</section>
+
+<section id="game" hidden>
+  <div class="hud">
+    <div class="l"><button class="btn sec" id="quit" style="padding:8px 16px;min-height:44px;font-size:15px">← Peta</button><span class="pill" id="gName"></span></div>
+    <div class="l"><span class="hearts" id="gHearts"></span><span class="pill" id="gXp">+0 XP</span></div>
+  </div>
+  <div class="prog"><i id="gProg" style="width:0"></i></div>
+  <div class="arena glass" id="arena"></div>
+</section>
+
+<section id="done" class="glass done" hidden>
+  <svg id="dCup" class="cup" viewBox="0 0 100 100" aria-hidden="true"></svg>
+  <h1 id="dTitle"></h1>
+  <p id="dMsg" style="color:var(--mute);max-width:52ch;margin:0 auto"></p>
+  <div class="dstats" id="dStats"></div>
+  <div class="acts"><button class="btn" id="dAgain">MAIN SEMULA</button><button class="btn sec" id="dHome">KEMBALI KE PETA</button></div>
+</section>
+</div>
+<div id="modal" class="modal" hidden><div class="panel glass" role="dialog" aria-modal="true"><button class="x" id="mClose">Tutup</button><div id="mBody"></div></div></div>
+<div id="toast" class="toastmsg" role="status" hidden></div>
+<footer style="text-align:center;color:var(--mute);font-size:13px;padding:8px 16px 28px">Hakcipta Terpelihara © 2026 Zentro AI Solution</footer>
+<script>window.SUBJ={key:"sainsT6Quest",name:"Sains",kid:true,lvl:6,bab:"Unit"}</script>
+<script src="/assets/emblems.js"></script><script src="/assets/figsr.js"></script>
+<script src="data.js"></script>
+<script src="/assets/games.js"></script><script src="/assets/suara.js"></script><script src="/assets/anim.js"></script><script src="/assets/games-sr.js"></script><script src="/assets/quest.js"></script>
+</body>
+</html>
