@@ -1,5 +1,5 @@
 window.B=window.B||[];
-B[6]={n:"Udara",s:"Udara",e:"cloud",c:["#1b8fd1","#08324f"],
+B[6]={n:"Udara",eks:["lilin"],s:"Udara",e:"cloud",c:["#1b8fd1","#08324f"],
 kod:"Segi tiga api: <b>bahan api + oksigen + haba</b>. Buang satu, api padam.",
 gl:[["oksigen","oxygen"],["karbon dioksida","carbon dioxide"],["karbon monoksida","carbon monoxide"],["sulfur dioksida","sulphur dioxide"],["gas adi","noble gas"],["pembakaran","combustion"],["bahan api","fuel"],["segi tiga api","fire triangle"],["pencemaran udara","air pollution"],["hujan asid","acid rain"],["air kapur","limewater"],["kayu uji berbara","glowing wooden splinter"],["Indeks Pencemaran Udara","Air Pollutant Index"],["kesan rumah hijau","greenhouse effect"],["jerebu","haze"],["respirasi","respiration"],["fotosintesis","photosynthesis"],["jelaga","soot"]],
 notes:[

@@ -127,6 +127,7 @@ function drawMap(){const n=C.length,box=$("map").parentElement,W=Math.max(300,bo
 let _mw=0;addEventListener("resize",()=>{const w=$("map").parentElement.clientWidth;if(Math.abs(w-_mw)>30&&!$("home").hidden){_mw=w;drawMap()}});
 function missions(ch){const c=C[ch],g=[];
  g.push(["Belajar",[["notes","Kad Ilmu","Nota ringkas dan rajah","i"],...(c.label?[["label","Label Rajah","Seret nama ke bahagian rajah","✎"]]:[]),...(c.lab||[]).filter(k=>GAMES[k]).map(k=>["lab:"+k,GAMES[k].t,GAMES[k].d,"⚗"])]]);
+ if(c.eks&&window.EKS){const ex=c.eks.filter(k=>EKS[k]);if(ex.length)g.push(["Makmal Maya",ex.map(k=>["eks:"+k,"Eksperimen: "+EKS[k].t,"Jalankan penyiasatan saintifik langkah demi langkah","🔬"])])}
  g.push(["Latihan",[["match","Padankan","Padankan istilah dengan maksud","⇄"],...(c.order?[["order","Susun","Susun ikut urutan, 3 nyawa","↕"]]:[]),["quiz","Kuiz","10 soalan rawak","?"],["memori","Kad Memori","Terbalikkan kad, cari pasangan","▦"],["arked","Arked Pantas",`Betul atau Palsu dalam ${KID?90:60} saat`,"⚡"]]]);
  g.push(["Cabaran",[["boss","Lawan Bos","Tumpaskan bos untuk buka pulau seterusnya","☠"],["lumba","Lumba Hantu","Lawan rekod masa kamu sendiri","⏱"],["duel","Mod 2 Pemain","Lawan kawan dalam satu telefon","⚔"]]]);
  if((save.wrong[ch]||[]).length)g.push(["Ulang kaji",[["ulang","Ulang Soalan Salah","Soalan yang pernah kamu salah","↺"]]]);
@@ -167,8 +168,9 @@ $("btnDaily").addEventListener("click",dailyModal);$("btnStreak").addEventListen
 /* ===== permainan ===== */
 let G=null;
 function show(id){["home","game","done"].forEach(x=>$(x).hidden=x!==id);document.body.dataset.scr=id;setTheme(id==="game"?(G&&G.m==="boss"?"bos":"main"):"peta");try{window.scrollTo({top:0})}catch(e){}}
-const MNAME=m=>m.startsWith("lab:")?(GAMES[m.slice(4)]||{}).t:{notes:"Kad Ilmu",label:"Label Rajah",match:"Padankan",order:"Susun",quiz:"Kuiz",memori:"Kad Memori",arked:"Arked Pantas",boss:"Lawan Bos",duel:"Mod 2 Pemain",ulang:"Ulang Soalan Salah",lumba:"Lumba Hantu",kilat:"Cabaran Kilat Harian"}[m];
+const MNAME=m=>m.startsWith("eks:")?"Makmal Maya":m.startsWith("lab:")?(GAMES[m.slice(4)]||{}).t:{notes:"Kad Ilmu",label:"Label Rajah",match:"Padankan",order:"Susun",quiz:"Kuiz",memori:"Kad Memori",arked:"Arked Pantas",boss:"Lawan Bos",duel:"Mod 2 Pemain",ulang:"Ulang Soalan Salah",lumba:"Lumba Hantu",kilat:"Cabaran Kilat Harian"}[m];
 function start(ch,m){clearInterval(G&&G.tm);sel=ch;G={ch,m,xp:0,ok:0,n:0,hearts:null,tm:null};show("game");$("gName").textContent=`${BAB} ${ch+1} · ${MNAME(m)}`;hud();$("gProg").style.width="0";
+ if(m.startsWith("eks:"))return window.MAKMAL?MAKMAL.run(m.slice(4),{A,$,prog,snd,done:gameEnd,G}):A("<p>Makmal tidak dimuatkan.</p>");
  if(m.startsWith("lab:"))return runGame(m.slice(4));({notes,label,match,order,quiz,memori,arked,boss,duel,ulang,lumba,kilat})[m]()}
 function hud(){$("gXp").textContent=`+${G.xp} XP`;$("gHearts").textContent=G.hearts==null?"":"♥".repeat(Math.max(0,G.hearts))+"♡".repeat(Math.max(0,(G.maxH||3)-G.hearts))}
 const prog=p=>{$("gProg").style.width=p+"%"};

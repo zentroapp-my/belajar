@@ -105,7 +105,7 @@ q:[
 [5,"Mengapa undang-undang perlindungan hidupan liar penting?",["Menghukum pemburu haram dan melindungi spesies terancam","Membenarkan pembalakan","Menambah pencemaran","Mengurangkan taman negara"],""],
 [5,"Jika semua lebah pupus, apakah kesan kepada manusia?",["Banyak tanaman tidak didebungakan, hasil makanan berkurang","Tiada kesan","Lebih banyak buah","Udara lebih bersih"],""]]},
 
-{n:"Daya",s:"Daya",e:"daya",c:["#ff4f6d","#4f0a1a"],
+{n:"Daya",eks:["geseran"],s:"Daya",e:"daya",c:["#ff4f6d","#4f0a1a"],
 kod:"Daya ialah <b>tolakan atau tarikan</b>. Geseran <b>menentang</b> gerakan. Tekanan udara <b>bertambah</b> apabila isi padu udara <b>berkurang</b>.",
 gl:[["daya","force"],["tolakan","push"],["tarikan","pull"],["geseran","friction"],["tekanan udara","air pressure"],["permukaan","surface"]],
 notes:[

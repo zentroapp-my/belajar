@@ -107,7 +107,7 @@ q:[
 [5,"Ain menutup separuh daun dengan kertas aluminium. Selepas ujian iodin, hanya bahagian terdedah menjadi biru tua. Kesimpulan?",["Cahaya diperlukan untuk fotosintesis","Air diperlukan","Klorofil tidak penting","Iodin rosak"],""],
 [5,"Pasu diletak mendatar. Selepas beberapa hari, akar membengkok ke bawah. Ini menunjukkan akar bergerak balas terhadap…",["Graviti","Cahaya","Sentuhan","Bunyi"],""]]},
 
-{n:"Sifat Cahaya",s:"Sifat Cahaya",e:"terang",c:["#e0a800","#3a2a00"],
+{n:"Sifat Cahaya",eks:["bayang"],s:"Sifat Cahaya",e:"terang",c:["#e0a800","#3a2a00"],
 kod:"Cahaya <b>bergerak lurus</b>, membentuk <b>bayang-bayang</b> dan <b>dipantulkan</b> oleh permukaan licin.",
 gl:[["cahaya","light"],["bayang-bayang","shadow"],["legap","opaque"],["pantulan","reflection"],["cermin","mirror"],["periskop","periscope"]],
 notes:[

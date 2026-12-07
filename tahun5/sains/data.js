@@ -161,7 +161,7 @@ q:[
 [5,"Ain mencampurkan 100 ml air 60 °C dengan 100 ml air 20 °C. Suhu campuran mungkin…",["40 °C","80 °C","20 °C","60 °C"],""],
 [5,"Jambatan besi dibina dengan sambungan khas di hujungnya. Mengapa?",["Membenarkan jambatan mengembang dan mengecut tanpa retak","Supaya kenderaan laju","Mengurangkan berat","Supaya air tidak bertakung"],""]]},
 
-{n:"Pengaratan",s:"Pengaratan",e:"asid",c:["#c2410c","#431407"],
+{n:"Pengaratan",eks:["karat"],s:"Pengaratan",e:"asid",c:["#c2410c","#431407"],
 kod:"Besi <b>berkarat</b> apabila terdedah kepada <b>air dan udara</b> serentak. Cegah dengan <b>cat, minyak, gris, salutan</b>.",
 gl:[["pengaratan","rusting"],["karat","rust"],["besi","iron"],["keluli tahan karat","stainless steel"],["menyadur","plating"],["gris","grease"]],
 notes:[
