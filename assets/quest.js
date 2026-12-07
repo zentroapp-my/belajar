@@ -13,12 +13,12 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const ymd=d=>{d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 let actx;
-function snd(kind){try{actx=actx||new AudioContext();const t=actx.currentTime,seq=kind===true||kind==="ok"?[[520,1040,.12]]:kind==="win"?[[523,523,.1],[659,659,.1],[784,784,.1],[1046,1046,.25]]:kind==="hit"?[[180,90,.18]]:[[160,120,.25]];let at=t;
+function snd(kind){if(typeof kind==="string"&&SFXK.includes(kind))return sfx(kind);try{actx=actx||new AudioContext();const t=actx.currentTime,seq=kind===true||kind==="ok"?[[520,1040,.12]]:kind==="win"?[[523,523,.1],[659,659,.1],[784,784,.1],[1046,1046,.25]]:kind==="hit"?[[180,90,.18]]:[[160,120,.25]];let at=t;
  seq.forEach(([a,b,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type=kind===false||kind==="no"||kind==="hit"?"sawtooth":"triangle";o.frequency.setValueAtTime(a,at);o.frequency.exponentialRampToValueAtTime(b,at+d);g.gain.setValueAtTime(.07,at);g.gain.exponentialRampToValueAtTime(.001,at+d+.05);o.connect(g).connect(actx.destination);o.start(at);o.stop(at+d+.06);at+=d})}catch(e){}}
 const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v&&typeof v==="object"?v:d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* simpanan subjek */
-const save=LS.get(SUBJ.key,{});["best","read","wrong","beat","arked"].forEach(k=>save[k]=save[k]||{});save.xp=save.xp||0;
+const save=LS.get(SUBJ.key,{});["best","read","wrong","beat","arked","cards","story","ghost"].forEach(k=>save[k]=save[k]||{});save.xp=save.xp||0;
 const putS=()=>LS.set(SUBJ.key,save);
 /* profil dikongsi semua subjek */
 const PF=LS.get("belajarProfil",{});PF.coins=PF.coins||0;PF.items=PF.items||["c0","c1"];PF.eq=PF.eq||{c:"c0",h:"",p:""};PF.days=PF.days||[];PF.daily=PF.daily||{};PF.badges=PF.badges||{};
@@ -128,12 +128,12 @@ let _mw=0;addEventListener("resize",()=>{const w=$("map").parentElement.clientWi
 function missions(ch){const c=C[ch],g=[];
  g.push(["Belajar",[["notes","Kad Ilmu","Nota ringkas dan rajah","i"],...(c.label?[["label","Label Rajah","Seret nama ke bahagian rajah","✎"]]:[]),...(c.lab||[]).filter(k=>GAMES[k]).map(k=>["lab:"+k,GAMES[k].t,GAMES[k].d,"⚗"])]]);
  g.push(["Latihan",[["match","Padankan","Padankan istilah dengan maksud","⇄"],...(c.order?[["order","Susun","Susun ikut urutan, 3 nyawa","↕"]]:[]),["quiz","Kuiz","10 soalan rawak","?"],["memori","Kad Memori","Terbalikkan kad, cari pasangan","▦"],["arked","Arked Pantas",`Betul atau Palsu dalam ${KID?90:60} saat`,"⚡"]]]);
- g.push(["Cabaran",[["boss","Lawan Bos","Tumpaskan bos untuk buka pulau seterusnya","☠"],["duel","Mod 2 Pemain","Lawan kawan dalam satu telefon","⚔"]]]);
+ g.push(["Cabaran",[["boss","Lawan Bos","Tumpaskan bos untuk buka pulau seterusnya","☠"],["lumba","Lumba Hantu","Lawan rekod masa kamu sendiri","⏱"],["duel","Mod 2 Pemain","Lawan kawan dalam satu telefon","⚔"]]]);
  if((save.wrong[ch]||[]).length)g.push(["Ulang kaji",[["ulang","Ulang Soalan Salah","Soalan yang pernah kamu salah","↺"]]]);
  return g}
 function mDone(ch,k){return k==="notes"?!!save.read[ch]:k==="arked"?!!save.arked[ch]:k==="boss"?beaten(ch):!!save.best[ch+"-"+k]}
 function drawPanel(){const c=C[sel];$("hSub").textContent=`${BAB.toUpperCase()} ${sel+1}${beaten(sel)?" · BOS DITUMPASKAN":""}`;$("hTitle").textContent=c.n;$("hEmb").innerHTML=EMB[c.e]||"";
- const G2=missions(sel),trail=[];G2.forEach(([gn,ms])=>ms.forEach(m=>{if(m[0]!=="duel"&&m[0]!=="ulang")trail.push(m)}));
+ const G2=missions(sel),trail=[];G2.forEach(([gn,ms])=>ms.forEach(m=>{if(m[0]!=="duel"&&m[0]!=="ulang"&&m[0]!=="lumba")trail.push(m)}));
  const st=trail.map(m=>mDone(sel,m[0])),nx=st.indexOf(false),nd=st.filter(Boolean).length,num={};trail.forEach((m,i)=>num[m[0]]=i+1);
  const obby=`<div class="obby" aria-label="Perjalanan ${BAB} ${sel+1}"><div class="obh"><b>Perjalanan ${BAB.toLowerCase()} ini</b><span>${nd}/${trail.length} selesai</span></div>
   <div class="obtrack">${trail.map((m,i)=>`<button class="ob${st[i]?" ok":""}${i===nx?" now":""}${m[0]==="boss"?" bos":""}" data-m="${m[0]}" title="${i+1}. ${esc(m[1])}" style="--y:${[0,-12,-4,-16,-6][i%5]}px">${i===nx?AVS(null,"obav"):""}<span>${m[0]==="boss"?"☠":st[i]?"✓":i+1}</span></button>`).join("")}<span class="obflag" aria-hidden="true"></span></div>
@@ -141,7 +141,7 @@ function drawPanel(){const c=C[sel];$("hSub").textContent=`${BAB.toUpperCase()} 
  $("hMs").innerHTML=obby+G2.map(([gn,ms])=>`<div class="grp"><h3>${gn}</h3><div class="ms">${ms.map(m=>{const b=save.best[sel+"-"+m[0]],r=m[0]==="notes"&&save.read[sel],w=m[0]==="ulang"?(save.wrong[sel]||[]).length:0,a=m[0]==="arked"&&save.arked[sel],dn=num[m[0]]&&st[num[m[0]]-1],isN=num[m[0]]===nx+1;
   return `<button class="mi${m[0]==="boss"?" boss":""}${dn?" done":""}${isN?" next":""}" data-m="${m[0]}"><span class="ic">${num[m[0]]?(dn?"✓":num[m[0]]):m[3]}</span><span class="nm">${m[1]}${isN?'<em class="nxt">SETERUSNYA</em>':""}<small>${m[2]}${b?` · terbaik ${b.p}%`:""}${a?` · rekod ${a}`:""}</small></span>${w?`<span class="cnt">${w}</span>`:b?`<svg viewBox="0 0 100 100">${CUP(TC[b.t][0])}</svg>`:""}</button>`}).join("")}</div></div>`).join("")}
 function drawHome(){refreshTop();drawMap();drawPanel()}
-$("map").addEventListener("click",e=>{const b=e.target.closest(".isl");if(!b)return;const i=+b.dataset.i;if(!unlocked(i)){toast(`Tumpaskan bos ${BAB} ${i} dahulu, atau tukar ke Mod Bebas.`);snd("no");return}sel=i;drawMap();drawPanel();if(innerWidth<700)$("hTitle").scrollIntoView({behavior:"smooth",block:"start"})});
+$("map").addEventListener("click",e=>{const b=e.target.closest(".isl");if(!b)return;const i=+b.dataset.i;if(!unlocked(i)){toast(`Tumpaskan bos ${BAB} ${i} dahulu, atau tukar ke Mod Bebas.`);snd("no");return}sel=i;drawMap();drawPanel();if(!save.story[i]){story(i);return}if(innerWidth<700)$("hTitle").scrollIntoView({behavior:"smooth",block:"start"})});
 $("hMs").addEventListener("click",e=>{const b=e.target.closest(".mi,.ob");if(b)start(sel,b.dataset.m)});
 $("btnMode").addEventListener("click",()=>{save.free=!save.free;putS();toast(save.free?"Mod Bebas: semua pulau dibuka untuk ulang kaji.":"Mod Pengembaraan: tumpaskan bos untuk buka pulau seterusnya.");if(!unlocked(sel))sel=0;drawHome()});
 $("biT").addEventListener("click",()=>{save.bi=!save.bi;putS();refreshTop();drawPanel()});
@@ -166,18 +166,18 @@ $("btnDaily").addEventListener("click",dailyModal);$("btnStreak").addEventListen
 
 /* ===== permainan ===== */
 let G=null;
-function show(id){["home","game","done"].forEach(x=>$(x).hidden=x!==id);setTheme(id==="game"?(G&&G.m==="boss"?"bos":"main"):"peta");try{window.scrollTo({top:0})}catch(e){}}
-const MNAME=m=>m.startsWith("lab:")?(GAMES[m.slice(4)]||{}).t:{notes:"Kad Ilmu",label:"Label Rajah",match:"Padankan",order:"Susun",quiz:"Kuiz",memori:"Kad Memori",arked:"Arked Pantas",boss:"Lawan Bos",duel:"Mod 2 Pemain",ulang:"Ulang Soalan Salah"}[m];
+function show(id){["home","game","done"].forEach(x=>$(x).hidden=x!==id);document.body.dataset.scr=id;setTheme(id==="game"?(G&&G.m==="boss"?"bos":"main"):"peta");try{window.scrollTo({top:0})}catch(e){}}
+const MNAME=m=>m.startsWith("lab:")?(GAMES[m.slice(4)]||{}).t:{notes:"Kad Ilmu",label:"Label Rajah",match:"Padankan",order:"Susun",quiz:"Kuiz",memori:"Kad Memori",arked:"Arked Pantas",boss:"Lawan Bos",duel:"Mod 2 Pemain",ulang:"Ulang Soalan Salah",lumba:"Lumba Hantu",kilat:"Cabaran Kilat Harian"}[m];
 function start(ch,m){clearInterval(G&&G.tm);sel=ch;G={ch,m,xp:0,ok:0,n:0,hearts:null,tm:null};show("game");$("gName").textContent=`${BAB} ${ch+1} · ${MNAME(m)}`;hud();$("gProg").style.width="0";
- if(m.startsWith("lab:"))return runGame(m.slice(4));({notes,label,match,order,quiz,memori,arked,boss,duel,ulang})[m]()}
+ if(m.startsWith("lab:"))return runGame(m.slice(4));({notes,label,match,order,quiz,memori,arked,boss,duel,ulang,lumba,kilat})[m]()}
 function hud(){$("gXp").textContent=`+${G.xp} XP`;$("gHearts").textContent=G.hearts==null?"":"♥".repeat(Math.max(0,G.hearts))+"♡".repeat(Math.max(0,(G.maxH||3)-G.hearts))}
 const prog=p=>{$("gProg").style.width=p+"%"};
 const A=h=>{if(window.stopSay)stopSay();$("arena").innerHTML=h};
 function pop(t){const f=document.createElement("div");f.className="xpf";f.textContent=t;document.body.appendChild(f);setTimeout(()=>f.remove(),900)}
-function award(ok){G.n++;snd(ok);if(ok){G.ok++;G.xp+=10;PF.coins++;PF.st.correct++;PF.st.run++;PF.st.bestRun=Math.max(PF.st.bestRun,PF.st.run);markDay();bump("betul");pop("+10 XP")}else PF.st.run=0;putP();hud()}
+function award(ok){G.n++;snd(ok);if(ok){G.ok++;G.xp+=10;PF.coins++;PF.st.correct++;PF.st.run++;PF.st.bestRun=Math.max(PF.st.bestRun,PF.st.run);markDay();bump("betul");pop("+10 XP");coinFly();kikiReact(true)}else{PF.st.run=0;kikiReact(false)}putP();hud()}
 $("quit").addEventListener("click",()=>{clearInterval(G&&G.tm);save.xp+=G?G.xp:0;putS();show("home");drawHome()});
-function endScreen({cup,title,msg,stats,again}){clearInterval(G.tm);save.xp+=G.xp;G.xp=0;putS();putP();checkBadges();show("done");
- $("dCup").innerHTML=cup;$("dTitle").textContent=title;$("dMsg").textContent=msg;$("dStats").innerHTML=stats.map(([v,l])=>`<div><b>${esc(v)}</b>${esc(l)}</div>`).join("");$("dAgain").textContent=again||"MAIN SEMULA";$("dAgain").focus()}
+function endScreen({cup,title,msg,stats,again}){clearInterval(G.tm);const lv0=Math.floor(save.xp/150)+1;save.xp+=G.xp;G.xp=0;putS();putP();checkBadges();show("done");
+ $("dCup").innerHTML=cup;$("dTitle").textContent=title;$("dMsg").textContent=msg;$("dStats").innerHTML=stats.map(([v,l])=>`<div><b>${esc(v)}</b>${esc(l)}</div>`).join("");$("dAgain").textContent=again||"MAIN SEMULA";$("dAgain").focus();if(cup.includes(TC.gold[0]))confetti(70);const lv1=Math.floor(save.xp/150)+1;if(lv1>lv0)setTimeout(()=>levelUp(lv1),700)}
 function record(p){const k=G.ch+"-"+G.m,t=trophyOf(p),b=save.best[k];if(!b||p>b.p){if(t==="gold"&&(!b||b.t!=="gold"))PF.st.gold++;save.best[k]={p,t}}return t}
 function finish(){const p=G.n?Math.round(G.ok/G.n*100):0,t=G.m==="ulang"?trophyOf(p):record(p),left=(save.wrong[G.ch]||[]).length,xp=G.xp;
  endScreen({cup:CUP(TC[t][0]),title:G.m==="ulang"?"Sesi ulang kaji selesai!":`Misi selesai! Trofi ${TC[t][1]}`,msg:(p>=90?"Hebat! Kamu sudah kuasai misi ini.":p>=70?"Bagus! Main lagi untuk trofi emas (90% ke atas).":"Tak apa, ini latihan. Baca semula Kad Ilmu bab ini, kemudian cuba lagi.")+(left?` Ada ${left} soalan dalam senarai Ulang Soalan Salah.`:""),stats:[[p+"%","Ketepatan"],["+"+xp,"XP"]]})}
@@ -245,17 +245,21 @@ function ulang(){const w=shuf(save.wrong[G.ch]||[]).filter(i=>C[G.ch].q[i]).slic
 
 /* ===== bos ===== */
 const BN=["Golem","Kraken","Hidra","Naga","Titan","Sfinks","Grifon","Kimera","Wyvern","Minotaur","Leviatan","Ifrit","Basilisk"];
-const bossSVG=c=>`<svg viewBox="0 0 120 120" class="bossv" id="bossv" aria-hidden="true"><path d="M20 30l14 14M100 30L86 44" stroke="#ffc83d" stroke-width="8" stroke-linecap="round"/><path d="M14 100c-6-40 10-66 46-66s52 26 46 66z" fill="${c.c[0]}" stroke="#fff" stroke-width="4"/><circle cx="44" cy="62" r="11" fill="#fff"/><circle cx="76" cy="62" r="11" fill="#fff"/><circle cx="46" cy="64" r="5" fill="#0c1730"/><circle cx="74" cy="64" r="5" fill="#0c1730"/><path d="M34 50l18 6M86 50l-18 6" stroke="#0c1730" stroke-width="5" stroke-linecap="round"/><path d="M40 84h40l-6 10-7-8-7 8-7-8-7 8z" fill="#fff" stroke="#0c1730" stroke-width="2"/></svg>`;
+const bossName=i=>"Raksasa "+BN[i%BN.length]+" "+C[i].s;
+const bossSVG=(c,i,angry)=>{i=i||0;const k1=c.c[0],k2=c.c[1],ey=i%3+1,hn=Math.floor(i/3)%3,E=angry?"#ff3355":"#0c1730";
+ const horns=[`<path d="M30 40L14 8l28 22M90 40l16-32-28 22" fill="#ffd84a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`,`<path d="M36 34c-20-6-26-22-20-30 6 10 16 14 26 18M84 34c20-6 26-22 20-30-6 10-16 14-26 18" fill="#e9e3ff" stroke="#fff" stroke-width="3"/>`,`<circle cx="60" cy="14" r="8" fill="#ffd84a" stroke="#fff" stroke-width="3"/><path d="M60 22v10" stroke="#fff" stroke-width="4"/>`][hn];
+ const eyes=ey===1?`<circle cx="60" cy="58" r="17" fill="#fff"/><circle cx="60" cy="60" r="8" fill="${E}"/>`:ey===2?`<circle cx="44" cy="58" r="11" fill="#fff"/><circle cx="76" cy="58" r="11" fill="#fff"/><circle cx="46" cy="60" r="5" fill="${E}"/><circle cx="74" cy="60" r="5" fill="${E}"/>`:`<circle cx="40" cy="60" r="9" fill="#fff"/><circle cx="60" cy="52" r="10" fill="#fff"/><circle cx="80" cy="60" r="9" fill="#fff"/><circle cx="41" cy="62" r="4" fill="${E}"/><circle cx="60" cy="54" r="5" fill="${E}"/><circle cx="79" cy="62" r="4" fill="${E}"/>`;
+ return `<svg viewBox="0 0 120 120" class="bossv${angry?" angry":""}" id="bossv" aria-hidden="true"><ellipse cx="60" cy="112" rx="40" ry="6" fill="rgba(0,0,0,.35)"/>${horns}<path d="M10 74l-8 10 12-2M110 74l8 10-12-2" stroke="${k1}" stroke-width="6" stroke-linecap="round"/><path d="M14 104c-8-44 10-70 46-70s54 26 46 70c-10 4-20-6-30 0-10-6-22 6-32 0-10 6-20-4-30 0z" fill="url(#bg${i})" stroke="#fff" stroke-width="4"/><defs><radialGradient id="bg${i}" cx=".4" cy=".3"><stop offset="0" stop-color="${k1}"/><stop offset="1" stop-color="${k2}"/></radialGradient></defs><path d="M26 62l-4-10M94 62l4-10" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-linecap="round"/>${eyes}<path d="M${angry?"36 46l18 7M84 46l-18 7":"38 44l14 4M82 44l-14 4"}" stroke="#0c1730" stroke-width="5" stroke-linecap="round"/><path d="M38 82h44l-6 10-6-7-5 7-5-7-5 7-5-7-6 7z" fill="#fff" stroke="#0c1730" stroke-width="2" stroke-linejoin="round"/></svg>`};
 function boss(){const c=C[G.ch],b=c.q,hi=shuf(b.map((x,i)=>i).filter(i=>b[i][0]>=4)),lo=shuf(b.map((x,i)=>i).filter(i=>b[i][0]<4));
- G.queue=hi.concat(lo);G.hp=6;G.max=6;G.hearts=KID?4:3;G.maxH=G.hearts;hud();bump("bos");bossQ()}
+ G.queue=hi.concat(lo);G.hp=6;G.max=6;G.hearts=KID?4:3;G.maxH=G.hearts;G.wr=0;hud();bump("bos");bossIntro()}
 function bossQ(){const c=C[G.ch];if(G.hp<=0)return bossEnd(true);if(G.hearts<=0||!G.queue.length)return bossEnd(false);
- prog((G.max-G.hp)/G.max*100);const qi=G.queue.shift(),name=BN[G.ch%BN.length]+" "+c.s;
- mcq({top:`<div class="arenaB" id="arB">${bossSVG(c)}<div><div class="bname">${esc(name)}</div><div class="hpbar"><i id="hp" style="width:${G.hp/G.max*100}%"></i></div><div class="small" style="margin-top:4px">HP bos ${G.hp}/${G.max} · Jawapan betul menyerang bos. Jawapan salah, bos menyerang kamu.</div></div></div>`,item:c.q[qi],qi,timed:true,next:bossQ,
-  onResult:ok=>{const v=$("bossv"),ar=$("arB");if(ok){G.hp--;v.classList.add("hit");snd("hit")}else{G.hearts--;hud();v.classList.add("atk");ar.classList.add("flash")}$("hp").style.width=Math.max(0,G.hp/G.max*100)+"%"}})}
+ prog((G.max-G.hp)/G.max*100);const qi=G.queue.shift(),name=bossName(G.ch);
+ mcq({top:`<div class="arenaB" id="arB">${bossSVG(c,G.ch,G.hp<=2)}<div><div class="bname" id="bname">${esc(name)}</div><div class="hpbar"><i id="hp" style="width:${G.hp/G.max*100}%"></i></div><div class="small" style="margin-top:4px">HP bos <span id="hpT">${G.hp}</span>/${G.max} · Jawapan betul menyerang bos. Jawapan salah, bos menyerang kamu.</div></div></div>`,item:c.q[qi],qi,timed:true,next:bossQ,
+  onResult:ok=>{const v=$("bossv"),ar=$("arB");if(ok){G.hp--;G.wr=0;v.classList.add("hit");snd("hit");dmg(ar,"-1")}else{G.hearts--;G.wr++;hud();v.classList.add("atk");ar.classList.add("flash");if(G.wr>=2&&G.hp<G.max&&G.hp>0){G.hp++;G.wr=0;setTimeout(()=>{snd("heal");ar.classList.add("quake");dmg(ar,"+1 HP","heal");$("bname").insertAdjacentHTML("afterend",`<div class="special">SERANGAN KHAS! Bos pulih 1 HP</div>`)},350)}}$("hp").style.width=Math.max(0,G.hp/G.max*100)+"%";$("hpT").textContent=G.hp;if(G.hp<=2)v.classList.add("angry")}})}
 function bossEnd(win){const p=G.n?Math.round(G.ok/G.n*100):0,c=C[G.ch];
- if(win){const first=!beaten(G.ch);save.beat[G.ch]=true;PF.st.bosses++;PF.coins+=20;const t=record(p);snd("win");
+ if(win){const first=!beaten(G.ch);save.beat[G.ch]=true;PF.st.bosses++;PF.coins+=20;const t=record(p);snd("win");const rar=G.hearts>=G.maxH?"legenda":G.hearts>=Math.ceil(G.maxH/2)?"jarang":"biasa",RK={biasa:1,jarang:2,legenda:3},old=save.cards[G.ch],up=!old||RK[rar]>RK[old];if(up)save.cards[G.ch]=rar;putS();const chH=G.ch;setTimeout(()=>chest(chH,up?rar:null,first),900);
   endScreen({cup:CUP(TC[t][0]),title:"Bos ditumpaskan!",msg:(first&&G.ch<C.length-1&&!save.free?`Pulau ${BAB} ${G.ch+2} kini dibuka. `:"")+`Trofi ${TC[t][1]}. +20 syiling.`,stats:[[p+"%","Ketepatan"],["+"+G.xp,"XP"],[G.hearts+"/"+G.maxH,"Nyawa tinggal"]]})}
- else endScreen({cup:bossSVG(c).replace('class="bossv"','class="cup"'),title:"Bos menang kali ini",msg:"Jangan putus asa. Baca Kad Ilmu dan main Kuiz bab ini, kemudian cabar bos sekali lagi.",stats:[[p+"%","Ketepatan"],["+"+G.xp,"XP"]],again:"CABAR LAGI"})}
+ else endScreen({cup:bossSVG(c,G.ch).replace('class="bossv"','class="cup"'),title:"Bos menang kali ini",msg:"Jangan putus asa. Baca Kad Ilmu dan main Kuiz bab ini, kemudian cabar bos sekali lagi.",stats:[[p+"%","Ketepatan"],["+"+G.xp,"XP"]],again:"CABAR LAGI"})}
 
 /* ===== label rajah ===== */
 function label(){const L=C[G.ch].label;let i=0,ok=0,tot=0;
@@ -312,6 +316,95 @@ function duel(){A(`<h2>Mod 2 Pemain</h2><p class="lead">Dua pemain bergilir menj
    const p=k%2;prog(k/qs.length*100);const qi=qs[k];k++;
    mcq({top:`<div class="turn" style="background:${col[p]}">Giliran: ${esc(nm[p])}</div><div class="small" style="margin-bottom:8px">${esc(nm[0])} ${sc[0]} : ${sc[1]} ${esc(nm[1])}</div>`,item:C[G.ch].q[qi],qi,next:nx,noRecord:true,onResult:ok=>{if(ok)sc[p]++}})};
   nx()})}
+
+/* ===== ciri tambahan: bunyi, ganjaran, watak pemandu, cerita, peti, kad, kilat, lumba ===== */
+const SFXK=["click","coin","flip","chest","gong","hop","heal","fire"];
+function sfx(k){try{actx=actx||new AudioContext();if(actx.state==="suspended")actx.resume();const t=actx.currentTime;
+ const T=(f1,f2,d,at,type,v)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type||"triangle";o.frequency.setValueAtTime(f1,t+at);o.frequency.exponentialRampToValueAtTime(f2,t+at+d);g.gain.setValueAtTime(v||.06,t+at);g.gain.exponentialRampToValueAtTime(.001,t+at+d+.04);o.connect(g).connect(actx.destination);o.start(t+at);o.stop(t+at+d+.06)};
+ if(k==="click")T(900,700,.04,0,"square",.025);
+ else if(k==="coin"){T(1320,1320,.06,0,"square",.03);T(1760,1760,.12,.06,"square",.03)}
+ else if(k==="flip")T(420,820,.08,0,"triangle",.05);
+ else if(k==="hop")T(300,700,.12,0,"sine",.07);
+ else if(k==="heal"){T(400,800,.2,0,"sine",.06);T(600,1200,.25,.15,"sine",.05)}
+ else if(k==="fire"){T(200,900,.25,0,"sawtooth",.04);T(500,1500,.2,.15,"triangle",.05)}
+ else if(k==="chest"){[523,659,784,1046,1318].forEach((f,i)=>T(f,f,.12,i*.08,"triangle",.07))}
+ else if(k==="gong"){T(110,98,1.6,0,"sine",.16);T(220,196,1.2,0,"sine",.07);T(331,300,1,0,"sine",.04);[784,988,1175,1568].forEach((f,i)=>T(f,f,.16,.25+i*.1,"square",.03))}}catch(e){}}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".mi,.ob,.tool,.isl,.btn"))sfx("click")},true);
+
+/* konfeti dan syiling */
+function confetti(n){const box=document.createElement("div");box.className="confetti";const col=["#ffc83d","#ff4f6d","#2ee59d","#7cc4ff","#b06bff","#fff1b8"];
+ for(let i=0;i<n;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"vw";p.style.background=col[i%col.length];p.style.setProperty("--dx",(Math.random()*160-80)+"px");p.style.setProperty("--r",(Math.random()*720-360)+"deg");p.style.animationDelay=Math.random()*.4+"s";p.style.animationDuration=1.6+Math.random()*1.2+"s";box.appendChild(p)}
+ document.body.appendChild(box);setTimeout(()=>box.remove(),3400)}
+function coinFly(){const c=document.createElement("div");c.className="coinfly";c.innerHTML=COIN;document.body.appendChild(c);setTimeout(()=>sfx("coin"),250);setTimeout(()=>c.remove(),900)}
+function dmg(host,t,cls){if(!host)return;const d=document.createElement("div");d.className="dmg "+(cls||"");d.textContent=t;host.appendChild(d);setTimeout(()=>d.remove(),1000)}
+function levelUp(lv){const o=document.createElement("div");o.className="lvup";o.innerHTML=`<div class="lvin"><div class="lvk">NAIK TAHAP!</div><div class="lvn">${lv}</div><div class="lvs">Hebat! Teruskan belajar sambil main.</div><button class="btn" type="button">TERUSKAN</button></div>`;
+ document.body.appendChild(o);sfx("gong");confetti(90);kiki(`Wah, kamu naik ke Tahap ${lv}!`,"happy",3500);o.querySelector("button").addEventListener("click",()=>o.remove());setTimeout(()=>o.remove(),6000)}
+
+/* watak pemandu: Kiki si kenyalang ajaib (rekaan asli) */
+const KIKI=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 18l20-14 20 14z" fill="#7b3cff" stroke="#fff" stroke-width="2"/><circle cx="50" cy="6" r="3" fill="#ffd84a"/><path d="M38 14l4 1-3 2z" fill="#ffd84a"/>
+<ellipse cx="46" cy="62" rx="26" ry="30" fill="#1b1b2e" stroke="#fff" stroke-width="2"/><ellipse cx="48" cy="70" rx="15" ry="18" fill="#f3efe6"/><circle cx="46" cy="36" r="17" fill="#1b1b2e" stroke="#fff" stroke-width="2"/>
+<path d="M56 30c14-6 30-2 38 6-10 2-24 4-36 4z" fill="#ff9a3d" stroke="#fff" stroke-width="2"/><path d="M58 40c12 2 26 0 34-4-6 8-20 12-34 10z" fill="#ffd84a" stroke="#fff" stroke-width="2"/>
+<circle cx="50" cy="34" r="6" fill="#fff"/><circle cx="51" cy="34" r="3" fill="#0c1730"/><path d="M22 58c-10 6-14 18-10 26 8-4 14-12 16-20z" fill="#2b2b44" stroke="#fff" stroke-width="2"/><path d="M38 92l-4 6M54 92l4 6" stroke="#ffd84a" stroke-width="4" stroke-linecap="round"/></svg>`;
+let kT;function kiki(msg,mood,ms){let k=$("kiki");if(!k){k=document.createElement("div");k.id="kiki";k.innerHTML=`<div class="kb" id="kikiB"></div><button class="kw" type="button" aria-label="Kiki, watak pemandu">${KIKI}</button>`;document.body.appendChild(k);
+  k.querySelector(".kw").addEventListener("click",()=>{const b=$("kikiB");if(b.classList.contains("on"))b.classList.remove("on");else kikiTip()})}
+ const b=$("kikiB");b.textContent=msg;b.classList.add("on");k.className=mood||"";void k.offsetWidth;k.classList.add("go");clearTimeout(kT);if(ms!==0)kT=setTimeout(()=>{b.classList.remove("on");k.classList.remove("go")},ms||3200)}
+const PUJI=["Tepat!","Bijak!","Hebat!","Power!","Teruskan!","Mantap!","Syabas!"],SEMANGAT=["Tak apa, cuba lagi!","Baca penerangan tu, ya.","Hampir dah!","Salah itu cara belajar."];
+let kc=0;function kikiReact(ok){kc++;if(ok&&kc%3!==1)return;kiki(ok?rnd(PUJI):rnd(SEMANGAT),ok?"happy":"sad",1600)}
+function kikiTip(){const c=C[sel];kiki(c?plain(c.kod).slice(0,140):"Tekan pulau untuk mula!","",5000)}
+
+/* cerita pulau */
+const STOR={Sains:["Kristal Sains","makmal kampung gelap gelita"],Matematik:["Kristal Nombor","semua jam dan timbangan di pasar kampung kacau-bilau"]};
+function story(i,end){const c=C[i],nm=bossName(i),[kr,kacau]=STOR[SUBJ.name]||["Kristal Ilmu","kampung kacau-bilau"];
+ const txt=end?`Syabas! ${nm} sudah ditumpaskan. ${kr} Pulau ${c.s} kembali bersinar, dan penduduk kampung bersorak untuk kamu!`
+  :`Pulau ${c.s} dalam bahaya! ${nm} telah mencuri ${kr} pulau ini, jadi ${kacau}. Penduduk kampung perlukan wira. Baca Kad Ilmu, berlatih dengan permainan, kemudian tumpaskan ${nm} untuk dapatkan kristal itu semula!`;
+ if(!end){save.story[i]=1;putS()}
+ modal(end?"Pulau diselamatkan!":`Cerita ${BAB} ${i+1}`,`<div class="story">${bossSVG(c,i).replace('id="bossv"','').replace('class="bossv"','class="stbos"')}<div class="stk">${KIKI}</div><p class="sttx" data-say="${esc(txt)}">${esc(txt)}</p>${SPK}<div class="r"><button class="btn" id="stGo">${end?"TERUSKAN":"SAYA SEDIA!"}</button></div></div>`);
+ $("stGo").addEventListener("click",()=>{if(window.stopSay)stopSay();$("modal").hidden=true;refreshTop()});
+ $("mBody").querySelector(".spk").addEventListener("click",e=>{e.stopPropagation();say(txt,e.currentTarget)})}
+
+/* intro bos */
+function bossIntro(){const c=C[G.ch];A(`<div class="bintro">${bossSVG(c,G.ch).replace('id="bossv"','id="bossv"')}<div class="bik">BOS MUNCUL!</div><h2>${esc(bossName(G.ch))}</h2><p class="lead">"Hahaha! Jawab soalan aku kalau berani! Setiap jawapan betul menyerang aku. Salah dua kali berturut-turut, aku pulih!"</p><button class="btn" id="bgo">MULA LAWAN!</button></div>`);
+ sfx("gong");$("bgo").addEventListener("click",bossQ)}
+
+/* peti harta karun dan kad koleksi */
+const RAR={biasa:["Biasa","#c9d2e6"],jarang:["Jarang","#5ab8ff"],legenda:["Legenda","#ffc83d"]};
+function card(i,r){const c=C[i];return `<div class="kc ${r||"lock"}" style="--c1:${c.c[0]};--c2:${c.c[1]}"><div class="kci">${r?`<span class="kr">${RAR[r][0].toUpperCase()}</span><svg viewBox="0 0 200 200">${EMB[c.e]||""}</svg><b>${esc(c.s)}</b><small>${BAB} ${i+1}</small>`:`<span class="kq">?</span><small>${BAB} ${i+1}</small>`}</div></div>`}
+function chest(i,newCard,first){const all=[...PAL.filter(p=>p[2]>0).map(p=>[p[0],p[1],"c"]),...HATS.map(h=>[h[0],h[1],"h"]),...PETS.map(p=>[p[0],p[1],"p"])].filter(x=>!PF.items.includes(x[0]));
+ const item=Math.random()<.4&&all.length?rnd(all):null,coins=item?0:15+Math.floor(Math.random()*36);
+ const o=document.createElement("div");o.className="lvup";o.innerHTML=`<div class="lvin chestbox"><div class="lvk">PETI HARTA KARUN!</div><p class="lead">Tekan peti untuk buka.</p><button class="chest" type="button" aria-label="Buka peti"><svg viewBox="0 0 120 100"><path d="M14 44h92v48H14z" fill="#9a5a24" stroke="#fff1b8" stroke-width="4"/><path d="M14 44c0-24 18-34 46-34s46 10 46 34z" fill="#b8702e" stroke="#fff1b8" stroke-width="4" class="lid"/><rect x="52" y="40" width="16" height="20" rx="3" fill="#ffd84a" stroke="#fff" stroke-width="2"/><path d="M14 64h92" stroke="#ffd84a" stroke-width="5"/></svg></button><div id="chOut"></div></div>`;
+ document.body.appendChild(o);const b=o.querySelector(".chest");
+ b.addEventListener("click",()=>{if(b.classList.contains("open"))return;b.classList.add("shake2");sfx("hop");setTimeout(()=>{b.classList.remove("shake2");b.classList.add("open");sfx("chest");confetti(60);
+  let h="";if(item){PF.items.push(item[0]);h+=`<div class="rew">${AVS(Object.assign({},PF.eq,{[item[2]]:item[0]}))}<b>Hadiah: ${esc(item[1])}!</b><small>Pakai di Kedai Avatar.</small></div>`}else{PF.coins+=coins;h+=`<div class="rew"><span class="bigc">${COIN}</span><b>+${coins} syiling!</b></div>`}
+  if(newCard)h+=`<div class="rew"><div class="kcwrap">${card(i,newCard)}</div><b>Kad ${RAR[newCard][0]} baharu!</b><small>${newCard==="legenda"?"Sempurna, tiada nyawa hilang!":newCard==="jarang"?"Tumpaskan bos tanpa hilang nyawa untuk kad Legenda.":"Hilang kurang nyawa untuk kad Jarang atau Legenda."}</small></div>`;
+  putP();o.querySelector("#chOut").innerHTML=h+`<button class="btn" type="button" id="chOk">AMBIL</button>`;
+  o.querySelector("#chOk").addEventListener("click",()=>{o.remove();if(first)story(i,true)})},700)})}
+function album(){const n=Object.keys(save.cards).length;modal(`Album Kad ${SUBJ.name}`,`<p class="lead">Kumpul kad dengan menumpaskan bos setiap pulau. <b style="color:var(--gold)">${n}/${C.length}</b> kad dikumpul. Tumpaskan bos tanpa hilang nyawa untuk kad Legenda.</p><div class="album">${C.map((c,i)=>card(i,save.cards[i])).join("")}</div>`)}
+
+/* cabaran kilat harian */
+function kilatQ(){const t=ymd();let h=11;for(const ch of t+SUBJ.key)h=(h*31+ch.charCodeAt(0))%100003;const ok=C.map((c,i)=>i).filter(i=>unlocked(i)),ch=ok[h%ok.length],qs=C[ch].q.filter(q=>Array.isArray(q[2]));return [ch,C[ch].q.indexOf(qs[h%qs.length])]}
+function kilat(){const K=PF.kilat||{},t=ymd();if(K.date===t){A(`<div class="bintro"><div class="bik">CABARAN KILAT</div><h2>Sudah dijawab hari ini</h2><p class="lead">Datang semula esok untuk soalan baharu. Api kilat kamu: <b style="color:var(--gold)">${K.streak||0}</b> hari.</p><button class="btn" id="kb">KEMBALI KE PETA</button></div>`);$("kb").addEventListener("click",()=>$("quit").click());return}
+ const [ch,qi]=kilatQ();G.ch=ch;A(`<div class="bintro"><div class="bik">⚡ CABARAN KILAT HARIAN</div><h2>Satu soalan. Satu peluang.</h2><p class="lead">Soalan daripada ${BAB} ${ch+1}: ${esc(C[ch].n)}. Jawab betul sebelum masa tamat untuk syiling bonus dan api kilat!</p><button class="btn" id="kgo">MULA!</button></div>`);
+ $("kgo").addEventListener("click",()=>{mcq({top:`<div class="lead">⚡ Cabaran Kilat · Api kilat: ${K.streak||0} hari</div>`,item:C[ch].q[qi],qi,timed:true,noRecord:true,onResult:ok=>{const y=new Date();y.setDate(y.getDate()-1);const st=ok?(K.date===ymd(y)?(K.streak||0)+1:1):0,bonus=ok?10+5*Math.min(st,6):0;PF.kilat={date:t,streak:st};PF.coins+=bonus;if(ok){G.xp+=20;markDay();sfx("fire");confetti(40)}putP();
+  setTimeout(()=>dmg($("arena"),ok?`+${bonus} syiling · api ${st} hari`:"Api kilat padam","heal"),200)},next:()=>endScreen({cup:ok2cup(),title:PF.kilat.streak?"Cabaran kilat berjaya!":"Cuba lagi esok!",msg:PF.kilat.streak?`Api kilat kamu ${PF.kilat.streak} hari. Jawab setiap hari supaya bonus syiling bertambah.`:"Esok ada soalan baharu. Baca Kad Ilmu dahulu supaya lebih bersedia.",stats:[[PF.kilat.streak+" hari","Api kilat"],["+"+G.xp,"XP"]],again:"KE PETA"})})})}
+const ok2cup=()=>`<svg viewBox="0 0 100 100"><path d="M56 6L22 56h22l-6 38 36-54H52z" fill="#ffc83d" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg>`;
+
+/* lumba hantu */
+function lumba(){const bank=C[G.ch].q,idx=shuf(bank.map((x,i)=>i)).slice(0,10),gh=save.ghost[G.ch];G.el=0;G.t0=0;G.sp=[];let k=0;
+ const track=()=>{const me=k/idx.length,gi=gh?gh.sp.filter(v=>v<=G.el+(G.t0?Date.now()-G.t0:0)).length/idx.length:0;
+  return `<div class="race"><div class="lane"><span class="rn me" style="left:calc(${me*100}% - ${me*36}px)">${AVS(null)}</span><span class="fin"></span></div>${gh?`<div class="lane"><span class="rn gh" id="ghR" style="left:calc(${gi*100}% - ${gi*36}px)">${AVS(null)}</span><span class="fin"></span></div>`:""}<div class="rinfo"><span>Kamu</span><b id="rT">0.0 s</b>${gh?`<span>Hantu rekod: ${gh.t.toFixed(1)} s</span>`:"<span>Tiada rekod lagi, buat rekod pertama!</span>"}</div></div>`};
+ clearInterval(G.rt);G.rt=setInterval(()=>{const el=G.el+(G.t0?Date.now()-G.t0:0);if(!$("rT")){return}$("rT").textContent=(el/1000).toFixed(1)+" s";const r=$("ghR");if(r&&gh){const gi=gh.sp.filter(v=>v<=el).length/idx.length;r.style.left=`calc(${gi*100}% - ${gi*36}px)`}},100);
+ const nx=()=>{if(k>=idx.length){clearInterval(G.rt);const tt=G.el/1000,win=!gh||tt<gh.t;if(win)save.ghost[G.ch]={t:tt,sp:G.sp};const p=Math.round(G.ok/G.n*100);putS();
+   if(win)confetti(60);return endScreen({cup:win?CUP(TC.gold[0]):CUP(TC.bronze[0]),title:win?(gh?"Kamu kalahkan hantu!":"Rekod pertama dicipta!"):"Hantu menang kali ini",msg:win?`Masa ${tt.toFixed(1)} saat. Hantu baharu akan berlari ikut rekod ini.`:`Masa ${tt.toFixed(1)} saat. Rekod ${gh.t.toFixed(1)} saat. Jawapan salah menambah 5 saat.`,stats:[[tt.toFixed(1)+" s","Masa"],[p+"%","Ketepatan"],["+"+G.xp,"XP"]],again:"LUMBA LAGI"})}
+  prog(k/idx.length*100);const qi=idx[k];G.t0=Date.now();
+  mcq({top:track(),item:bank[qi],qi,next:()=>{k++;nx()},onResult:ok=>{G.el+=Date.now()-G.t0+(ok?0:5000);G.t0=0;G.sp.push(G.el);if(!ok)dmg($("arena"),"+5 s")}})};
+ nx()}
+
+/* butang tambahan di bar alat */
+(function(){const t=document.querySelector(".tools");if(!t)return;const mk=(id,txt)=>{const b=document.createElement("button");b.className="tool";b.id=id;b.type="button";b.innerHTML=txt;t.prepend(b);return b};
+ const al=mk("btnAlbum",`Album Kad <b id="albN"></b>`),kl=mk("btnKilat",`⚡ Kilat Harian`);
+ al.addEventListener("click",album);kl.addEventListener("click",()=>start(sel,"kilat"))})();
+const _rt=refreshTop;refreshTop=function(){_rt();const n=$("albN");if(n)n.textContent=Object.keys(save.cards).length+"/"+C.length;const k=$("btnKilat");if(k)k.classList.toggle("hot",(PF.kilat||{}).date!==ymd())};
+setTimeout(()=>{if(!save.story[sel]&&!G)story(sel);else kiki(KID?"Hai! Saya Kiki. Tekan saya untuk petua.":"Hai! Saya Kiki. Tekan saya bila perlukan petua.","happy",4000)},900);
 
 /* mula */
 daily();if(!C[sel]||!unlocked(sel))sel=0;drawHome();checkBadges();
