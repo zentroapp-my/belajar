@@ -343,7 +343,7 @@ function levelUp(lv){const o=document.createElement("div");o.className="lvup";o.
 /* watak pemandu: Kiki si kenyalang ajaib (rekaan asli) */
 const KIKI=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 18l20-14 20 14z" fill="#7b3cff" stroke="#fff" stroke-width="2"/><circle cx="50" cy="6" r="3" fill="#ffd84a"/><path d="M38 14l4 1-3 2z" fill="#ffd84a"/>
 <ellipse cx="46" cy="62" rx="26" ry="30" fill="#1b1b2e" stroke="#fff" stroke-width="2"/><ellipse cx="48" cy="70" rx="15" ry="18" fill="#f3efe6"/><circle cx="46" cy="36" r="17" fill="#1b1b2e" stroke="#fff" stroke-width="2"/>
-<path d="M56 30c14-6 30-2 38 6-10 2-24 4-36 4z" fill="#ff9a3d" stroke="#fff" stroke-width="2"/><path d="M58 40c12 2 26 0 34-4-6 8-20 12-34 10z" fill="#ffd84a" stroke="#fff" stroke-width="2"/>
+<path d="M52 24c14-12 34-10 44 0-4 6-28 8-42 8z" fill="#ff5a2a" stroke="#fff" stroke-width="2"/><path d="M56 32c18-4 34 2 42 12-6 8-30 8-44 2z" fill="#ffc83d" stroke="#fff" stroke-width="2"/><path d="M58 40c14 2 28 2 38 2" stroke="#b8701e" stroke-width="2"/>
 <circle cx="50" cy="34" r="6" fill="#fff"/><circle cx="51" cy="34" r="3" fill="#0c1730"/><path d="M22 58c-10 6-14 18-10 26 8-4 14-12 16-20z" fill="#2b2b44" stroke="#fff" stroke-width="2"/><path d="M38 92l-4 6M54 92l4 6" stroke="#ffd84a" stroke-width="4" stroke-linecap="round"/></svg>`;
 let kT;function kiki(msg,mood,ms){let k=$("kiki");if(!k){k=document.createElement("div");k.id="kiki";k.innerHTML=`<div class="kb" id="kikiB"></div><button class="kw" type="button" aria-label="Kiki, watak pemandu">${KIKI}</button>`;document.body.appendChild(k);
   k.querySelector(".kw").addEventListener("click",()=>{const b=$("kikiB");if(b.classList.contains("on"))b.classList.remove("on");else kikiTip()})}
