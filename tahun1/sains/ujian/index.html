@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ujian Diagnostik Sains Tahun 1</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#030a24">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful game for a 13-year-old, honest report for the parent
+   IDEA: an "obby" course: 13 worlds, 39 floating blocks, one per question
+   PICTURE: an original blocky avatar hopping block to block above the clouds
+   COLOUR and TYPE: sky blue, grass green, coin yellow, bold outlines; Lilita One + Nunito
+   LAYOUT: HUD bar, course strip, big question card with chunky answer buttons */
+:root{color-scheme:light dark;--sky:light-dark(#4fb8ff,#0b1533);--sky2:light-dark(#c9ecff,#1f2f66);--ink:light-dark(#10213a,#eef3ff);--card:light-dark(#ffffff,#16224a);--soft:light-dark(#eef6ff,#22306a);--line:#0c1730;--grass:#3fbf4a;--dirt:#9a6532;--coin:#ffc928;--bad:#ff4d5e;--good:#22c55e;--acc:#7b3cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--sky) 0,var(--sky2) 70%);background-attachment:fixed;color:var(--ink);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.g{font-family:"Lilita One",Impact,sans-serif;font-weight:400;letter-spacing:.01em;margin:0;line-height:1.05}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coin);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:16px max(4vw,14px) 48px}
+.btn{background:var(--grass);color:#fff;border:3px solid var(--line);border-radius:14px;padding:12px 22px;min-height:48px;font-family:"Lilita One",sans-serif;font-size:20px;box-shadow:0 5px 0 var(--line);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.btn.alt{background:var(--acc)}.btn.ghost{background:var(--card);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/assets/ajaib.css">
+</head>
+<body class="aj aj-diag">
+<div class="wrap">
+
+<style>
+.panel{background:var(--card);border:3px solid var(--line);border-radius:20px;box-shadow:0 8px 0 var(--line);padding:clamp(18px,4vw,32px)}
+#start .hero{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:20px;align-items:center}
+#start h1{font-size:clamp(36px,7vw,52px);color:var(--acc)}
+#start h1 span{color:var(--grass)}
+.field{display:block;margin:18px 0 6px;font-weight:900}
+input[type=text]{width:100%;font:800 18px Nunito,sans-serif;padding:12px 14px;border:3px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);min-height:48px}
+.skins{display:flex;gap:10px;flex-wrap:wrap}
+.skin{width:52px;height:52px;border:3px solid var(--line);border-radius:12px;padding:0}
+.skin[aria-pressed=true]{outline:4px solid var(--coin);outline-offset:2px}
+.worlds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:20px 0;padding:0;list-style:none}
+.worlds li{background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;font-weight:800}
+.worlds b{display:block;font-family:"Lilita One",sans-serif;font-weight:400;color:var(--acc)}
+.note{font-size:13px;opacity:.75;margin-top:12px}
+#hist{margin-top:14px;font-size:14px}
+@media(max-width:600px){#start .hero{grid-template-columns:1fr}#start .hero svg{width:120px;justify-self:center;order:-1}}
+</style>
+<p style="margin:0 0 12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><a href="/tahun1/sains/" style="color:var(--ink);font-weight:900">← Kembali ke Sains Tahun 1 Quest</a><button class="spk" id="btnMus" type="button" style="margin:0">Muzik: Hidup</button></p>
+<section id="start" class="panel">
+  <div class="hero">
+    <div>
+      <h1>Obby <span>Sains</span> Tahun 1</h1>
+      <p>Lompat 27 blok, lalui 9 dunia. Jawab betul, kumpul syiling. Jawab salah, blok runtuh! Tekan butang Dengar kalau mahu soalan dibacakan. Jangan main teka, ya!</p>
+    </div>
+    <svg id="heroAv" viewBox="0 0 60 90" width="170" aria-hidden="true"></svg>
+  </div>
+  <label class="field" for="nm">Nama pemain</label>
+  <input id="nm" type="text" value="" placeholder="Tulis nama kamu" autocomplete="off">
+  <div class="field">Pilih warna avatar</div>
+  <div class="skins" id="skins"></div>
+  <ul class="worlds" id="worldList"></ul>
+  <button class="btn" id="go">MULA MAIN</button>
+  <p class="note">Soalan berdasarkan DSKP KSSR (Semakan 2017) Sains Tahun 1: 27 soalan, 3 bagi setiap tajuk, dan tiada had masa. Ibu bapa boleh duduk bersama dan bantu membaca soalan.</p>
+  <div id="hist"></div>
+</section>
+
+<style>
+#play[hidden],#start[hidden],#end[hidden]{display:none}
+.hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.chip{background:var(--card);border:3px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:900;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.chip .c{width:16px;height:16px;border-radius:50%;background:var(--coin);border:2px solid var(--line)}
+.chip.w{background:var(--acc);color:#fff}
+.course{position:relative;overflow-x:auto;scroll-behavior:smooth;padding:96px 10px 26px;margin:0 -4px 14px;scrollbar-width:none}
+.course::-webkit-scrollbar{display:none}
+.track{display:flex;gap:14px;align-items:flex-end;width:max-content;padding-right:40vw}
+.blk{width:46px;height:30px;flex:none;border:3px solid var(--line);border-radius:6px;background:linear-gradient(var(--grass) 0 38%,var(--dirt) 38%);position:relative;transition:transform .5s,opacity .5s}
+.blk:nth-child(odd){transform:translateY(-14px)}
+.blk.new{border-top-width:5px}
+.blk.ok{background:linear-gradient(var(--coin) 0 38%,#c48a12 38%)}
+.blk.bad{transform:translateY(40px) rotate(14deg);opacity:.35}
+.flag{flex:none;width:46px;height:70px;position:relative}
+.flag::before{content:"";position:absolute;left:8px;bottom:0;width:5px;height:70px;background:var(--line)}
+.flag::after{content:"";position:absolute;left:13px;top:0;width:30px;height:22px;background:repeating-conic-gradient(var(--line) 0 25%,#fff 0 50%) 0 0/11px 11px;border:2px solid var(--line)}
+#av{position:absolute;top:8px;width:44px;transition:left .45s cubic-bezier(.3,1.6,.5,1)}
+#av.hop{animation:hop .45s}#av.fall{animation:fall .6s}
+@keyframes hop{40%{transform:translateY(-34px)}}
+@keyframes fall{30%{transform:translateY(30px) rotate(-20deg)}60%{transform:translateY(-20px)}}
+.qcard h2{font-size:clamp(22px,4.2vw,30px);margin:6px 0 18px;font-family:Nunito,sans-serif;font-weight:900;line-height:1.3}
+.wn{font-family:"Lilita One",sans-serif;color:var(--acc);font-size:17px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--soft);border:3px solid var(--line);border-radius:14px;padding:12px 14px;min-height:64px;font-weight:800;font-size:17px;box-shadow:0 5px 0 var(--line);transition:transform .08s}
+.opt:hover:not(:disabled){background:light-dark(#dff0ff,#2c3d80)}
+.opt:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.opt .k{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:8px;background:var(--line);color:#fff;font-family:"Lilita One",sans-serif}
+.opt.right{background:var(--good);color:#fff}.opt.wrong{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.qfig{margin:0 0 16px;text-align:center}.qfig:empty{display:none}.qfig svg{max-width:100%;max-height:260px;background:#0b2a7a;border-radius:14px;padding:8px}
+.spk{margin:-6px 0 14px;background:var(--soft);border:3px solid var(--line);border-radius:999px;padding:6px 16px;min-height:44px;font-weight:900;font-size:16px;color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.qcard h2{font-size:clamp(24px,4.6vw,32px)!important}.opt{font-size:19px!important}
+.fb{margin-top:18px;border-radius:14px;padding:14px 16px;border:3px solid var(--line);display:grid;gap:10px}
+.fb.ok{background:light-dark(#dcfce7,#14532d)}.fb.no{background:light-dark(#ffe1e4,#5c1620)}
+.fb h3{font-size:24px}
+.fb .row{display:flex;justify-content:flex-end}
+.toast{position:fixed;inset:0;display:grid;place-items:center;background:rgba(5,10,30,.55);z-index:5;padding:16px}
+.toast .panel{text-align:center;max-width:380px;animation:pop .35s}
+.stars{font-size:46px;color:var(--coin);-webkit-text-stroke:2px var(--line);letter-spacing:4px}
+.stars .off{color:light-dark(#d5dbe6,#3a4675)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media(max-width:600px){.opts{grid-template-columns:1fr}.opt{min-height:56px}}
+</style>
+<section id="play" hidden>
+  <div class="hud">
+    <span class="chip w" id="hWorld">Dunia 1</span>
+    <span class="chip" id="hQ">1/39</span>
+    <span class="chip"><span class="c"></span><span id="hCoin">0</span></span>
+    <span class="chip" id="hStreak">Combo 0</span>
+  </div>
+  <div class="course" id="course"><div class="track" id="track"></div><svg id="av" viewBox="0 0 60 90" aria-hidden="true"></svg></div>
+  <div class="panel qcard">
+    <div class="wn" id="qTopic"></div>
+    <h2 id="qText"></h2>
+    <button class="spk" id="spk" type="button">🔊 <span class="spl">Dengar</span></button>
+    <div class="qfig" id="qFig"></div>
+    <div class="opts" id="opts"></div>
+    <div id="fb"></div>
+  </div>
+</section>
+
+<style>
+.res h1{font-size:clamp(34px,6vw,48px)}
+.big{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.score{font-family:"Lilita One",sans-serif;font-size:clamp(54px,12vw,84px);line-height:1;color:var(--acc)}
+.rank{display:inline-block;background:var(--coin);border:3px solid var(--line);border-radius:12px;padding:4px 12px;font-family:"Lilita One",sans-serif;font-size:22px}
+.rep{margin-top:22px}
+.rep h2{font-size:28px;margin-bottom:4px}
+.trow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 92px;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dashed light-dark(#c8d3e6,#33407a)}
+.bar{height:16px;border:2px solid var(--line);border-radius:999px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%}
+.tag{font-weight:900;font-size:14px;text-align:center;border-radius:8px;padding:3px 6px;color:#fff;white-space:nowrap}
+.tK{background:var(--good)}.tS{background:#f59e0b}.tL{background:var(--bad)}
+.focus{background:var(--soft);border:3px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:18px}
+.focus ul{margin:6px 0 0;padding-left:20px}
+details{margin-top:18px}summary{font-weight:900;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.wr{border-left:5px solid var(--bad);padding:8px 12px;margin:10px 0;background:var(--soft);border-radius:0 10px 10px 0;font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:600px){.trow{grid-template-columns:minmax(0,1fr) 84px}.trow .bar{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="end" class="panel res" hidden>
+  <h1 id="eTitle">Tahniah!</h1>
+  <div class="big"><div class="score" id="eScore"></div><div><div class="rank" id="eRank"></div><p id="eCoins" style="margin:8px 0 0"></p></div></div>
+  <div class="rep">
+    <h2>Laporan kefahaman</h2>
+    <p id="eSum" style="margin:0"></p>
+    <div id="eTopics"></div>
+    <div class="focus" id="eFocus"></div>
+    <details><summary id="eWrongH">Semak jawapan yang salah</summary><div id="eWrong"></div></details>
+  </div>
+  <div class="acts">
+    <button class="btn" id="again">MAIN SEMULA</button>
+    <button class="btn ghost" id="copy">Salin laporan</button>
+    <a class="btn alt" href="/tahun1/sains/" style="text-decoration:none;display:inline-flex;align-items:center">BELAJAR DI SAINS QUEST</a>
+  </div>
+  <p class="note" id="copyMsg"></p>
+</section>
+</div>
+
+<footer style="text-align:center;font-size:13px;opacity:.75;padding:8px 16px 28px">Hakcipta Terpelihara © 2026 Zentro AI Solution</footer>
+<script src="/assets/figsr.js"></script><script src="/assets/muzik.js"></script><script src="/assets/suara.js"></script>
+<script>
+{
+const T=[["Kemahiran Saintifik dan Peraturan Bilik Sains", "Makmal Cilik"], ["Benda Hidup dan Benda Bukan Hidup", "Taman Hidup"], ["Manusia: Deria", "Bilik Deria"], ["Haiwan", "Zoo Mini"], ["Tumbuhan", "Kebun Hijau"], ["Magnet", "Gua Magnet"], ["Penyerapan", "Kolam Span"], ["Bumi: Tanah", "Ladang Tanah"], ["Teknologi: Binaan", "Bengkel Binaan"]];
+const Q=[[0, "Kita memerhati menggunakan…", ["Deria", "Kasut", "Pensel"], ""], [0, "Ain mengasingkan guli ikut warna. Ain sedang…", ["Mengelas", "Mengukur", "Meramal"], ""], [0, "Selepas aktiviti di bilik sains, kita…", ["Basuh tangan", "Berlari keluar", "Makan di meja"], ""], [1, "Manakah benda hidup?", ["Ikan", "Batu", "Kerusi"], ""], [1, "Benda hidup membesar dan…", ["Membiak", "Berkarat", "Berbunyi"], ""], [1, "Kereta bukan benda hidup kerana…", ["Tidak bernafas", "Ada roda", "Berwarna"], ""], [2, "Kita mendengar dengan…", ["Telinga", "Mata", "Hidung"], ""], [2, "Rasa gula ialah…", ["Manis", "Masin", "Pahit"], ""], [2, "Ais terasa sejuk pada…", ["Kulit", "Mata", "Telinga"], ""], [3, "Burung terbang dengan…", ["Sayap", "Sirip", "Tanduk"], ""], [3, "Fungsi cengkerang kura-kura ialah…", ["Melindungi badan", "Untuk terbang", "Untuk makan"], ""], [3, "Ikan berenang dengan…", ["Sirip", "Sayap", "Paruh"], ""], [4, "Bahagian yang menyerap air dari tanah ialah…", ["Akar", "Daun", "Bunga"], ""], [4, "Daun berfungsi untuk…", ["Membuat makanan", "Menyerap air dari tanah", "Menjadi buah dan biji"], ""], [4, "Tumbuhan manakah tidak berbunga?", ["Paku pakis", "Bunga raya", "Padi"], ""], [5, "Magnet menarik…", ["Paku besi", "Pemadam", "Kertas"], ""], [5, "Kutub utara didekatkan dengan kutub utara akan…", ["Menolak", "Menarik", "Melekat"], ""], [5, "Bahagian magnet paling kuat ialah…", ["Kutub", "Tengah", "Tepi atas"], ""], [6, "Bahan manakah menyerap air?", ["Tuala", "Plastik", "Kaca"], ""], [6, "Payung dibuat daripada bahan yang…", ["Tidak menyerap air", "Menyerap air dengan cepat", "Mudah koyak dan lembut"], ""], [6, "Air tumpah. Bahan terbaik untuk mengelap ialah…", ["Kain", "Pinggan", "Sudu"], ""], [7, "Tanah dimasukkan ke dalam air dan gelembung keluar. Tanah ada…", ["Udara", "Gula", "Minyak"], ""], [7, "Tanah yang sesuai untuk menanam sayur ialah…", ["Tanah kebun", "Pasir pantai", "Batu kerikil"], ""], [7, "Pasu bunga dibuat daripada…", ["Tanah liat", "Pasir", "Daun"], ""], [8, "Bumbung rumah biasanya berbentuk…", ["Segi tiga", "Bulatan", "Bintang"], ""], [8, "Tapak yang luas menjadikan binaan…", ["Stabil", "Mudah tumbang", "Ringan"], ""], [8, "Untuk binaan kukuh, blok besar diletak…", ["Di bawah", "Di atas", "Di tepi"], ""]];
+const SK=[["#ff8a1f","#7b3cff"],["#2ec4ff","#ff3d7f"],["#9be15d","#1f5eff"],["#ffd23f","#e53935"]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let skin=0,S=null,actx=null;
+const avatar=k=>{const[h,b]=SK[k];return `<rect x="14" y="2" width="32" height="30" rx="4" fill="${h}" stroke="#0c1730" stroke-width="3"/><rect x="19" y="11" width="22" height="10" rx="3" fill="#0c1730"/><rect x="22" y="13" width="5" height="5" fill="#7ff"/><rect x="33" y="13" width="5" height="5" fill="#7ff"/><rect x="10" y="0" width="40" height="7" rx="2" fill="${b}" stroke="#0c1730" stroke-width="3"/><rect x="12" y="33" width="36" height="28" rx="3" fill="${b}" stroke="#0c1730" stroke-width="3"/><rect x="2" y="34" width="10" height="24" rx="3" fill="${h}" stroke="#0c1730" stroke-width="3"/><rect x="48" y="34" width="10" height="24" rx="3" fill="${h}" stroke="#0c1730" stroke-width="3"/><rect x="14" y="61" width="14" height="26" rx="2" fill="#3b4a6b" stroke="#0c1730" stroke-width="3"/><rect x="32" y="61" width="14" height="26" rx="2" fill="#3b4a6b" stroke="#0c1730" stroke-width="3"/>`};
+const store={get(){try{return JSON.parse(localStorage.getItem("obbySainsD1")||"[]")}catch(e){return[]}},add(r){try{const a=store.get();a.unshift(r);localStorage.setItem("obbySainsD1",JSON.stringify(a.slice(0,10)))}catch(e){}}};
+function beep(ok){try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.type="square";o.frequency.setValueAtTime(ok?660:200,actx.currentTime);if(ok)o.frequency.setValueAtTime(990,actx.currentTime+.08);g.gain.setValueAtTime(.06,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.25);o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.26)}catch(e){}}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const level=p=>p>=75?["Kuat","tK"]:p>=50?["Sederhana","tS"]:["Lemah","tL"];
+const today=()=>{const d=new Date();return d.toLocaleDateString("ms-MY",{day:"numeric",month:"short",year:"numeric"})};
+
+function drawStart(){
+ $("heroAv").innerHTML=avatar(skin);
+ $("skins").innerHTML=SK.map((c,i)=>`<button class="skin" aria-label="Warna ${i+1}" aria-pressed="${i===skin}" data-s="${i}" style="background:linear-gradient(${c[0]} 50%,${c[1]} 50%)"></button>`).join("");
+ $("worldList").innerHTML=T.map((t,i)=>`<li><b>Dunia ${i+1}: ${t[1]}</b>${t[0]}</li>`).join("");
+ const h=store.get();
+ $("hist").innerHTML=h.length?"<b>Percubaan lepas:</b> "+h.slice(0,5).map(r=>`${esc(r.d)}, ${esc(r.n)}: ${r.s}/${r.t||27}`).join(" · "):"";
+}
+$("skins").addEventListener("click",e=>{const b=e.target.closest(".skin");if(!b)return;skin=+b.dataset.s;drawStart()});
+$("go").addEventListener("click",()=>{
+ S={name:($("nm").value.trim()||"Pemain").slice(0,40),i:0,coins:0,streak:0,best:0,ans:[],opts:Q.map(q=>shuf(q[2]))};
+ $("start").hidden=true;$("end").hidden=true;$("play").hidden=false;
+ $("av").innerHTML=avatar(skin);
+ $("track").innerHTML=Q.map((q,i)=>`<div class="blk${i>0&&q[0]!==Q[i-1][0]?" new":""}" title="Dunia ${q[0]+1}"></div>`).join("")+`<div class="flag"></div>`;
+ place();showQ();
+});
+function place(){const b=$("track").children[S.i];if(!b)return;$("av").style.left=(b.offsetLeft+1+10)+"px";const c=$("course");c.scrollTo({left:Math.max(0,b.offsetLeft-c.clientWidth*.3)})}
+function showQ(){
+ const q=Q[S.i];
+ $("hWorld").textContent=`Dunia ${q[0]+1}: ${T[q[0]][1]}`;
+ $("hQ").textContent=`${S.i+1}/${Q.length}`;$("hCoin").textContent=S.coins;$("hStreak").textContent=`Combo ${S.streak}`;
+ $("qTopic").textContent=T[q[0]][0];if(window.stopSay)stopSay();$("qText").textContent=q[1];$("qFig").innerHTML=q[4]&&window.FIG&&FIG[q[4][0]]?FIG[q[4][0]](q[4][1]):"";
+ $("opts").innerHTML=S.opts[S.i].map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${"ABCD"[k]}</span><span>${esc(o)}</span></button>`).join("");
+ $("fb").innerHTML="";
+ $("opts").querySelector(".opt").focus({preventScroll:true});
+}
+$("opts").addEventListener("click",e=>{
+ const b=e.target.closest(".opt");if(!b||b.disabled)return;
+ const q=Q[S.i],pick=S.opts[S.i][+b.dataset.k],ok=pick===q[2][0];
+ [...$("opts").children].forEach(x=>{x.disabled=true;if(S.opts[S.i][+x.dataset.k]===q[2][0])x.classList.add("right")});
+ if(!ok)b.classList.add("wrong");
+ S.ans.push({ok,pick});beep(ok);
+ let gain=0;if(ok){S.streak++;S.best=Math.max(S.best,S.streak);gain=10+(S.streak>=3?5:0);S.coins+=gain}else S.streak=0;
+ $("hCoin").textContent=S.coins;$("hStreak").textContent=`Combo ${S.streak}`;
+ const blk=$("track").children[S.i];blk.classList.add(ok?"ok":"bad");
+ const av=$("av");av.classList.remove("hop","fall");void av.offsetWidth;av.classList.add(ok?"hop":"fall");
+ $("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><h3>${ok?`Betul! +${gain} syiling${S.streak>=3?" (combo!)":""}`:"Alamak, blok runtuh!"}</h3><div>${ok?"":`Jawapan betul: <b>${esc(q[2][0])}</b>. `}${esc(q[3])}</div><div class="row"><button class="btn" id="nx">${S.i===Q.length-1?"LIHAT KEPUTUSAN":"SETERUSNYA"}</button></div></div>`;
+ $("nx").focus({preventScroll:true});
+ $("fb").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("fb").addEventListener("click",e=>{
+ if(e.target.id!=="nx")return;
+ const t=Q[S.i][0],last=S.i===Q.length-1,worldDone=last||Q[S.i+1][0]!==t;
+ const next=()=>{if(last)finish();else{S.i++;place();showQ()}};
+ if(worldDone)toast(t,next);else next();
+});
+function toast(t,cb){
+ const idx=Q.map((q,i)=>i).filter(i=>Q[i][0]===t),c=idx.filter(i=>S.ans[i]&&S.ans[i].ok).length,n=idx.length;
+ const st=c===n?3:c/n>=.5?2:c>0?1:0;
+ const d=document.createElement("div");d.className="toast";
+ d.innerHTML=`<div class="panel"><div class="stars">${[0,1,2].map(i=>`<span class="${i<st?"":"off"}">★</span>`).join("")}</div><h2 style="font-size:30px;margin:6px 0">Dunia ${t+1} selesai!</h2><p>${esc(T[t][1])}: ${c} daripada ${n} betul</p><button class="btn alt" id="tgo">${t===T.length-1?"TAMAT":"DUNIA SETERUSNYA"}</button></div>`;
+ document.body.appendChild(d);const g=d.querySelector("#tgo");g.focus();g.addEventListener("click",()=>{d.remove();cb()});
+}
+function finish(){
+ const s=S.ans.filter(a=>a.ok).length,p=Math.round(s/Q.length*100);
+ const rank=p>=85?"Legenda Sains":p>=70?"Pro Sains":p>=50?"Penjelajah":p>=30?"Pengembara Baru":"Pemula";
+ const overall=p>=80?"cemerlang":p>=65?"baik":p>=50?"sederhana":p>=40?"lemah":"sangat lemah dan perlu bimbingan rapi";
+ const rows=T.map((t,k)=>{const idx=Q.map((q,i)=>i).filter(i=>Q[i][0]===k),c=idx.filter(i=>S.ans[i].ok).length,pc=Math.round(c/idx.length*100);return{k,t,c,n:idx.length,pc,lv:level(pc)}});
+ $("play").hidden=true;$("end").hidden=false;
+ $("eTitle").textContent=`Tamat, ${S.name}!`;
+ $("eScore").textContent=`${s}/${Q.length}`;$("eRank").textContent=rank;
+ $("eCoins").textContent=`${S.coins} syiling · combo terbaik ${S.best} · ${p}%`;
+ $("eSum").textContent=`Kefahaman keseluruhan Sains Tahun 1: ${overall} (${p}%). Kuat = 75% ke atas, Sederhana = 50–74%, Lemah = bawah 50%.`;
+ $("eTopics").innerHTML=rows.map(r=>`<div class="trow"><div><b>${r.k+1}. ${esc(r.t[0])}</b><div style="font-size:14px;opacity:.75">${r.c}/${r.n} betul</div></div><div class="bar"><i style="width:${r.pc}%;background:var(--${r.lv[1]==="tK"?"good":r.lv[1]==="tS"?"coin":"bad"})"></i></div><span class="tag ${r.lv[1]}">${r.lv[0]}</span></div>`).join("");
+ const weak=rows.filter(r=>r.pc<50).sort((a,b)=>a.pc-b.pc),mid=rows.filter(r=>r.pc>=50&&r.pc<75);
+ $("eFocus").innerHTML=weak.length||mid.length?`<b>Fokus ulang kaji dahulu:</b><ul>${weak.map(r=>`<li>${esc(r.t[0])} (${r.c}/${r.n})</li>`).join("")}${mid.map(r=>`<li>${esc(r.t[0])} (${r.c}/${r.n}), perlu sedikit pengukuhan</li>`).join("")}</ul>`:"<b>Semua topik kuat.</b> Teruskan dengan latihan soalan yang lebih mencabar.";
+ const wr=Q.map((q,i)=>({q,a:S.ans[i]})).filter(x=>!x.a.ok);
+ $("eWrongH").textContent=wr.length?`Semak ${wr.length} jawapan yang salah`:"Tiada jawapan salah";
+ $("eWrong").innerHTML=wr.map(x=>`<div class="wr"><b>${esc(x.q[1])}</b><br>Dijawab: ${esc(x.a.pick)}<br>Betul: <b>${esc(x.q[2][0])}</b><br><span style="opacity:.8">${esc(x.q[3])}</span></div>`).join("");
+ S.report=`Keputusan Obby Sains Tahun 1 (${today()})\n${S.name}: ${s}/${Q.length} (${p}%), kefahaman ${overall}\n`+rows.map(r=>`${r.k+1}. ${r.t[0]}: ${r.c}/${r.n} (${r.lv[0]})`).join("\n");
+ store.add({d:today(),n:S.name,s,t:Q.length});
+ $("copyMsg").textContent="";window.scrollTo({top:0,behavior:"smooth"});
+}
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(S.report);$("copyMsg").textContent="Laporan disalin. Boleh tampal ke WhatsApp."}catch(e){$("copyMsg").textContent="Tidak dapat menyalin di sini."}});
+$("again").addEventListener("click",()=>{$("end").hidden=true;$("start").hidden=false;drawStart();window.scrollTo({top:0})});
+$("spk").addEventListener("click",()=>{const q=Q[S.i];if(window.sayMs)sayMs(q[1]+". "+S.opts[S.i].map((o,k)=>"ABC"[k]+", "+o).join(". "),$("spk"))});
+drawStart();
+}
+</script>
+</body>
+</html>

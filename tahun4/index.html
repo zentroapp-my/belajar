@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tahun 4 · belajar.iluvsabah</title>
+<meta name="description" content="Belajar Matematik dan Sains Tahun 4 (KSSR) sambil main game: kad ilmu, permainan, kuiz dan lawan bos. Percuma.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#030a24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Chakra+Petch:wght@600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a games-console library for Form 1 students, friendly and clear
+   IDEA: every subject is a game in the console library; Sains is installed, others are "coming soon"
+   PICTURE: big Sains feature tile with the subject's glowing emblem, then the subject grid
+   COLOUR and TYPE: deep console blue, electric blue, trophy gold; Chakra Petch + Nunito
+   LAYOUT: top bar, feature stage, subject grid, footer note */
+:root{color-scheme:dark;--bg:#030a24;--bg2:#0b2a7a;--ink:#f2f6ff;--mute:#a9b8e6;--glass:rgba(255,255,255,.07);--edge:rgba(255,255,255,.18);--blue:#3d8bff;--blue2:#7cc4ff;--gold:#ffc83d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:600 16px/1.55 Nunito,system-ui,sans-serif;background:radial-gradient(120% 80% at 70% 0%,var(--bg2) 0,var(--bg) 62%) fixed;overflow-x:clip}
+h1,h2,.t{font-family:"Chakra Petch",sans-serif;font-weight:700;margin:0;line-height:1.08}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:18px max(4vw,14px) 48px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="/assets/ajaib.css">
+</head>
+<body class="aj aj-hub" style="--hubc:#3aa8e0">
+<div class="wrap">
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Chakra Petch";font-size:20px}
+.logo img{width:40px;height:40px;border-radius:10px}
+.top small{color:var(--mute);font-size:14px}
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:center;padding:clamp(22px,4vw,40px);border-radius:22px;border:1px solid var(--edge);background:linear-gradient(140deg,rgba(19,163,107,.55),rgba(3,10,36,.4));backdrop-filter:blur(8px)}
+.feat .k{color:var(--blue2);font-family:"Chakra Petch";margin-bottom:8px}
+.feat h1{font-size:clamp(34px,6vw,52px);text-wrap:balance}
+.feat p{color:var(--mute);max-width:46ch;margin:12px 0 20px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:#fff;color:#04103a;border-radius:999px;padding:12px 26px;min-height:48px;font-family:"Chakra Petch";font-weight:700;font-size:17px;transition:box-shadow .2s}
+.btn:hover,.btn:focus-visible{box-shadow:0 0 0 4px var(--blue),0 0 30px var(--blue)}
+.btn.sec{background:var(--glass);color:var(--ink);border:2px solid var(--edge)}
+.emb{width:100%;max-width:320px;justify-self:center;filter:drop-shadow(0 0 40px rgba(61,139,255,.6));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:640px){.feat{grid-template-columns:1fr}.emb{max-width:150px;order:-1}}
+</style>
+<header class="top">
+  <a class="logo" href="/#rendah" style="text-decoration:none"><img src="/icon-192.png" alt="">← Semua tahun · Tahun 4</a>
+  <small>Belajar sambil main · percuma</small>
+</header>
+<section class="pickhead">
+  <div class="k">TAHUN 4</div>
+  <h1>Pilih subjek kamu</h1>
+  <p>Tekan <b>MAIN</b> untuk masuk Quest, atau <b>UJIAN</b> untuk ujian diagnostik dahulu supaya tahu bahagian mana perlu fokus.</p>
+</section>
+
+<style>
+.pickhead{text-align:center;margin:6px 0 22px}
+.pickhead .k{font-family:Cinzel,serif;font-weight:700;letter-spacing:.22em;color:#f5c95c;font-size:14px}
+.pickhead h1{font-size:clamp(32px,7vw,50px);margin-top:6px}
+.pickhead p{color:var(--mute);max-width:46ch;margin:10px auto 0}
+.acts{position:static;display:flex;gap:8px;margin-top:10px}
+.acts a{flex:1;display:grid;place-items:center;min-height:42px;border-radius:999px;text-decoration:none;font:700 14px "Chakra Petch",sans-serif;letter-spacing:.04em}
+.acts .go{background:linear-gradient(#fff1b8,#f5c95c);color:#3a2600;box-shadow:0 3px 0 #a8741f}
+.acts .go::before{content:"";position:absolute;inset:0}
+.acts .dg{position:relative;z-index:2;background:rgba(0,0,0,.3);color:#fff1b8;border:2px solid #f5c95c}
+.acts a:hover,.acts a:focus-visible{filter:brightness(1.12)}
+.sec-h{font-size:24px;margin:34px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding:0;margin:0;list-style:none}
+.sub{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:130px;padding:14px;border-radius:16px;border:2px solid var(--edge);background:linear-gradient(160deg,var(--c1),var(--c2));text-decoration:none;overflow:hidden;transition:transform .18s,box-shadow .18s}
+.sub b{font-family:"Chakra Petch";font-size:18px;line-height:1.15;position:relative}
+.sub .s{position:relative;font-size:13px;margin-top:4px;color:rgba(255,255,255,.8)}
+.sub .ic{position:absolute;right:10px;top:8px;font-family:"Chakra Petch";font-size:44px;opacity:.35}
+a.sub:hover,a.sub:focus-visible{transform:translateY(-4px) scale(1.03);border-color:#fff;box-shadow:0 0 0 3px var(--blue),0 16px 36px rgba(0,0,0,.45)}
+.sub.off{filter:saturate(.25);opacity:.7}
+.badge{position:absolute;left:12px;top:12px;font-size:12px;font-weight:900;padding:2px 10px;border-radius:999px;background:var(--gold);color:#2a1a00}
+.sub.off .badge{background:rgba(255,255,255,.2);color:#fff}
+.foot{margin-top:36px;padding-top:18px;border-top:1px solid var(--edge);color:var(--mute);font-size:14px;display:grid;gap:8px;max-width:75ch}
+</style>
+<ul class="grid" id="grid"></ul>
+
+<footer class="foot">
+  <p style="margin:0">Kandungan mengikut DSKP KSSR Semakan 2017 bagi Tahun 4. Ibu bapa dan guru: soalan sengaja ringkas dan bergambar, sesuai untuk murid berumur 10 tahun.</p>
+  <p style="margin:0">Kemajuan (XP dan trofi) disimpan dalam browser peranti kamu. Gunakan peranti yang sama setiap kali. Untuk rasa macam app, buka menu browser dan pilih <b>Add to Home Screen</b>.</p>
+  <p style="margin:0">Laman ini ialah bahan latihan tambahan, bukan pengganti buku teks dan guru.</p>
+  <p style="margin:0;padding-top:6px"><b>Hakcipta Terpelihara © 2026 Zentro AI Solution</b></p>
+</footer>
+</div>
+<script>
+{
+const S=[
+ ["Matematik","8 tajuk · Quest + ujian diagnostik","/tahun4/matematik/","/tahun4/matematik/ujian/","#0f8a5a","#053324","123"],
+ ["Sains","10 unit · Quest + ujian diagnostik","/tahun4/sains/","/tahun4/sains/ujian/","#1747c9","#0a1d5c","⚗"],
+ ["Bahasa Melayu","Akan datang","","#c2263f","#470815","Aa"],
+ ["Bahasa Inggeris","Akan datang","","#6b2bd9","#1c0b52","Ab"],
+ ["Pendidikan Islam","Akan datang","","#0d7a6e","#03302b","☪"],
+ ["Pendidikan Moral","Akan datang","","#b8287a","#43092a","♡"],
+ ["Pendidikan Jasmani","Akan datang","","#15803d","#052e16","⚑"],
+ ["Pendidikan Kesenian","Akan datang","","#c2410c","#431407","✎"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("grid").innerHTML=S.map(r=>{const [n,s,u,c1,c2,ic]=r.length>6?[r[0],r[1],r[2],r[4],r[5],r[6]]:r,d=r.length>6?r[3]:"";
+ const inner=`<span class="badge">${u?"MAIN SEKARANG":"AKAN DATANG"}</span><span class="ic" aria-hidden="true">${esc(ic)}</span><b>${esc(n)}</b><span class="s">${esc(s)}</span>`;
+ return `<li>${u?`<div class="sub on" style="--c1:${c1};--c2:${c2}">${inner}<div class="acts"><a class="go" href="${u}" aria-label="Main ${esc(n)} Quest">MAIN</a>${d?`<a class="dg" href="${d}" aria-label="Ujian diagnostik ${esc(n)}">UJIAN</a>`:""}</div></div>`:`<div class="sub off" style="--c1:${c1};--c2:${c2}">${inner}</div>`}</li>`}).join("");
+}
+</script>
+</body>
+</html>
