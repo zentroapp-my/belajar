@@ -86,3 +86,15 @@ body.aj{background:var(--aj-stars),radial-gradient(110% 70% at 50% -10%,#2a2f86 
 .aj-diag a{color:var(--aj-gold2)}
 
 @media (prefers-reduced-motion:reduce){.aj *,.aj *::before,.aj *::after{animation:none!important}}
+/* keadaan jawapan & kad dibuka (mesti menang atas gaya kad ajaib) */
+.aj-quest .mc{font-size:20px;color:#fff;padding:10px}
+.aj-quest .mc:not(.up):not(.ok){font-size:36px;color:#f5c95c}
+.aj-quest .mc.up{background:linear-gradient(#fff,#fff) padding-box,var(--aj-frame) border-box;color:#0b1440;font-size:20px}
+.aj-quest .mc.ok{background:linear-gradient(#2ee59d,#2ee59d) padding-box,linear-gradient(#2ee59d,#2ee59d) border-box;color:#032417;font-size:20px}
+.aj-quest .ch.ok{background:#2ee59d;color:#032417;border-color:#2ee59d}
+.aj-quest .ch.no{background:#ff4f6d;color:#fff;border-color:#ff4f6d}
+.aj-quest .ch.sel{border-color:#f5c95c;box-shadow:0 0 0 3px #f5c95c}
+.aj-quest #arena{font-size:18px}
+.aj-quest #arena .ch{font-size:18px;line-height:1.4}
+.aj-quest #arena .lead{font-size:17px;color:#dfe7ff}
+@media(max-width:640px){.aj-quest .mc{font-size:16px;padding:6px}.aj-quest .mc.up,.aj-quest .mc.ok{font-size:16px}.aj-quest .mc:not(.up):not(.ok){font-size:30px}}
