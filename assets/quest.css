@@ -413,3 +413,17 @@ body.kid .mk-op,body.kid .mk-it{font-size:1.02rem}
 .azzs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:14px;align-items:start}.azzs>.azz,.azzs>.azdone{margin-bottom:0}
 @media(max-width:700px){.azemb{display:none}.azban h2{font-size:30px}.azfn{font-size:40px}.azgo{height:54px}.azgo b{font-size:30px}body.arena[data-scr=home] #kiki,body.arena:not([data-scr]) #kiki{bottom:84px}}
 @media(max-width:700px){.azzt b{font-size:20px;overflow-wrap:anywhere}.azzh{gap:8px;padding:9px 10px}.azbt2 b{font-size:22px}.azboss svg{width:64px;height:64px}}
+
+/* arahan */
+.azguide{position:relative;margin:0 0 14px;padding:10px 46px 10px 14px;background:rgba(255,215,106,.1);border:1px solid rgba(255,215,106,.45);clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px)}
+.azguide>b{font:700 12px "Chakra Petch",sans-serif;letter-spacing:.14em;color:#ffd76a}
+.azguide ol{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.5}.azguide em{font-style:normal;font-weight:900;color:#ffd76a}
+.azhelp{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;border:2px solid #ffd76a;background:transparent;color:#ffd76a;font:900 17px Nunito,sans-serif;cursor:pointer}
+.aznum{position:absolute;left:9px;top:12px;min-width:18px;height:18px;padding:0 3px;border-radius:9px;background:#071232;color:#fff;font:700 11px/18px "Chakra Petch",sans-serif}
+.azt.ok .aznum{background:#3a2600;color:#ffe08a}
+.howc{max-width:620px;margin:0 auto}.howh{display:flex;gap:14px;align-items:center}.howi{width:64px;height:70px;flex:none;display:grid;place-items:center;background:linear-gradient(180deg,#ffb877,#b4520e);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.howh small{font:700 12px "Chakra Petch",sans-serif;letter-spacing:.16em;color:#ffd76a}.howh h2{margin:2px 0}.howh p{margin:0;color:var(--mute)}
+.hows{counter-reset:h;list-style:none;padding:0;margin:16px 0}.hows li{counter-increment:h;position:relative;padding:10px 12px 10px 46px;margin-bottom:8px;background:rgba(255,255,255,.06);border-radius:12px;font-size:16px;line-height:1.45}
+.hows li::before{content:counter(h);position:absolute;left:10px;top:9px;width:26px;height:26px;border-radius:50%;background:#ffd76a;color:#2a1600;font:900 14px/26px Nunito,sans-serif;text-align:center}
+.howa{display:flex;gap:10px;flex-wrap:wrap}
+.azt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;overflow-wrap:anywhere}
